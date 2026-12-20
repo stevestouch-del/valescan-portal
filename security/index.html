@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>ValeScan Enterprise — Security and data</title>
+<style>
+  :root { --bg:#081726; --card:#0f2236; --line:#1e3a55; --fg:#e8eef5; --muted:#8fa3b8; --gold:#d4a843; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:18px 24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  header b { color:var(--gold); letter-spacing:.5px; } header a { color:var(--gold); font-size:14px; }
+  main { max-width:860px; margin:0 auto; padding:28px 24px 60px; }
+  h1 { font-size:28px; margin:0 0 6px; } h2 { color:var(--gold); font-size:14px; text-transform:uppercase; letter-spacing:1px; margin:34px 0 10px; }
+  .lead { color:var(--muted); font-size:18px; margin:0 0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .card b { display:block; color:var(--gold); margin-bottom:4px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; } th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--muted); font-weight:500; }
+  a { color:var(--gold); } .muted { color:var(--muted); font-size:14px; }
+  footer { border-top:1px solid var(--line); margin-top:40px; padding-top:14px; }
+</style>
+</head>
+<body>
+<header><b>VALESCAN ENTERPRISE · SECURITY AND DATA</b><a href="../">Sign in to the dashboard</a></header>
+<main>
+  <h1>Protects your people. Never tracks them.</h1>
+  <p class="lead">What ValeScan Enterprise collects, where it's kept, and who can see it. Written for security, privacy and procurement teams.</p>
+
+  <div class="grid">
+    <div class="card"><b>Held in the UK</b>All customer data is stored in London (Supabase on AWS eu-west-2).</div>
+    <div class="card"><b>Nothing until Send</b>The app sends nothing about a sweep until the person taps Send, and shows them exactly what will go first.</div>
+    <div class="card"><b>No location tracking</b>Never GPS, never background location. Places are recorded by site or town, picked by the person.</div>
+    <div class="card"><b>Private by default</b>Sweeps of someone's home or own car stay on their phone unless they choose to share them.</div>
+    <div class="card"><b>Each customer walled off</b>Every organisation's data is kept apart, and managers only see their own area.</div>
+    <div class="card"><b>Signed, not trusted</b>Each phone signs what it sends with its own key, so reports can't be forged or replayed from elsewhere.</div>
+  </div>
+
+  <h2>What the app sends, and when</h2>
+  <table>
+    <tr><th>When</th><th>What</th></tr>
+    <tr><td>Activation</td><td>The activation code, the phone's public key, a signature and the phone model.</td></tr>
+    <tr><td>Licence check-in (every few hours)</td><td>Licence ID, public key and a signature. Nothing about sweeps.</td></tr>
+    <tr><td>A sweep of a company place, when the person taps Send</td><td>Sweep type, the place they chose, what the phone could check, start and finish time, device counts, anything flagged, the devices seen (to build the place's known-good baseline) and their note.</td></tr>
+    <tr><td>A hotel-room sweep, when sent</td><td>As above, without the list of devices seen.</td></tr>
+    <tr><td>A sweep of their home or own car</td><td>Nothing, unless they choose to share it.</td></tr>
+    <tr><td>GPS, background location, contacts, messages, photos</td><td>Never.</td></tr>
+  </table>
+
+  <h2>Who can see it</h2>
+  <table>
+    <tr><td>Staff</td><td>Their own sweeps, and the status of any case they raised.</td></tr>
+    <tr><td>Managers</td><td>Cases, sweeps and places in their area (region, department or chosen places). Viewers can look but not change anything.</td></tr>
+    <tr><td>Owners</td><td>Everything for their organisation, plus people and settings.</td></tr>
+    <tr><td>Vale Strategic</td><td>Licence administration, read-only support access to help you, and (Executive, only if you switch it on) cases nobody acknowledged in time.</td></tr>
+  </table>
+
+  <h2>How it's protected</h2>
+  <ul>
+    <li>Encrypted in transit (TLS, HTTPS only with HSTS) and encrypted at rest by the hosting provider.</li>
+    <li>The database can't be reached with public keys at all: every request goes through server code that checks who you are, your organisation and your area.</li>
+    <li>Dashboard sign-in by one-time email code. Accounts are by invitation only: nobody can sign themselves up.</li>
+    <li>Activation codes are stored only as keyed hashes. Each code is bound to one phone's hardware-backed key.</li>
+    <li>Every case action (acknowledged, assigned, closed, notes) is recorded with who and when.</li>
+    <li>Executive tier: sweep records are hash-chained and evidence packs are signed, so edits or deletions show.</li>
+    <li>The dashboard sets strict browser security headers and a content security policy.</li>
+  </ul>
+
+  <h2>Keeping and deleting</h2>
+  <p>Sweep records are kept for the period you choose (30 days to 7 years, default 1 year), except those linked to an open case, which are kept until it closes. At the end of a contract, your data is deleted on request.</p>
+
+  <h2>Sub-processors</h2>
+  <table>
+    <tr><th>Who</th><th>What for</th><th>Where</th></tr>
+    <tr><td>Supabase (on Amazon Web Services)</td><td>Database, sign-in and server code</td><td>London, UK</td></tr>
+    <tr><td>Cloudflare</td><td>Serves the dashboard web pages (no customer data stored)</td><td>Global edge network</td></tr>
+    <tr><td>Resend</td><td>Sends sign-in codes, urgent case alerts and summaries</td><td>See Resend's data processing terms</td></tr>
+  </table>
+
+  <h2>Paperwork</h2>
+  <p>We provide a data processing agreement, a DPIA starter and answers to standard security questionnaires on request. You are the controller of your staff's data; Vale Strategic is your processor.</p>
+
+  <h2>Reporting a security issue</h2>
+  <p>Email <a href="mailto:enquiries@valestrategic.com?subject=Security">enquiries@valestrategic.com</a> with "Security" in the subject. We'll acknowledge within two working days.</p>
+
+  <footer class="muted">ValeScan Enterprise is made by Vale Strategic, UK counter-surveillance specialists.</footer>
+</main>
+</body>
+</html>

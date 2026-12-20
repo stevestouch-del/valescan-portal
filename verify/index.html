@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://*.supabase.co; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>ValeScan Enterprise — Check a sweep certificate</title>
+<style>
+  :root { --bg:#081726; --card:#0f2236; --line:#1e3a55; --fg:#e8eef5; --muted:#8fa3b8; --gold:#d4a843; --red:#e0605a; --green:#4cc38a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:18px 24px; border-bottom:1px solid var(--line); } header b { color:var(--gold); letter-spacing:.5px; }
+  main { max-width:720px; margin:0 auto; padding:28px 24px 60px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:16px; }
+  .verdict { font-size:22px; font-weight:700; margin:0 0 4px; } .ok { color:var(--green); } .bad { color:var(--red); }
+  table { width:100%; border-collapse:collapse; font-size:15px; } td { padding:7px 4px; border-bottom:1px solid var(--line); vertical-align:top; } td:first-child { color:var(--muted); width:42%; }
+  textarea { width:100%; min-height:90px; background:#0a1b2c; color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:10px; font:13px ui-monospace,monospace; }
+  button { cursor:pointer; border:1px solid var(--gold); background:var(--gold); color:#081726; padding:8px 14px; border-radius:8px; font:inherit; font-weight:600; margin-top:8px; }
+  .muted { color:var(--muted); font-size:14px; } .fp { font:12px ui-monospace,monospace; color:var(--muted); word-break:break-all; }
+</style>
+</head>
+<body>
+<header><b>VALESCAN ENTERPRISE · CERTIFICATE CHECK</b></header>
+<main>
+  <div id="result"></div>
+  <div class="card"><b>Check another certificate</b><p class="muted">Scan the QR code on the certificate, or paste its check link here.</p>
+    <textarea id="paste" placeholder="https://portal.valescan.app/verify/#c=…"></textarea><button id="go">Check</button></div>
+  <p class="muted">The check happens in your browser, against ValeScan's published signing key. The certificate's details stay after the # in the link, so they aren't sent to any server.</p>
+</main>
+<script>
+// ---- Settings: filled in by build-portal.mjs. ----
+const SUPABASE_URL = 'https://upqssloazcfcixwpaapn.supabase.co';
+// --------------------------------------------------
+const WORKFLOW = { boardroom: 'Boardroom sweep', seal: 'Seal check', hotel: 'Hotel room sweep', vehicle: 'Vehicle sweep', office: 'Room / office sweep', quick: 'Quick sweep' };
+const VERDICT = { clear: 'Clear: nothing new or suspicious found', look: 'Worth a look: something to check', check: 'Check needed: possible surveillance device flagged' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const when = iso => new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+const hex = h => new Uint8Array(h.match(/../g).map(b => parseInt(b, 16)));
+// Same as canonical() in _shared/org.ts: sorted keys, no spaces, undefined left out.
+function canonical(v) {
+  if (v === null || typeof v !== 'object') return JSON.stringify(v);
+  if (Array.isArray(v)) return `[${v.map(canonical).join(',')}]`;
+  return `{${Object.keys(v).sort().filter(k => v[k] !== undefined).map(k => `${JSON.stringify(k)}:${canonical(v[k])}`).join(',')}}`;
+}
+function decode(link) {
+  const m = /[#&]c=([A-Za-z0-9_-]+)/.exec(link); if (!m) return null;
+  const b = atob(m[1].replace(/-/g, '+').replace(/_/g, '/'));
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(b, ch => ch.charCodeAt(0))));
+}
+async function check(link) {
+  const out = document.getElementById('result');
+  let c;
+  try { c = decode(link); } catch { c = null; }
+  if (!c) { out.innerHTML = link ? '<div class="card"><p class="verdict bad">That link isn\'t a ValeScan certificate.</p></div>' : ''; return; }
+  let valid = false, keyHex = '';
+  try {
+    const r = await fetch(`${SUPABASE_URL}/functions/v1/licence/key`);
+    keyHex = (await r.json()).publicKey;
+    if (!/^[a-f0-9]{64}$/.test(keyHex) || !/^[a-f0-9]{128}$/.test(c.s) || c.p?.kind !== 'valescan-sweep-certificate') throw new Error('format');
+    const key = await crypto.subtle.importKey('raw', hex(keyHex), { name: 'Ed25519' }, false, ['verify']);
+    valid = await crypto.subtle.verify({ name: 'Ed25519' }, key, hex(c.s), new TextEncoder().encode(`valescan-certificate\n${canonical(c.p)}`));
+  } catch (e) {
+    if (e?.name === 'NotSupportedError') { out.innerHTML = '<div class="card"><p class="verdict bad">This browser is too old to check certificates.</p><p>Try an up-to-date Chrome, Edge, Safari or Firefox.</p></div>'; return; }
+    valid = false;
+  }
+  const p = c.p ?? {};
+  out.innerHTML = `<div class="card">
+    <p class="verdict ${valid ? 'ok' : 'bad'}">${valid ? '✓ Genuine ValeScan certificate' : '✗ Not genuine, or changed since it was issued'}</p>
+    <p class="muted">${valid ? 'Signed by ValeScan when the sweep was received. None of the details below have been changed.' : "Don't rely on the details below."}</p>
+    <table>
+      <tr><td>Organisation</td><td>${esc(p.org)}</td></tr>
+      <tr><td>Place</td><td>${esc(p.place ?? 'Not given')}</td></tr>
+      <tr><td>Sweep</td><td>${esc(WORKFLOW[p.workflow] ?? p.workflow)}</td></tr>
+      <tr><td>Result</td><td>${esc(VERDICT[p.verdict] ?? p.verdict)}</td></tr>
+      <tr><td>Swept</td><td>${p.startedAt ? `${esc(when(p.startedAt))} to ${esc(new Date(p.finishedAt).toLocaleTimeString('en-GB', { timeStyle: 'short' }))}` : ''}</td></tr>
+      <tr><td>Received by ValeScan</td><td>${p.receivedAt ? esc(when(p.receivedAt)) : ''}</td></tr>
+      <tr><td>Checked</td><td>${[p.checked?.bluetooth && 'Bluetooth', p.checked?.wifi && 'Wi-Fi'].filter(Boolean).join(' and ') || 'Physical checks only'} · ${p.platform === 'ios' ? 'iPhone' : 'Android'}</td></tr>
+      <tr><td>Devices heard</td><td>${esc(p.devices)}${p.newSinceBaseline !== null && p.newSinceBaseline !== undefined ? ` · ${esc(p.newSinceBaseline)} new since this place's approved baseline` : ''}</td></tr>
+      <tr><td>Flagged / cases opened</td><td>${esc(p.flagged)} / ${esc(p.casesOpened)}</td></tr>
+      <tr><td>Certificate ID</td><td class="fp">${esc(p.id)}</td></tr>
+      <tr><td>Evidence hash</td><td class="fp">${esc(p.reportHash)}</td></tr>
+      <tr><td>Phone key / ValeScan key</td><td class="fp">${esc(p.phone)} / ${esc(keyHex.slice(0, 16))}</td></tr>
+    </table></div>`;
+}
+document.getElementById('go').onclick = () => check(document.getElementById('paste').value.trim());
+check(location.hash);
+</script>
+</body>
+</html>

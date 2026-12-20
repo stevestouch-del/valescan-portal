@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; connect-src https://*.supabase.co; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>ValeScan Enterprise — Security dashboard</title>
+<style>
+  :root { --bg:#081726; --card:#0f2236; --line:#1e3a55; --fg:#e8eef5; --muted:#8fa3b8; --gold:#d4a843; --gold-soft:#d4a84322; --red:#e0605a; --green:#4cc38a; --blue:#5aa9e0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  header { display:flex; align-items:center; gap:16px; justify-content:space-between; padding:14px 24px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { margin:0; font-size:17px; color:var(--gold); letter-spacing:.5px; }
+  nav { display:flex; gap:4px; flex-wrap:wrap; padding:10px 24px; border-bottom:1px solid var(--line); }
+  nav button { background:transparent; border:1px solid transparent; color:var(--muted); }
+  nav button.on { border-color:var(--gold); color:var(--gold); background:var(--gold-soft); }
+  .wrap { max-width:1280px; margin:0 auto; padding:24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:16px; }
+  h2 { font-size:14px; margin:0 0 12px; color:var(--gold); text-transform:uppercase; letter-spacing:1px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+  input, select, textarea { width:100%; padding:9px 10px; border-radius:8px; border:1px solid var(--line); background:#0a1b2c; color:var(--fg); font:inherit; }
+  input[type=checkbox] { width:auto; }
+  textarea { min-height:70px; }
+  button { cursor:pointer; border:1px solid var(--gold); background:var(--gold); color:#081726; padding:8px 14px; border-radius:8px; font:inherit; font-weight:600; }
+  button.ghost { background:transparent; color:var(--gold); }
+  button.danger { background:transparent; border-color:var(--red); color:var(--red); }
+  button.small { padding:4px 10px; font-size:13px; }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; } @media (max-width:900px) { .two { grid-template-columns:1fr; } }
+  .stat { background:#0a1b2c; border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .stat b { display:block; font-size:24px; } .stat span { font-size:12px; color:var(--muted); } .stat.alert b { color:var(--red); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; }
+  tr.click { cursor:pointer; } tr.click:hover td { background:#ffffff08; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; border:1px solid var(--line); white-space:nowrap; }
+  .pill.high, .pill.open, .pill.overdue, .pill.check { color:var(--red); border-color:var(--red); }
+  .pill.medium, .pill.acknowledged, .pill.look, .pill.draft { color:var(--gold); border-color:var(--gold); }
+  .pill.investigating { color:var(--blue); border-color:var(--blue); }
+  .pill.closed, .pill.clear, .pill.approved, .pill.done { color:var(--green); border-color:var(--green); }
+  .muted { color:var(--muted); } .small { font-size:13px; }
+  .msg { margin:12px 0; padding:10px 12px; border-radius:8px; background:#e0605a22; border:1px solid var(--red); display:none; }
+  .msg.ok { background:#4cc38a22; border-color:var(--green); }
+  dialog { background:var(--card); color:var(--fg); border:1px solid var(--gold); border-radius:14px; max-width:820px; width:94vw; }
+  dialog::backdrop { background:#000a; }
+  .hidden { display:none !important; }
+  .bar { height:8px; background:#0a1b2c; border-radius:99px; overflow:hidden; } .bar i { display:block; height:100%; background:var(--gold); }
+  .timeline div { padding:6px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .fp { font:12px ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--muted); word-break:break-all; }
+  .spark { display:flex; gap:4px; align-items:flex-end; height:90px; margin-top:8px; } .spark div { flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; }
+  .spark i { display:block; width:100%; min-height:2px; background:var(--gold); border-radius:3px 3px 0 0; } .spark span { font-size:10px; color:var(--muted); margin-top:3px; }
+  .devs { list-style:none; padding:0; margin:4px 0 8px; } .devs li { padding:3px 0; border-bottom:1px solid #12263a; font-size:13px; }
+  .tag { display:inline-block; font-size:11px; padding:1px 6px; border-radius:99px; background:#0a1b2c; color:var(--muted); margin-right:4px; }
+  .scan { border:1px solid #12263a; border-radius:8px; padding:8px 10px; margin:8px 0; }
+  @media print { header, nav, .noprint { display:none !important; } body { background:#fff; color:#000; } .card { border:0; } .qr { break-inside:avoid; } }
+  .qrsheet { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+  .qr { border:1px dashed var(--line); border-radius:10px; padding:14px; text-align:center; background:#fff; color:#081726; }
+  .brandlogo { height:34px; max-width:160px; object-fit:contain; background:#fff; border-radius:6px; padding:3px; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+  .step { background:#0a1b2c; border:1px solid var(--line); border-radius:10px; padding:10px 12px; cursor:pointer; }
+  .step b { display:block; } .step span { font-size:12px; color:var(--muted); } .step.done { border-color:var(--green); opacity:.7; } .step.done b::before { content:'✓ '; color:var(--green); }
+  #printReport { display:none; }
+  @media print { body.report > *:not(#printReport) { display:none !important; } body.report #printReport { display:block; } }
+  .rpt { font:13px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:#0b1b2b; background:#fff; max-width:780px; margin:0 auto; }
+  .rpt .rhead { padding:0 0 12px; border-bottom:3px solid #d4a843; display:flex; justify-content:space-between; align-items:center; }
+  .rpt .rhead img { height:48px; max-width:200px; object-fit:contain; }
+  .rpt h1 { font-size:22px; margin:0; color:#081726; } .rpt h2 { color:#081726; font-size:12px; margin:18px 0 6px; border-bottom:1px solid #d9dee5; padding-bottom:4px; }
+  .rpt .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; }
+  .rpt .kpis div { border:1px solid #d9dee5; border-radius:8px; padding:8px 10px; } .rpt .kpis b { display:block; font-size:22px; color:#081726; } .rpt .kpis span { font-size:11px; color:#556; }
+  .rpt th, .rpt td { border-bottom:1px solid #e5e9ef; color:#0b1b2b; } .rpt th { color:#556; }
+  .rpt .badge { font-size:11px; letter-spacing:1px; color:#081726; border:1px solid #d4a843; border-radius:99px; padding:2px 10px; background:#d4a84322; }
+  .rpt footer { margin-top:22px; padding-top:8px; border-top:1px solid #d9dee5; font-size:11px; color:#556; }
+  .qr img { width:170px; height:170px; image-rendering:pixelated; } .qr b { display:block; margin-top:6px; } .qr small { color:#456; }
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><img id="brandLogo" class="brandlogo hidden" alt=""><h1>VALESCAN ENTERPRISE · <span id="orgName">SECURITY DASHBOARD</span></h1></div>
+  <div class="row"><select id="orgPick" class="hidden" style="width:auto"></select><span id="who" class="muted small"></span><button id="signout" class="ghost small hidden">Sign out</button></div>
+</header>
+
+<section id="signin" class="card" style="max-width:420px;margin:60px auto">
+  <h2>Sign in</h2>
+  <p class="muted small">Use the work email your organisation's ValeScan owner invited. We'll email you a sign-in code.</p>
+  <div id="ssoButtons" class="hidden" style="display:grid;gap:8px;margin-bottom:14px"></div>
+  <label for="email">Work email</label><input id="email" type="email" autocomplete="username">
+  <div class="row" style="margin-top:12px"><button id="sendCode">Email me a code</button></div>
+  <div id="codeStep" class="hidden"><label for="otp">Code from the email</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10">
+    <div class="row" style="margin-top:12px"><button id="verify">Sign in</button></div></div>
+  <p id="signinMsg" class="msg"></p>
+</section>
+
+<nav id="nav" class="hidden"></nav>
+<div id="app" class="wrap hidden">
+  <p id="msg" class="msg"></p>
+  <section id="tab-overview"></section>
+  <section id="tab-cases" class="hidden"></section>
+  <section id="tab-places" class="hidden"></section>
+  <section id="tab-vehicles" class="hidden"></section>
+  <section id="tab-allow" class="hidden"></section>
+  <section id="tab-secure" class="hidden"></section>
+  <section id="tab-compliance" class="hidden"></section>
+  <section id="tab-tasks" class="hidden"></section>
+  <section id="tab-reports" class="hidden"></section>
+  <section id="tab-watch" class="hidden"></section>
+  <section id="tab-alerts" class="hidden"></section>
+  <section id="tab-evidence" class="hidden"></section>
+  <section id="tab-people" class="hidden"></section>
+  <section id="tab-settings" class="hidden"></section>
+</div>
+
+<div id="printReport"></div>
+<dialog id="caseDialog"><div id="caseBody"></div></dialog>
+<dialog id="siteDialog"><div id="siteBody"></div></dialog>
+<dialog id="baselineDialog"><div id="baselineBody"></div></dialog>
+
+<script type="module">
+// ---- Settings: the same two public values as the licence console. ----
+const SUPABASE_URL = 'https://upqssloazcfcixwpaapn.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwcXNzbG9hemNmY2l4d3BhYXBuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODMyNjcsImV4cCI6MjExMzM1OTI2N30.OdIVw_tBzcn-rMCGWSVlVUa2WtPep_F4JiDo1l2qUSI';
+// Company sign-in shown on the sign-in page: "azure" (Microsoft Entra ID / Office 365), "google". Set by
+// build-portal.mjs from PORTAL_SSO once the provider is switched on in Supabase (see README).
+const SSO_PROVIDERS = ''.split(',').filter(p => p === 'azure' || p === 'google');
+// -----------------------------------------------------------------------
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm';
+import qrcode from 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/+esm';
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, storage: sessionStorage, detectSessionInUrl: true } });
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const day = iso => iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+const when = iso => iso ? new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+const ago = iso => { if (!iso) return 'never'; const m = Math.round((Date.now() - Date.parse(iso)) / 60000); return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
+const n = v => Number(v ?? 0).toLocaleString('en-GB');
+const KIND = { boardroom: 'Boardroom / meeting room', office: 'Office', hotel: 'Hotel', vehicle: 'Vehicle', other: 'Other' };
+const WORKFLOW = { boardroom: 'Boardroom sweep', seal: 'Seal check', hotel: 'Hotel room', vehicle: 'Vehicle', office: 'Room / office', quick: 'Quick sweep' };
+const CATEGORY = { 'tracker-near': 'Possible tracker close by', tool: 'Hacking tool', camera: 'Camera', microphone: 'Microphone / smart speaker', 'ble-sensing': 'Bluetooth camera or recorder', 'tracker-far': 'Tracker further away' };
+const OUTCOME = { 'found-removed': 'Found and removed', 'company-kit': "Company kit (it's ours)", 'personal-device': "Someone's personal device", 'not-found': 'Not found', 'false-alarm': 'False alarm', other: 'Other' };
+let me = null, orgId = null, features = [], sites = [], team = [], current = 'overview';
+const has = f => features.includes(f);
+const canAct = () => !me?.support && (me?.me.role === 'owner' || me?.me.role === 'manager');
+const isOwner = () => !me?.support && me?.me.role === 'owner';
+
+function show(text, ok = false, el = $('msg')) {
+  el.textContent = text; el.className = ok ? 'msg ok' : 'msg'; el.style.display = text ? 'block' : 'none';
+  if (ok) setTimeout(() => { if (el.textContent === text) el.style.display = 'none'; }, 5000);
+}
+async function api(action, payload = {}) {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) throw new Error('Signed out. Sign in again.');
+  const res = await fetch(`${SUPABASE_URL}/functions/v1/enterprise-dashboard`, {
+    method: 'POST', headers: { authorization: `Bearer ${session.access_token}`, apikey: SUPABASE_ANON_KEY, 'content-type': 'application/json' },
+    body: JSON.stringify({ action, orgId, ...payload }),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.message || `Request failed (${res.status})`);
+  return body;
+}
+async function guarded(btn, fn, el = $('msg')) { if (btn) btn.disabled = true; show('', false, el); try { await fn(); } catch (e) { show(e.message, false, el); } finally { if (btn) btn.disabled = false; } }
+const on = (sel, ev, fn, root = document) => root.querySelectorAll(sel).forEach(el => el.addEventListener(ev, e => fn(el, e)));
+
+// ---------------------------------------------------------------- sign in
+$('sendCode').onclick = () => guarded($('sendCode'), async () => {
+  const { error } = await sb.auth.signInWithOtp({ email: $('email').value.trim().toLowerCase(), options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+  if (error) throw new Error("We couldn't send a code to that address. Check it's the email you were invited with.");
+  $('codeStep').classList.remove('hidden'); show('Code sent. Check your inbox (and junk folder). You can also just tap the link in the email.', true, $('signinMsg'));
+}, $('signinMsg'));
+$('verify').onclick = () => guarded($('verify'), async () => {
+  const { error } = await sb.auth.verifyOtp({ email: $('email').value.trim().toLowerCase(), token: $('otp').value.trim(), type: 'email' });
+  if (error) throw new Error('That code did not work. Request a new one.');
+  await start();
+}, $('signinMsg'));
+const SSO_LABEL = { azure: 'Sign in with Microsoft', google: 'Sign in with Google' };
+if (SSO_PROVIDERS.length) {
+  $('ssoButtons').classList.remove('hidden');
+  $('ssoButtons').innerHTML = SSO_PROVIDERS.map(p => `<button class="ghost" data-sso="${p}">${SSO_LABEL[p]}</button>`).join('') + '<p class="muted small" style="margin:4px 0 0;text-align:center">or use an email code</p>';
+  on('[data-sso]', 'click', b => guarded(b, async () => {
+    const { error } = await sb.auth.signInWithOAuth({ provider: b.dataset.sso, options: { redirectTo: location.origin + location.pathname, scopes: b.dataset.sso === 'azure' ? 'email openid profile' : undefined } });
+    if (error) throw new Error("Company sign-in isn't available right now. Use an email code instead.");
+  }, $('signinMsg')), $('ssoButtons'));
+}
+{ // Coming back from company sign-in with an error (for example an account nobody invited).
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('error')) {
+    show(/signup|not allowed|not found/i.test(h.get('error_description') ?? '') ? "That account hasn't been invited to a ValeScan dashboard. Ask your organisation's ValeScan owner to invite your work email."
+      : "Company sign-in didn't work. Try again, or use an email code.", false, $('signinMsg'));
+    history.replaceState(null, '', location.pathname);
+  }
+}
+$('signout').onclick = async () => { await sb.auth.signOut(); location.hash = ''; location.reload(); };
+
+async function start() {
+  const { data: { session } } = await sb.auth.getSession();
+  $('signin').classList.toggle('hidden', !!session);
+  if (!session) return;
+  try {
+    const { orgs } = await api('me');
+    if (!orgs.length) throw new Error("This email isn't set up for a ValeScan dashboard. Ask your organisation's ValeScan owner to invite you.");
+    orgId = orgs[0].id;
+    if (orgs.length > 1) { $('orgPick').innerHTML = orgs.map(o => `<option value="${esc(o.id)}">${esc(o.name)}</option>`).join(''); $('orgPick').classList.remove('hidden');
+      $('orgPick').onchange = () => { orgId = $('orgPick').value; load(); }; }
+    await load();
+  } catch (e) { $('signin').classList.remove('hidden'); show(e.message, false, $('signinMsg')); }
+}
+async function load() {
+  me = await api('me'); features = me.features;
+  $('orgName').textContent = (me.brand?.displayName || me.org.name).toUpperCase();
+  $('brandLogo').classList.toggle('hidden', !me.brand?.logo); if (me.brand?.logo) $('brandLogo').src = me.brand.logo;
+  $('who').textContent = `${me.me.email} · ${me.me.role}${me.support ? ' (support, read-only)' : ''}`;
+  $('signout').classList.remove('hidden'); $('nav').classList.remove('hidden'); $('app').classList.remove('hidden'); $('signin').classList.add('hidden');
+  const tabs = [['overview', 'Overview'], ['cases', 'Cases'], ['places', has('fleet') ? 'Places & vehicles' : 'Places'], has('fleet') && ['vehicles', 'Vehicles'], ['allow', 'Known devices'], has('secureAreas') && ['secure', 'Secure areas'],
+    has('compliance') && ['compliance', 'Compliance'], has('tasks') && ['tasks', 'Tasks'], ['reports', 'Sweeps'],
+    has('correlation') && ['watch', 'Tracker Watch'], has('siteAlerts') && ['alerts', 'Site Alerts'], has('evidence') && ['evidence', 'Evidence'], ['people', 'People'], ['settings', 'Settings']].filter(Boolean);
+  $('nav').innerHTML = tabs.map(([k, l]) => `<button data-tab="${k}" class="${k === current ? 'on' : ''}">${l}</button>`).join('');
+  on('[data-tab]', 'click', b => go(b.dataset.tab));
+  ({ sites } = await api('listSites'));
+  ({ members: team } = await api('listMembers'));
+  await go(current);
+  const m = location.hash.match(/case=([0-9a-f-]{36})/); if (m) openCase(m[1]);
+}
+async function go(tab) {
+  current = tab;
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  document.querySelectorAll('section[id^="tab-"]').forEach(s => s.classList.toggle('hidden', s.id !== `tab-${tab}`));
+  show('');
+  try { await ({ overview, cases, places, vehicles, allow, secure, compliance, tasks, reports, watch, alerts, evidence, people, settings })[tab](); } catch (e) { show(e.message); }
+}
+
+// ---------------------------------------------------------------- overview
+async function overview() {
+  const [o, ob] = await Promise.all([api('overview'), me.support ? { hidden: true, steps: [] } : api('onboarding').catch(() => ({ hidden: true, steps: [] }))]);
+  const left = ob.steps.filter(x => !x.done).length;
+  const getStarted = !ob.hidden && left ? `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Getting started · ${ob.steps.length - left} of ${ob.steps.length} done</h2>
+      ${canAct() ? '<button class="ghost small" id="obHide">Hide this</button>' : ''}</div>
+    <p class="muted small">A few steps to get the most out of your pilot. Each one ticks itself off.</p>
+    <div class="steps">${ob.steps.map(x => `<div class="step ${x.done ? 'done' : ''}" data-go="${esc(x.tab)}"><b>${esc(x.label)}</b><span>${esc(x.hint)}</span></div>`).join('')}</div></div>` : '';
+  const max = Math.max(1, ...o.places.map(p => p.sweeps));
+  $('tab-overview').innerHTML = `${getStarted}
+    <div class="card"><div class="grid">
+      ${[['Phones with ValeScan', n(o.phonesActive)], ['Phones in use (30 days)', o.usagePct30d === null ? '—' : `${o.usagePct30d}%`], ['Sweeps this week', n(o.sweeps7d)],
+        ['Clear (30 days)', o.clearPct30d === null ? '—' : `${o.clearPct30d}%`], ['Open cases', n(o.openCases), o.highCases > 0],
+        ['Waiting to be acknowledged', n(o.overdueCases), o.overdueCases > 0], has('compliance') && ['Places overdue a sweep', n(o.overdueSweeps), o.overdueSweeps > 0],
+        has('correlation') && ['Possibly following staff', n(o.followingCases), o.followingCases > 0]]
+        .filter(Boolean).map(([k, v, a]) => `<div class="stat ${a ? 'alert' : ''}"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}
+    </div><p class="muted small" style="margin:10px 0 0">Last 30 days: ${n(o.platforms30d.android)} Android and ${n(o.platforms30d.ios)} iPhone sweeps. iPhone sweeps check Bluetooth only (Apple doesn't allow Wi-Fi scanning), and each sweep says what it covered.</p></div>
+    ${usageCard(o)}
+    <div class="two">
+      <div class="card"><h2>Latest cases</h2>${o.recentCases.length ? `<table><tbody>${o.recentCases.map(k => `<tr class="click" data-case="${esc(k.id)}">
+        <td><span class="pill ${esc(k.severity)}">${esc(k.severity)}</span></td><td>${esc(k.title)}${k.correlation ? ' <span class="pill high">may be following</span>' : ''}</td>
+        <td class="muted">${ago(k.opened_at)}</td><td><span class="pill ${esc(k.status)}">${esc(k.status)}</span></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No open cases. Clean sweeps never create work.</p>'}</div>
+      <div class="card"><h2>Where ValeScan is used (30 days)</h2>${o.places.length ? o.places.map(p => `<div style="margin:8px 0">
+        <div class="row" style="justify-content:space-between"><span>${esc(p.place)}</span><span class="muted small">${n(p.sweeps)} sweeps${p.flagged ? ` · ${n(p.flagged)} flagged` : ''}</span></div>
+        <div class="bar"><i style="width:${Math.round(100 * p.sweeps / max)}%"></i></div></div>`).join('') : '<p class="muted">No sweeps yet.</p>'}
+        <p class="muted small">Places are by site or town only. ValeScan never sends GPS or tracks where people are.</p></div>
+    </div>`;
+  on('[data-case]', 'click', r => openCase(r.dataset.case));
+  on('[data-go]', 'click', el => go(el.dataset.go), $('tab-overview'));
+  if ($('obHide')) $('obHide').onclick = () => guarded($('obHide'), async () => { await api('hideOnboarding', { hidden: true }); await overview(); });
+}
+
+function usageCard(o) {
+  const t = o.usageTrend ?? [];
+  if (!t.length) return '';
+  const top = Math.max(1, ...t.map(w => w.phones));
+  const teams = o.usageByTeam;
+  return `<div class="card"><h2>Is it being used?</h2>
+    <p class="muted small">Phones that sent at least one sweep each week, out of ${n(o.phonesActive)}. Counted in phones, never people: nobody's own use is shown.</p>
+    <div class="spark">${t.map(w => `<div title="Week of ${esc(day(w.week))}: ${n(w.phones)} phones, ${n(w.sweeps)} sweeps"><i style="height:${Math.round(100 * w.phones / top)}%"></i><span>${w.pct === null ? '' : `${w.pct}%`}</span></div>`).join('')}</div>
+    <p class="muted small" style="margin:4px 0 0">Last 12 weeks, oldest on the left.</p>
+    ${teams && teams.teams.length ? `<h3 style="margin-top:14px">By team (last 30 days)</h3><table><tbody>${teams.teams.map(x => `<tr><td>${esc(x.team)}</td><td style="width:45%"><div class="bar"><i style="width:${x.pct}%"></i></div></td><td class="small">${x.pct}% · ${n(x.inUse)} of ${n(x.phones)} phones</td></tr>`).join('')}</tbody></table>
+      <p class="muted small">Teams with fewer than 5 phones are grouped as "Other teams"${teams.hiddenPhones ? `, and ${n(teams.hiddenPhones)} phones in very small teams aren't shown at all` : ''}, so no one person can be picked out.</p>` : ''}</div>`;
+}
+
+// ---------------------------------------------------------------- vehicles
+async function vehicles() {
+  const { vehicles: list } = await api('listVehicles');
+  const vt = { fleet: 'Fleet', pool: 'Pool', personal: 'Personal' };
+  $('tab-vehicles').innerHTML = `<div class="card"><h2>Company vehicles</h2>
+    <p class="muted small">Each vehicle's latest sweeps, whoever did them, against its approved list ("what should be on it"). Add vehicles or import a fleet list under Places. Personal cars are only here if the company added them.</p>
+    <div class="row"><input id="vFind" placeholder="Find a registration or name" style="max-width:260px"></div>
+    <div style="overflow:auto;margin-top:8px"><table><thead><tr><th>Vehicle</th><th>Type</th><th>Last swept</th><th>Last result</th><th>Not on approved list</th><th>Approved devices</th><th>Open cases</th></tr></thead><tbody id="vRows">
+    ${list.length ? list.map(v => `<tr class="click" data-veh="${esc(v.id)}" data-find="${esc(`${v.reg ?? ''} ${v.name}`.toLowerCase())}"><td><b>${esc(v.reg ?? '')}</b> ${esc(v.name)}</td><td>${esc(vt[v.type] ?? '')}</td>
+      <td class="small">${v.lastSweptAt ? ago(v.lastSweptAt) : '<span class="pill high">never</span>'}</td><td>${v.lastVerdict ? `<span class="pill ${esc(v.lastVerdict)}">${esc(v.lastVerdict)}</span>` : '—'}</td>
+      <td>${v.lastNew === null || v.approved === null ? '—' : v.lastNew ? `<span class="pill high">${n(v.lastNew)}</span>` : '0'}</td><td>${v.approved === null ? '<span class="muted small">not set yet</span>' : n(v.approved)}</td>
+      <td>${v.openCases ? `<span class="pill high">${n(v.openCases)}</span>` : '0'}</td></tr>`).join('') : '<tr><td colspan="7" class="muted">No vehicles yet. Add them under Places, or import your fleet list there.</td></tr>'}</tbody></table></div></div>
+    <div class="card hidden" id="vDetail"></div>`;
+  $('vFind').oninput = () => { const q = $('vFind').value.toLowerCase().trim(); document.querySelectorAll('#vRows tr[data-find]').forEach(r => r.classList.toggle('hidden', !!q && !r.dataset.find.includes(q))); };
+  on('[data-veh]', 'click', r => vehicleDetail(r.dataset.veh), $('tab-vehicles'));
+}
+const TYPE_LABEL = { 'video-conferencing': 'Video conferencing', 'av-display': 'Screens and AV', printer: 'Printers', phone: 'Phones and tablets', wearable: 'Watches and wearables',
+  audio: 'Headphones and speakers', computer: 'Computers', camera: 'Cameras', 'smart-home': 'Smart building and IoT', network: 'Network kit', tracker: 'Trackers', vehicle: 'Vehicle systems', other: 'Other' };
+const devList = (ds, empty) => ds.length ? `<ul class="devs">${ds.map(d => `<li><span class="tag">${esc(TYPE_LABEL[d.type] ?? 'Other')}</span> ${esc(d.label)} <span class="fp">${esc(d.fp)}</span></li>`).join('')}</ul>` : `<p class="muted small">${empty}</p>`;
+async function vehicleDetail(siteId) {
+  const v = await api('vehicleHistory', { siteId });
+  const box = $('vDetail'); box.classList.remove('hidden');
+  box.innerHTML = `<div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(v.site.vehicle_reg ?? '')} ${esc(v.site.name)}</h2>
+      <div class="row"><button class="ghost small" id="vPrint">Print history</button><button class="ghost small" id="vClose">Close</button></div></div>
+    ${v.openCases.length ? `<p><span class="pill high">${n(v.openCases.length)} open case${v.openCases.length > 1 ? 's' : ''}</span> ${v.openCases.map(k => `<a href="#" data-case="${esc(k.id)}" style="color:var(--gold)">${esc(k.title)}</a>`).join(' · ')}</p>` : ''}
+    <div class="two"><div><h3>What should be on it (${n(v.approved.length)})</h3>${v.approvedAt ? `<p class="muted small">Approved ${day(v.approvedAt)} by ${esc(v.approvedBy ?? '')}. Change it under Places → this vehicle → Baseline.</p>` : ''}
+      ${devList(v.approved, 'No approved list yet. The first sweep makes a draft for a manager to sign off under Places.')}</div>
+    <div><h3>Last ${n(v.history.length)} sweeps</h3>${v.history.length ? v.history.map(h => `<div class="scan"><div class="row" style="justify-content:space-between"><b>${when(h.at)}</b>
+        <span><span class="pill ${esc(h.verdict)}">${esc(h.verdict)}</span> ${h.certificateUrl ? `<a href="${esc(h.certificateUrl)}" target="_blank" rel="noopener" style="color:var(--gold)" class="small">certificate</a>` : ''}</span></div>
+        <p class="small muted">${n(h.devices)} devices seen${h.missing.length ? ` · ${n(h.missing.length)} approved not seen this time` : ''}</p>
+        ${h.notApproved.length ? `<p class="small"><b>Not on the approved list:</b></p>${devList(h.notApproved, '')}` : v.approved.length ? '<p class="small">Everything seen is on the approved list.</p>' : ''}
+        ${h.newSinceLast.length ? `<p class="small"><b>New since the sweep before:</b></p>${devList(h.newSinceLast, '')}` : ''}</div>`).join('') : '<p class="muted">Not swept yet.</p>'}</div></div>`;
+  $('vClose').onclick = () => box.classList.add('hidden');
+  $('vPrint').onclick = () => { $('printReport').innerHTML = `<div class="rpt"><h1>${esc(v.site.vehicle_reg ?? '')} ${esc(v.site.name)}</h1><div style="color:#556">Vehicle sweep history · ${esc(me.org.name)} · printed ${day(new Date().toISOString())}</div>${box.querySelector('.two').outerHTML}</div>`; window.print(); };
+  on('[data-case]', 'click', a => openCase(a.dataset.case), box);
+  box.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ---------------------------------------------------------------- secure areas
+async function secure() {
+  const { areas, types } = await api('secureAreas');
+  $('tab-secure').innerHTML = `<div class="card"><h2>Secure areas</h2>
+    <p class="muted small">For rooms where no unapproved smart device should be: board rooms, SCIFs, data rooms. In a secure area the company-wide known-device list doesn't apply; only devices approved for that room are expected, and everything else is counted on every sweep (or opens a case, if you choose "flag"). Make a place a secure area under Places → Edit. Only device types and counts are kept here: never whose device it was.</p></div>
+    ${areas.length ? areas.map(a => `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(a.name)}</h2><span class="pill">${a.mode === 'flag' ? 'counts and opens cases' : 'counts only'}</span></div>
+      <p class="muted small">${n(a.sweeps90d)} sweeps in 90 days.</p>
+      ${a.recent.length ? `<table><thead><tr><th>When</th><th>Unapproved</th><th>Of all seen</th><th>What they were</th></tr></thead><tbody>${a.recent.map(r => `<tr><td class="small">${when(r.at)}</td>
+        <td>${r.unapproved ? `<span class="pill high">${n(r.unapproved)}</span>` : '0'}</td><td>${n(r.total)}</td>
+        <td class="small">${Object.entries(r.byType).sort((x, y) => y[1] - x[1]).map(([k, c]) => `${esc(types[k] ?? k)} ${n(c)}`).join(' · ') || '—'}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Not swept since it became a secure area.</p>'}</div>`).join('')
+      : '<div class="card"><p class="muted">No secure areas yet.</p></div>'}`;
+}
+
+// ---------------------------------------------------------------- cases
+async function cases(filter = 'open') {
+  const { cases: list } = await api('listCases', { status: filter });
+  $('tab-cases').innerHTML = `<div class="card">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Cases</h2>
+      <select id="caseFilter" style="width:auto"><option value="open">Open</option><option value="closed">Closed</option><option value="all">All</option></select></div>
+    <p class="muted small">Only real flags become cases: unknown, suspicious, not on your allow-list and not part of the place's approved baseline. The same device seen by several people is one case.</p>
+    <div style="overflow:auto"><table><thead><tr><th>Priority</th><th>What</th><th>Where</th><th>Seen</th><th>With</th><th>Status</th></tr></thead><tbody>
+    ${list.length ? list.map(k => `<tr class="click" data-case="${esc(k.id)}"><td><span class="pill ${esc(k.severity)}">${esc(k.severity)}</span></td>
+      <td>${esc(k.title)}<br><small class="muted">${esc(CATEGORY[k.category] ?? k.category)}${k.correlation ? ` · <b style="color:var(--red)">${k.correlation === 'following' ? 'may be following someone' : 'seen around several staff'} (${esc(k.correlation_likelihood)})</b>` : ''}</small></td>
+      <td>${esc(k.site_name ?? 'Not at a listed place')}</td><td>${n(k.sightings)}× by ${n(k.reporters)} ${k.reporters === 1 ? 'person' : 'people'}<br><small class="muted">last ${ago(k.last_seen_at)}</small></td>
+      <td>${esc(k.assignee ?? '—')}</td><td><span class="pill ${esc(k.overdue ? 'overdue' : k.status)}">${esc(k.overdue ? 'not acknowledged' : k.status)}</span></td></tr>`).join('')
+      : '<tr><td colspan="6" class="muted">Nothing here.</td></tr>'}</tbody></table></div></div>`;
+  $('caseFilter').value = filter; $('caseFilter').onchange = () => cases($('caseFilter').value);
+  on('[data-case]', 'click', r => openCase(r.dataset.case));
+}
+async function openCase(caseId) {
+  const d = await api('getCase', { caseId });
+  const k = d.case;
+  const act = canAct() && k.status !== 'closed';
+  $('caseBody').innerHTML = `
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(k.title)}</h2><button class="ghost small" data-close>Close</button></div>
+    <p><span class="pill ${esc(k.severity)}">${esc(k.severity)} priority</span> <span class="pill ${esc(k.status)}">${esc(k.status)}</span>
+      ${k.correlation ? `<span class="pill high">${k.correlation === 'following' ? 'may be following someone' : 'seen around several staff'} · ${esc(k.correlation_likelihood)}</span>` : ''}</p>
+    <p class="muted small">${esc(CATEGORY[k.category] ?? k.category)} · ${esc(d.site ? `${d.site.name}${d.site.town ? `, ${d.site.town}` : ''}` : 'Not at a listed place')} · opened ${when(k.opened_at)} · ${n(k.sightings)} sightings by ${n(k.reporters)} ${k.reporters === 1 ? 'person' : 'people'}</p>
+    ${(k.detail ?? []).length ? `<ul class="small">${k.detail.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    <p class="fp">${esc(k.fingerprint)}</p>
+    ${act ? `<div class="card"><div class="row">
+      ${k.status === 'open' ? '<button data-op="acknowledge">Acknowledge</button>' : ''}
+      ${k.status !== 'investigating' ? '<button class="ghost" data-op="investigate">Investigating</button>' : ''}
+      <select id="assignTo" style="width:auto"><option value="">Assign to…</option>${d.team.map(m => `<option value="${esc(m.id)}" ${m.id === k.assignee_id ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select>
+      ${has('valeSweep') ? '<button class="ghost" id="valeBtn">Ask Vale Strategic to sweep</button>' : ''}
+    </div>
+    <div class="grid" style="margin-top:8px"><div><label>What did it turn out to be?</label><select id="outcome">${Object.entries(OUTCOME).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></div>
+      <div id="kitBox"><label><input type="checkbox" id="kitAllow" checked> Add to allow-list so it isn't flagged again</label>
+        <label><input type="checkbox" id="kitEverywhere"> Everywhere (not just this place)</label></div></div>
+    <label>Note (optional)</label><textarea id="closeNote"></textarea>
+    <div class="row" style="margin-top:8px"><button class="danger" data-op="close">Close case</button><button class="ghost" data-op="note">Add note only</button></div></div>`
+    : k.status === 'closed' && canAct() ? `<p>Closed: ${esc(OUTCOME[k.outcome] ?? k.outcome)}${k.closing_note ? ` — ${esc(k.closing_note)}` : ''}</p><button class="ghost" data-op="reopen">Reopen</button>` : ''}
+    <div class="two"><div><h2>Timeline</h2><div class="timeline">${d.events.map(e => `<div>${when(e.at)} · ${esc(e.actor)} · ${esc(e.kind.replace(/_/g, ' '))}${e.note ? ` — ${esc(e.note)}` : ''}</div>`).join('') || '<div class="muted">—</div>'}</div></div>
+      <div><h2>Sightings</h2><div class="timeline">${d.sightings.map(s => `<div>${when(s.at)} · ${esc(s.by)}${s.rssi !== null ? ` · ${s.rssi} dBm` : ''}</div>`).join('')}</div></div></div>
+    <p class="msg" id="caseMsg"></p>`;
+  $('caseDialog').showModal();
+  $('caseBody').querySelector('[data-close]').onclick = () => { $('caseDialog').close(); history.replaceState(null, '', location.pathname); };
+  const refresh = async () => { await openCase(caseId); if (current === 'cases' || current === 'overview') await go(current); };
+  on('[data-op]', 'click', b => guarded(b, async () => {
+    const op = b.dataset.op;
+    await api('updateCase', { caseId, op, outcome: $('outcome')?.value, note: $('closeNote')?.value, allowList: $('kitAllow')?.checked, allowEverywhere: $('kitEverywhere')?.checked });
+    await refresh();
+  }, $('caseMsg')), $('caseBody'));
+  if ($('assignTo')) $('assignTo').onchange = () => guarded(null, async () => { if ($('assignTo').value) { await api('updateCase', { caseId, op: 'assign', memberId: $('assignTo').value }); await refresh(); } }, $('caseMsg'));
+  if ($('outcome')) { const t = () => $('kitBox').classList.toggle('hidden', $('outcome').value !== 'company-kit'); $('outcome').onchange = t; t(); }
+  if ($('valeBtn')) $('valeBtn').onclick = () => guarded($('valeBtn'), async () => {
+    const urgent = confirm('Is this urgent? OK = urgent, Cancel = standard.');
+    await api('requestSweep', { caseId, urgency: urgent ? 'urgent' : 'standard', note: $('closeNote').value });
+    show('Vale Strategic has been asked to get in touch about a professional sweep.', true, $('caseMsg')); await openCase(caseId);
+  }, $('caseMsg'));
+}
+
+// ---------------------------------------------------------------- places, QR, baselines, fleet
+async function places() {
+  ({ sites } = await api('listSites'));
+  const kinds = [...new Set(sites.map(s => s.kind))];
+  $('tab-places').innerHTML = `<div class="card">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Places${has('fleet') ? ' & vehicles' : ''}</h2>
+      <div class="row noprint">${canAct() ? '<button id="addSite">Add a place</button>' : ''}${has('qrLocations') && sites.length ? '<button class="ghost" id="printQr">Print QR stickers</button>' : ''}</div></div>
+    <p class="muted small">Staff pick the place in the app${has('qrLocations') ? ', or scan its QR sticker' : ''}. The first sweep of a place becomes its draft baseline; once you approve it, later sweeps only flag what's new.</p>
+    <input id="siteFilter" placeholder="Find a place, registration or town" style="margin:8px 0">
+    <div style="overflow:auto"><table><thead><tr><th>Name</th><th>Kind</th><th>Area</th><th>Baseline</th><th>Last swept</th>${has('compliance') ? '<th>Every</th>' : ''}<th></th></tr></thead><tbody id="siteRows"></tbody></table></div></div>
+    ${has('fleet') && canAct() ? `<div class="card noprint"><h2>Import fleet (CSV)</h2>
+      <p class="muted small">One vehicle per line: registration, type (fleet / pool / personal), region, department, name. Already-listed registrations are skipped.</p>
+      <textarea id="fleetCsv" placeholder="AB12 CDE, fleet, North, Logistics, Van 14"></textarea>
+      <div class="row" style="margin-top:8px"><label style="margin:0">Sweep every</label><input id="fleetEvery" type="number" min="1" max="365" placeholder="days" style="width:90px"><button id="importFleet">Import</button></div></div>` : ''}
+    <div id="qrArea"></div>`;
+  const render = () => {
+    const f = $('siteFilter').value.trim().toLowerCase();
+    const rows = sites.filter(s => !f || [s.name, s.vehicle_reg, s.town, s.region, s.department].some(v => (v ?? '').toLowerCase().includes(f)));
+    $('siteRows').innerHTML = rows.length ? rows.slice(0, 1000).map(s => `<tr>
+      <td><b>${esc(s.name)}</b>${s.vehicle_reg ? `<br><small class="muted">${esc(s.vehicle_reg)} · ${esc(s.vehicle_type)}</small>` : ''}</td><td>${esc(KIND[s.kind] ?? s.kind)}</td>
+      <td class="small">${esc([s.town, s.region, s.department].filter(Boolean).join(' · ') || '—')}</td>
+      <td><button class="ghost small" data-bl="${esc(s.id)}"><span class="pill ${esc(s.baseline)}">${s.baseline === 'none' ? 'not yet' : esc(s.baseline)}</span></button></td>
+      <td class="small">${ago(s.last_swept_at)}<br><span class="muted">${n(s.sweeps_90d)} in 90 days</span></td>
+      ${has('compliance') ? `<td class="small">${s.sweep_interval_days ? `${s.sweep_interval_days} days` : '—'}</td>` : ''}
+      <td>${canAct() ? `<button class="ghost small" data-edit="${esc(s.id)}">Edit</button>` : ''}</td></tr>`).join('')
+      : `<tr><td colspan="7" class="muted">${sites.length ? 'No match.' : 'No places yet. Add your boardrooms, offices and (on Enterprise) vehicles.'}</td></tr>`;
+    on('[data-edit]', 'click', b => editSite(sites.find(s => s.id === b.dataset.edit)), $('siteRows'));
+    on('[data-bl]', 'click', b => openBaseline(b.dataset.bl), $('siteRows'));
+  };
+  $('siteFilter').oninput = render; render();
+  if ($('addSite')) $('addSite').onclick = () => editSite(null);
+  if ($('printQr')) $('printQr').onclick = () => printQr(kinds);
+  if ($('importFleet')) $('importFleet').onclick = () => guarded($('importFleet'), async () => {
+    const r = await api('importFleet', { csv: $('fleetCsv').value, sweepIntervalDays: $('fleetEvery').value || null });
+    $('fleetCsv').value = ''; show(`${n(r.added)} vehicles added${r.skipped ? `, ${n(r.skipped)} already listed` : ''}.`, true); await places();
+  });
+}
+function editSite(s) {
+  const responders = team.filter(m => m.role !== 'viewer' && m.status !== 'disabled');
+  $('siteBody').innerHTML = `<h2>${s ? 'Edit place' : 'Add a place'}</h2>
+    <div class="grid"><div><label>Name</label><input id="sName" value="${esc(s?.name ?? '')}" placeholder="Boardroom 2, Leeds office, Van 14"></div>
+      <div><label>Kind</label><select id="sKind">${Object.entries(KIND).filter(([k]) => k !== 'vehicle' || has('fleet')).map(([k, l]) => `<option value="${k}" ${s?.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      <div><label>Town (optional, no addresses)</label><input id="sTown" value="${esc(s?.town ?? '')}"></div>
+      ${has('routing') ? `<div><label>Region</label><input id="sRegion" value="${esc(s?.region ?? '')}"></div><div><label>Department</label><input id="sDept" value="${esc(s?.department ?? '')}"></div>
+      <div><label>Responder (gets its cases)</label><select id="sResp"><option value="">Automatic</option>${responders.map(m => `<option value="${esc(m.id)}" ${s?.responder_id === m.id ? 'selected' : ''}>${esc(m.name ?? m.email)}</option>`).join('')}</select></div>` : ''}
+      ${has('compliance') ? `<div><label>Sweep every (days, optional)</label><input id="sEvery" type="number" min="1" max="365" value="${esc(s?.sweep_interval_days ?? '')}"></div>` : ''}
+      ${has('secureAreas') ? `<div><label>Secure area</label><select id="sSecure">${[['off', 'No'], ['count', 'Yes: count every unapproved device'], ['flag', 'Yes: count and open a case for each']].map(([k, l]) => `<option value="${k}" ${(s?.secure_mode ?? 'off') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        <p class="muted small">The company-wide known-device list won't apply here.</p></div>` : ''}
+      <div id="vehBox"><label>Registration</label><input id="sReg" value="${esc(s?.vehicle_reg ?? '')}"><label>Vehicle type</label>
+        <select id="sVType">${['fleet', 'pool', 'personal'].map(t => `<option ${s?.vehicle_type === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>
+    <div class="row" style="margin-top:14px"><button id="sSave">Save</button><button class="ghost" id="sCancel">Cancel</button>${s ? '<button class="danger" id="sArchive" style="margin-left:auto">Remove</button>' : ''}</div>
+    <p class="msg" id="sMsg"></p>`;
+  const veh = () => $('vehBox').classList.toggle('hidden', $('sKind').value !== 'vehicle'); $('sKind').onchange = veh; veh();
+  $('siteDialog').showModal();
+  $('sCancel').onclick = () => $('siteDialog').close();
+  $('sSave').onclick = () => guarded($('sSave'), async () => {
+    await api('saveSite', { siteId: s?.id, name: $('sName').value, kind: $('sKind').value, town: $('sTown').value, region: $('sRegion')?.value, department: $('sDept')?.value,
+      responderId: $('sResp')?.value || null, sweepIntervalDays: $('sEvery')?.value || null, vehicleReg: $('sReg').value, vehicleType: $('sVType').value, secureMode: $('sSecure')?.value });
+    $('siteDialog').close(); await places();
+  }, $('sMsg'));
+  if ($('sArchive')) $('sArchive').onclick = () => { if (confirm(`Remove ${s.name}? Its sweep history stays.`)) guarded($('sArchive'), async () => { await api('archiveSite', { siteId: s.id }); $('siteDialog').close(); await places(); }, $('sMsg')); };
+}
+function qrImg(text) { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createDataURL(6, 2); }
+function printQr() {
+  const list = sites.filter(s => s.qr_token);
+  $('qrArea').innerHTML = `<div class="card"><div class="row noprint" style="justify-content:space-between"><h2 style="margin:0">QR stickers</h2><button id="doPrint">Print</button></div>
+    <p class="muted small noprint">Stick one on each boardroom door or vehicle dashboard. Scanning it in ValeScan (or with the phone camera) starts the right sweep for that place.</p>
+    <div class="qrsheet">${list.map(s => `<div class="qr"><img alt="" src="${qrImg(`valescan-enterprise://site/${s.qr_token}`)}"><b>${esc(s.name)}</b><small>${esc(s.vehicle_reg ?? KIND[s.kind])} · Scan with ValeScan before use</small></div>`).join('')}</div></div>`;
+  $('doPrint').onclick = () => { if (canAct()) api('qrPrinted').catch(() => {}); window.print(); }; $('qrArea').scrollIntoView();
+}
+async function openBaseline(siteId) {
+  const d = await api('getBaseline', { siteId });
+  const draft = d.draft?.devices ?? [], approved = d.approved?.devices ?? [];
+  $('baselineBody').innerHTML = `<div class="row" style="justify-content:space-between"><h2 style="margin:0">Baseline · ${esc(d.site.name)}</h2><button class="ghost small" id="blClose">Close</button></div>
+    <p class="muted small">The known-good picture of this place: everything that's meant to be here. Sweeps only flag what's new against it. Staff never see or change it.</p>
+    ${d.refreshDue ? '<p class="pill medium">Due a refresh (over 90 days old). Sweep the place, then approve the new draft.</p>' : ''}
+    ${draft.length ? `<div class="card"><h2>Draft from the latest sweep (${n(draft.length)} devices)</h2><p class="small">Untick anything that isn't yours, then approve.</p>
+      <div style="max-height:260px;overflow:auto">${draft.map(x => `<label style="color:var(--fg)"><input type="checkbox" class="blk" value="${esc(x.fp)}" checked> ${esc(x.label)} <span class="fp">${esc(x.fp)}</span></label>`).join('')}</div>
+      ${canAct() ? '<button id="blApprove" style="margin-top:8px">Approve baseline</button>' : ''}</div>` : ''}
+    ${d.suggestions.length ? `<div class="card"><h2>Keeps turning up (${n(d.suggestions.length)})</h2><p class="small">Seen in several recent sweeps here and never part of a case. Probably yours: add them?</p>
+      ${d.suggestions.slice(0, 50).map(x => `<label style="color:var(--fg)"><input type="checkbox" class="sug" value="${esc(x.fp)}" data-label="${esc(x.label)}" checked> ${esc(x.label)} <span class="fp">${esc(x.fp)}</span></label>`).join('')}
+      ${canAct() ? '<button id="sugAdd" class="ghost" style="margin-top:8px">Add ticked to the baseline</button>' : ''}</div>` : ''}
+    <div class="card"><h2>Approved (${n(approved.length)} devices)${d.approved ? ` · ${day(d.approved.approved_at)} by ${esc(d.approved.approved_by)}` : ''}</h2>
+      ${approved.length ? `<div style="max-height:220px;overflow:auto" class="small">${approved.map(x => `<div>${esc(x.label)} <span class="fp">${esc(x.fp)}</span></div>`).join('')}</div>` : `<p class="muted small">${draft.length ? 'Approve the draft above.' : 'Not yet: sweep this place once and the draft appears here.'}</p>`}
+      ${canAct() && d.approved ? '<button class="ghost small" id="blRe" style="margin-top:8px">Re-baseline (after a refit or new kit)</button>' : ''}</div>
+    <p class="msg" id="blMsg"></p>`;
+  $('baselineDialog').showModal();
+  $('blClose').onclick = () => $('baselineDialog').close();
+  if ($('blApprove')) $('blApprove').onclick = () => guarded($('blApprove'), async () => {
+    const fps = [...document.querySelectorAll('.blk:checked')].map(c => c.value);
+    const r = await api('approveBaseline', { siteId, fps }); show(`Approved with ${n(r.devices)} devices.`, true, $('blMsg')); await openBaseline(siteId); await places();
+  }, $('blMsg'));
+  if ($('sugAdd')) $('sugAdd').onclick = () => guarded($('sugAdd'), async () => {
+    const devices = [...document.querySelectorAll('.sug:checked')].map(c => ({ fp: c.value, label: c.dataset.label }));
+    await api('addToBaseline', { siteId, devices }); await openBaseline(siteId);
+  }, $('blMsg'));
+  if ($('blRe')) $('blRe').onclick = () => guarded($('blRe'), async () => {
+    const r = await api('rebaseline', { siteId });
+    show(r.waiting ? 'Sweep the place and a new draft will appear here. The current baseline keeps working until you approve it.' : 'New draft made from the latest sweep. Check it and approve.', true, $('blMsg'));
+    await openBaseline(siteId);
+  }, $('blMsg'));
+}
+
+// ---------------------------------------------------------------- allow-list
+async function allow() {
+  const { entries } = await api('listAllow');
+  $('tab-allow').innerHTML = `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Known devices</h2><button class="ghost small" id="aExport">Download (CSV)</button></div>
+    <p class="muted small">Your own kit (fleet trackers, meeting-room AV, conference phones, office Wi-Fi gear) that should never raise a flag. The easy ways to add things: close a case as "Company kit", or open a clean sweep under Sweeps → Devices and tick what's yours. Staff never see or manage this list. Secure areas ignore the "Everywhere" entries.</p>
+    <div class="row"><select id="aType"><option value="">All types</option>${Object.entries(TYPE_LABEL).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select><span class="muted small" id="aCount"></span></div>
+    ${canAct() ? `<div class="grid"><div><label>Device ID (from a case or sweep)</label><input id="aFp" placeholder="ble:addr:… or net:mac:…"></div><div><label>Label</label><input id="aLabel" placeholder="Teletrac box, Teams Room"></div>
+      <div><label>Applies to</label><select id="aSite"><option value="">Everywhere</option>${sites.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select></div></div>
+      <div class="row" style="margin-top:8px"><button id="aAdd">Add</button></div>
+      <details style="margin-top:10px"><summary class="small">Import a list (CSV: device ID, label)</summary><textarea id="aCsv"></textarea><button class="ghost small" id="aImport">Import</button></details>` : ''}
+    <div style="overflow:auto;margin-top:10px"><table><thead><tr><th>Label</th><th>Type</th><th>Device ID</th><th>Where</th><th>Added</th><th></th></tr></thead><tbody>
+    ${entries.length ? entries.map(a => `<tr data-type="${esc(a.device_type)}"><td>${esc(a.label)}</td><td class="small">${esc(TYPE_LABEL[a.device_type] ?? 'Other')}</td><td class="fp">${esc(a.fingerprint)}</td><td>${esc(a.site_name ?? 'Everywhere')}</td><td class="small">${day(a.created_at)}<br><span class="muted">${esc(a.added_by)}</span></td>
+      <td>${canAct() ? `<button class="danger small" data-rm="${esc(a.id)}">Remove</button>` : ''}</td></tr>`).join('') : '<tr><td colspan="6" class="muted">Empty so far.</td></tr>'}</tbody></table></div></div>`;
+  const filt = () => { const t = $('aType').value; let shown = 0; document.querySelectorAll('#tab-allow tr[data-type]').forEach(r => { const hide = !!t && r.dataset.type !== t; r.classList.toggle('hidden', hide); if (!hide) shown++; });
+    $('aCount').textContent = `${n(shown)} device${shown === 1 ? '' : 's'}`; };
+  $('aType').onchange = filt; filt();
+  $('aExport').onclick = () => guarded($('aExport'), async () => saveCsv((await api('exportAllow')).csv, 'known-devices'));
+  if ($('aAdd')) $('aAdd').onclick = () => guarded($('aAdd'), async () => { await api('addAllow', { fp: $('aFp').value.trim(), label: $('aLabel').value, siteId: $('aSite').value || null }); await allow(); });
+  if ($('aImport')) $('aImport').onclick = () => guarded($('aImport'), async () => {
+    const entries = $('aCsv').value.split(/\r?\n/).map(l => l.split(',').map(x => x.trim())).filter(([fp]) => fp).map(([fp, label]) => ({ fp, label }));
+    const r = await api('addAllow', { entries, siteId: $('aSite').value || null, source: 'csv' }); show(`${n(r.added)} added.`, true); await allow();
+  });
+  on('[data-rm]', 'click', b => { if (confirm('Remove from the allow-list? It may be flagged again.')) guarded(b, async () => { await api('removeAllow', { entryId: b.dataset.rm }); await allow(); }); }, $('tab-allow'));
+}
+
+// ---------------------------------------------------------------- compliance and tasks
+async function compliance() {
+  const c = await api('compliance');
+  $('tab-compliance').innerHTML = `<div class="card"><h2>Compliance</h2>
+    <div class="grid"><div class="stat"><b>${c.scheduled ? `${Math.round(100 * c.onSchedule / c.scheduled)}%` : '—'}</b><span>Places on schedule (${n(c.onSchedule)} of ${n(c.scheduled)})</span></div>
+      ${c.byKind.filter(k => k.places).map(k => `<div class="stat"><b>${n(k.swept90d)} / ${n(k.places)}</b><span>${esc(KIND[k.kind])} swept in 90 days</span></div>`).join('')}</div>
+    <p class="muted small">Set "Sweep every" on a place to track it here.</p>
+    <h2 style="margin-top:16px">Overdue</h2><table><tbody>${c.overdue.length ? c.overdue.map(o => `<tr><td>${esc(o.site?.name)}</td><td>${esc(KIND[o.site?.kind])}</td>
+      <td class="small">${o.never ? 'Never swept' : `${n(o.daysOver)} days overdue`}</td><td>${has('tasks') && canAct() ? `<button class="ghost small" data-task="${esc(o.siteId)}">Make a task</button>` : ''}</td></tr>`).join('') : '<tr><td class="muted">Nothing overdue.</td></tr>'}</tbody></table></div>`;
+  on('[data-task]', 'click', b => guarded(b, async () => { const s = sites.find(x => x.id === b.dataset.task);
+    await api('createTask', { siteId: b.dataset.task, title: `Sweep ${s?.name ?? 'this place'}`, dueAt: new Date(Date.now() + 2 * 86400000).toISOString() }); show('Task made.', true); }), $('tab-compliance'));
+}
+async function tasks() {
+  const [{ tasks: list }, { phones }] = await Promise.all([api('listTasks'), api('listPhones')]);
+  $('tab-tasks').innerHTML = `<div class="card"><h2>Tasks</h2><p class="muted small">Push a sweep to staff: it shows on their phone, and ticks itself off when someone sweeps that place.</p>
+    ${canAct() ? `<div class="grid"><div><label>Place</label><select id="tSite"><option value="">—</option>${sites.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select></div>
+      <div><label>Task</label><input id="tTitle" placeholder="Sweep before the 10:00 board meeting"></div><div><label>Due</label><input id="tDue" type="datetime-local"></div>
+      <div><label>Who</label><select id="tWho"><option value="">Anyone at that place</option>${phones.map(p => `<option value="${esc(p.id)}">${esc(p.label ?? p.device_label ?? 'Phone')}</option>`).join('')}</select></div></div>
+      <div class="row" style="margin-top:8px"><button id="tAdd">Send task</button></div>` : ''}
+    <table style="margin-top:10px"><thead><tr><th>Task</th><th>Place</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>
+    ${list.length ? list.map(t => `<tr><td>${esc(t.title)}</td><td>${esc(t.site_name ?? '—')}</td><td class="small">${when(t.due_at)}</td>
+      <td><span class="pill ${esc(t.overdue ? 'overdue' : t.status)}">${esc(t.overdue ? 'overdue' : t.status)}</span></td>
+      <td>${canAct() && t.status === 'open' ? `<button class="ghost small" data-cancel="${esc(t.id)}">Cancel</button>` : ''}</td></tr>`).join('') : '<tr><td colspan="5" class="muted">No tasks.</td></tr>'}</tbody></table></div>`;
+  if ($('tAdd')) $('tAdd').onclick = () => guarded($('tAdd'), async () => {
+    await api('createTask', { siteId: $('tSite').value || null, title: $('tTitle').value, dueAt: $('tDue').value ? new Date($('tDue').value).toISOString() : null, licenceId: $('tWho').value || null }); await tasks();
+  });
+  on('[data-cancel]', 'click', b => guarded(b, async () => { await api('cancelTask', { taskId: b.dataset.cancel }); await tasks(); }), $('tab-tasks'));
+}
+async function reports() {
+  const { reports: list } = await api('listReports');
+  const today = new Date().toISOString().slice(0, 10), monthAgo = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+  $('tab-reports').innerHTML = `<div class="card noprint"><h2>Report for the board</h2>
+    <p class="muted small">A one-page summary with your logo: sweeps, how many were clear, places covered and how cases were handled. Print it, or choose "Save as PDF" in the print window.</p>
+    <div class="grid"><div><label>From</label><input type="date" id="rFrom" value="${monthAgo}"></div><div><label>To</label><input type="date" id="rTo" value="${today}"></div></div>
+    <div class="row" style="margin-top:10px"><button id="rGo">Make the report</button></div></div>
+    <div class="card noprint"><h2>Download sweeps (CSV, opens in Excel)</h2>
+    <p class="muted small">Every sweep in the period with place or vehicle, result, what was checked and the certificate link. No names and no phone details.</p>
+    <div class="grid"><div><label>From</label><input type="date" id="xFrom" value="${monthAgo}"></div><div><label>To</label><input type="date" id="xTo" value="${today}"></div>
+      <div><label>Kind of place</label><select id="xKind"><option value="">All</option>${Object.entries(KIND).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></div>
+      <div><label>Result</label><select id="xVerdict"><option value="">All</option><option value="clear">Clear only</option><option value="flagged">Anything flagged</option></select></div>
+      <div><label>Place or vehicle</label><select id="xSite"><option value="">All</option>${sites.map(x => `<option value="${esc(x.id)}">${esc(x.vehicle_reg ? `${x.vehicle_reg} ` : '')}${esc(x.name)}</option>`).join('')}</select></div></div>
+    <div class="row" style="margin-top:10px"><button id="xGo">Download</button><span class="muted small" id="xMsg"></span></div></div>
+    <div class="card"><h2>Recent sweeps</h2><p class="muted small">Every sweep staff chose to send. Home and personal-vehicle sweeps stay on their phones unless they share them.</p>
+    <div style="overflow:auto"><table><thead><tr><th>When</th><th>Type</th><th>Place</th><th>Result</th><th>Checked</th><th>New vs baseline</th><th>Cases</th><th>Certificate</th><th>Devices</th></tr></thead><tbody>
+    ${list.length ? list.map(r => `<tr><td class="small">${when(r.finished_at)}</td><td>${esc(WORKFLOW[r.workflow] ?? r.workflow)}</td><td>${esc(r.site_name ?? r.place_label ?? '—')}</td>
+      <td><span class="pill ${esc(r.verdict)}">${esc(r.verdict)}</span></td><td class="small">${r.checked_ble ? 'Bluetooth' : ''}${r.checked_ble && r.checked_wifi ? ' + ' : ''}${r.checked_wifi ? 'Wi-Fi' : ''} · ${esc(r.platform === 'ios' ? 'iPhone' : 'Android')}</td>
+      <td>${n(r.new_count)}</td><td>${n(r.cases_opened)}</td><td>${r.certificate_url ? `<a href="${esc(r.certificate_url)}" target="_blank" rel="noopener" style="color:var(--gold)">View</a>` : '—'}</td>
+      <td>${r.site_id && r.workflow !== 'hotel' ? `<button class="ghost small" data-devs="${esc(r.id)}">Devices</button>` : ''}</td></tr>`).join('') : '<tr><td colspan="9" class="muted">No sweeps yet.</td></tr>'}</tbody></table></div></div>`;
+  $('rGo').onclick = () => guarded($('rGo'), async () => printReport(await api('summary', { from: $('rFrom').value, to: $('rTo').value })));
+  $('xGo').onclick = () => guarded($('xGo'), async () => {
+    const v = $('xVerdict').value;
+    const r = await api('exportSweeps', { from: $('xFrom').value, to: $('xTo').value, kinds: $('xKind').value ? [$('xKind').value] : [], siteIds: $('xSite').value ? [$('xSite').value] : [],
+      verdicts: v === 'clear' ? ['clear'] : v === 'flagged' ? ['look', 'check'] : [] });
+    $('xMsg').textContent = `${n(r.rows)} sweeps.`; saveCsv(r.csv, `sweeps-${$('xFrom').value}-to-${$('xTo').value}`);
+  });
+  on('[data-devs]', 'click', b => sweepDevices(b.dataset.devs), $('tab-reports'));
+}
+function saveCsv(csv, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `${name}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+async function sweepDevices(reportId) {
+  const r = await api('sweepDevices', { reportId });
+  const place = sites.find(x => x.id === r.siteId);
+  $('siteBody').innerHTML = `<h2>Devices seen · ${esc(place?.name ?? '')}</h2><p class="muted small">${when(r.at)}. Tick the ones that are yours to add them to the known-device list.</p>
+    <div class="row"><button class="ghost small" id="dAll">Tick all</button><button class="ghost small" id="dNone">Untick all</button></div>
+    <div style="max-height:50vh;overflow:auto;margin-top:8px"><table><tbody>${r.devices.map(d => `<tr><td><input type="checkbox" class="dPick" value="${esc(d.fp)}"></td><td>${esc(d.label)}</td><td class="small">${esc(TYPE_LABEL[d.type] ?? 'Other')}</td><td class="fp">${esc(d.fp)}</td></tr>`).join('') || '<tr><td class="muted">No device list on this sweep.</td></tr>'}</tbody></table></div>
+    ${canAct() ? `<div class="grid" style="margin-top:10px"><div><label>Add to</label><select id="dWhere"><option value="here">${esc(place?.name ?? 'This place')} only</option>${me.me.scoped ? '' : '<option value="all">Everywhere</option>'}</select></div></div>
+    <div class="row" style="margin-top:10px"><button id="dAdd">Add ticked</button><button class="ghost" id="dCancel">Close</button></div>` : '<div class="row" style="margin-top:10px"><button class="ghost" id="dCancel">Close</button></div>'}<p class="msg" id="dMsg"></p>`;
+  $('siteDialog').showModal();
+  $('dCancel').onclick = () => $('siteDialog').close();
+  if ($('dAll')) { $('dAll').onclick = () => document.querySelectorAll('.dPick').forEach(c => { c.checked = true; }); $('dNone').onclick = () => document.querySelectorAll('.dPick').forEach(c => { c.checked = false; }); }
+  if ($('dAdd')) $('dAdd').onclick = () => guarded($('dAdd'), async () => {
+    const fps = [...document.querySelectorAll('.dPick:checked')].map(c => c.value);
+    if (!fps.length) throw new Error('Tick at least one device.');
+    const res = await api('addAllowFromSweep', { reportId, fps, where: $('dWhere').value });
+    $('siteDialog').close(); show(`${n(res.added)} added to the known-device list.`, true);
+  }, $('dMsg'));
+}
+function printReport({ summary: s, brand, scoped }) {
+  const name = brand?.displayName || me.org.name;
+  const last = new Date(Date.parse(s.to) - 86400000).toISOString();
+  const pct = (a, b) => b ? `${Math.round(100 * a / b)}%` : '—';
+  const mins = m => m === null ? '—' : m < 60 ? `${m} min` : m < 2880 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} days`;
+  $('printReport').innerHTML = `<div class="rpt">
+    <div class="rhead"><div>${brand?.logo ? `<img alt="" src="${esc(brand.logo)}">` : ''}<h1>${esc(name)}</h1><div style="color:#556">Counter-surveillance sweep report · ${day(s.from)} to ${day(last)}${scoped ? ' · your area' : ''}</div></div>
+      <span class="badge">VALESCAN ENTERPRISE</span></div>
+    <div class="kpis"><div><b>${n(s.sweeps)}</b><span>Sweeps</span></div><div><b>${s.clearPct === null ? '—' : `${s.clearPct}%`}</b><span>Clear</span></div>
+      <div><b>${n(s.people)}</b><span>People sweeping</span></div><div><b>${n(s.placesSwept)} / ${n(s.placesTotal)}</b><span>Places swept</span></div>
+      <div><b>${n(s.casesOpened)}</b><span>Cases opened${s.casesHigh ? ` (${n(s.casesHigh)} high)` : ''}</span></div><div><b>${n(s.casesClosed)}</b><span>Cases closed</span></div>
+      <div><b>${mins(s.medianAckMinutes)}</b><span>Typical time to acknowledge</span></div><div><b>${n(s.openNow)}</b><span>Still open at period end</span></div></div>
+    <h2>SWEEPS BY TYPE</h2><table><tbody>${s.byWorkflow.length ? s.byWorkflow.map(w => `<tr><td>${esc(WORKFLOW[w.workflow] ?? w.workflow)}</td><td style="text-align:right">${n(w.sweeps)}</td><td style="text-align:right">${pct(w.sweeps, s.sweeps)}</td></tr>`).join('') : '<tr><td>No sweeps in this period.</td></tr>'}</tbody></table>
+    <h2>MOST-SWEPT PLACES</h2><table><thead><tr><th>Place</th><th style="text-align:right">Sweeps</th><th style="text-align:right">Flagged</th></tr></thead><tbody>${s.topPlaces.length ? s.topPlaces.map(p => `<tr><td>${esc(p.name)}</td><td style="text-align:right">${n(p.sweeps)}</td><td style="text-align:right">${n(p.flagged)}</td></tr>`).join('') : '<tr><td colspan="3">No sweeps at listed places.</td></tr>'}</tbody></table>
+    <h2>HOW CASES WERE CLOSED</h2><table><tbody>${s.outcomes.length ? s.outcomes.map(x => `<tr><td>${esc(OUTCOME[x.outcome] ?? x.outcome)}</td><td style="text-align:right">${n(x.count)}</td></tr>`).join('') : '<tr><td>No cases closed in this period.</td></tr>'}</tbody></table>
+    <p style="margin-top:14px">Sweeps by ${n(s.android)} Android and ${n(s.ios)} iPhone checks. iPhone sweeps check Bluetooth only. Clean sweeps create no work; only unknown devices that aren't on the company allow-list or in a place's approved baseline become cases.</p>
+    <footer>Made ${when(new Date().toISOString())} by ${esc(me.me.email)} with ValeScan Enterprise from Vale Strategic. Places are recorded by site or town only; ValeScan never records GPS or tracks staff.</footer></div>`;
+  document.body.classList.add('report');
+  const done = () => { document.body.classList.remove('report'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  window.print();
+}
+
+// ---------------------------------------------------------------- Executive
+async function watch() {
+  const { cases: list } = await api('trackerWatch');
+  $('tab-watch').innerHTML = `<div class="card"><h2>Organisation-wide Tracker Watch</h2>
+    <p class="muted small">A device that one person's phone saw at two or more different places within 72 hours (it may be following them), or that turned up around three or more of your people. Always a likelihood, never a certainty: "likely" means a fixed-address device; "possible" means one whose address rotates, so identical devices can look the same.</p>
+    <table><thead><tr><th>What</th><th>Pattern</th><th>Likelihood</th><th>Seen</th><th>Status</th></tr></thead><tbody>
+    ${list.length ? list.map(k => `<tr class="click" data-case="${esc(k.id)}"><td>${esc(k.title)}</td><td>${k.correlation === 'following' ? 'May be following someone' : 'Around several staff'}</td>
+      <td><span class="pill ${k.correlation_likelihood === 'likely' ? 'high' : 'medium'}">${esc(k.correlation_likelihood)}</span></td><td>${n(k.sightings)}× by ${n(k.reporters)}</td><td><span class="pill ${esc(k.status)}">${esc(k.status)}</span></td></tr>`).join('')
+      : '<tr><td colspan="5" class="muted">Nothing correlated across places or people.</td></tr>'}</tbody></table></div>`;
+  on('[data-case]', 'click', r => openCase(r.dataset.case), $('tab-watch'));
+}
+async function evidence() {
+  const today = new Date().toISOString().slice(0, 10), monthAgo = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+  $('tab-evidence').innerHTML = `<div class="card"><h2>Evidence pack</h2>
+    <p class="muted small">Every sweep is chained: each one's hash covers the one before, so an edited, removed or reordered record shows up. The pack is signed by ValeScan, so anyone can check it hasn't been changed since.</p>
+    <div class="grid"><div><label>From</label><input type="date" id="eFrom" value="${monthAgo}"></div><div><label>To</label><input type="date" id="eTo" value="${today}"></div></div>
+    <div class="row" style="margin-top:10px"><button id="eGo">Build and download</button></div><div id="eOut" style="margin-top:10px"></div></div>`;
+  $('eGo').onclick = () => guarded($('eGo'), async () => {
+    const r = await api('evidence', { from: $('eFrom').value, to: $('eTo').value });
+    $('eOut').innerHTML = `<p>${n(r.pack.chain.reports)} sweeps · chain ${r.pack.chain.ok ? '<span class="pill clear">intact</span>' : `<span class="pill high">BROKEN at record ${r.pack.chain.brokenAt + 1}</span>`}</p>`;
+    const blob = new Blob([JSON.stringify(r, null, 2)], { type: 'application/json' });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `valescan-evidence-${me.org.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-${$('eFrom').value}-to-${$('eTo').value}.json` });
+    a.click(); URL.revokeObjectURL(a.href);
+  });
+}
+
+// ---------------------------------------------------------------- people and settings
+async function people() {
+  ({ members: team } = await api('listMembers'));
+  const scopeText = m => [m.regions.length && `regions: ${m.regions.join(', ')}`, m.departments.length && `departments: ${m.departments.join(', ')}`,
+    m.siteIds.length && `${m.siteIds.length} place${m.siteIds.length === 1 ? '' : 's'}`].filter(Boolean).join(' · ') || 'Whole organisation';
+  $('tab-people').innerHTML = `<div class="card"><h2>People</h2>
+    <p class="muted small">Owners run everything, including people and settings. Managers handle cases, places, allow-list and baselines${has('routing') ? ' for their area' : ''}. Viewers can look but not change anything. Staff using the app don't need a login here.</p>
+    <table><thead><tr><th>Name</th><th>Role</th><th>Area</th><th>Status</th><th></th></tr></thead><tbody>
+    ${team.map(m => `<tr><td>${esc(m.name ?? '')}<br><small class="muted">${esc(m.email)}</small></td><td>${esc(m.role)}</td><td class="small">${esc(scopeText(m))}</td><td>${esc(m.status)}</td>
+      <td class="row">${isOwner() ? `${m.status === 'invited' ? `<button class="ghost small" data-resend="${esc(m.id)}">Resend invite</button>` : ''}
+        <select data-role="${esc(m.id)}" style="width:auto">${['owner', 'manager', 'viewer'].map(r => `<option ${m.role === r ? 'selected' : ''}>${r}</option>`).join('')}</select>
+        <button class="${m.status === 'disabled' ? 'ghost' : 'danger'} small" data-toggle="${esc(m.id)}" data-to="${m.status === 'disabled' ? 'active' : 'disabled'}">${m.status === 'disabled' ? 'Re-enable' : 'Remove access'}</button>` : ''}</td></tr>`).join('')}
+    </tbody></table></div>
+    ${isOwner() ? `<div class="card"><h2>Invite someone</h2><div class="grid">
+      <div><label>Email</label><input id="pEmail" type="email"></div><div><label>Name</label><input id="pName"></div>
+      <div><label>Role</label><select id="pRole"><option>manager</option><option>viewer</option><option>owner</option></select></div>
+      ${has('routing') ? `<div><label>Regions (comma-separated, optional)</label><input id="pRegions" placeholder="North, Scotland"></div>
+      <div><label>Departments (optional)</label><input id="pDepts" placeholder="Logistics"></div>` : ''}</div>
+      <p class="muted small">${has('routing') ? 'Leave regions and departments empty for the whole organisation. Cases are routed to the most specific manager for each place.' : 'All cases go to the owners. Routing by region and department comes with the Enterprise tier.'}</p>
+      <button id="pInvite">Send invite</button></div>` : ''}`;
+  if ($('pInvite')) $('pInvite').onclick = () => guarded($('pInvite'), async () => {
+    await api('inviteMember', { email: $('pEmail').value, name: $('pName').value, role: $('pRole').value, regions: $('pRegions')?.value, departments: $('pDepts')?.value });
+    show('Invite sent.', true); await people();
+  });
+  on('[data-resend]', 'click', b => guarded(b, async () => { await api('resendInvite', { memberId: b.dataset.resend }); show('Invite re-sent.', true); }), $('tab-people'));
+  on('[data-role]', 'change', s => guarded(null, async () => { await api('updateMember', { memberId: s.dataset.role, role: s.value }); await people(); }), $('tab-people'));
+  on('[data-toggle]', 'click', b => guarded(b, async () => { await api('updateMember', { memberId: b.dataset.toggle, status: b.dataset.to }); await people(); }), $('tab-people'));
+}
+// ---------------------------------------------------------------- Site Alerts
+const EVENT = { drone: 'Possible drone', gnss: 'GPS jamming / interference', cell2g: 'Drop to 2G (possible fake mast)', unknown_device: 'Unknown device at 2+ stops' };
+const ASTATUS = { open: ['Open', 'high'], acknowledged: ['Acknowledged', 'medium'], known: ['Known', 'low'], closed: ['Closed', 'low'] };
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+async function alerts() {
+  const { settings: st } = await api('getSettings');
+  const filter = $('saStatus')?.value ?? '';
+  const [{ alerts: list }, { known }] = await Promise.all([api('listSiteAlerts', { status: filter || undefined, days: 30 }), api('listKnown')]);
+  const name = id => sites.find(s => s.id === id)?.name ?? '—';
+  const ready = sites.filter(s => s.geofence_lat !== null && s.geofence_lat !== undefined && (s.alert_types ?? []).length);
+  $('tab-alerts').innerHTML = `
+    ${st.site_alerts_enabled ? '' : `<div class="card"><h2>Site Alerts are off</h2><p class="small">When on, a phone that's inside one of your sites and picks up a drone or GPS jamming shares one small event, and everyone who has joined that site gets one alert. Staff opt in per site on their phone and can pause sharing at any time. Their location is never sent: the phone checks it's inside the site itself.</p>
+      ${isOwner() ? '<button id="saEnable">Switch on Site Alerts</button>' : '<p class="muted small">An owner can switch this on.</p>'}</div>`}
+    <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Alerts (30 days)</h2>
+      <div class="row"><select id="saStatus"><option value="">All</option>${Object.entries(ASTATUS).map(([k, [l]]) => `<option value="${k}" ${filter === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <button id="saCsv" class="ghost">Export CSV (90 days)</button></div></div>
+      ${list.length ? `<table><thead><tr><th>Status</th><th>What</th><th>Site</th><th>When</th><th>Phones</th><th></th></tr></thead><tbody>${list.map(a => `<tr>
+        <td><span class="pill ${ASTATUS[a.status][1]}">${esc(ASTATUS[a.status][0])}</span></td>
+        <td>${esc(a.title)}${a.estimate?.heightM != null ? `<div class="muted small">About ${esc(a.estimate.heightM)} m up · <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${esc(a.estimate.latitude)}&mlon=${esc(a.estimate.longitude)}#map=17/${esc(a.estimate.latitude)}/${esc(a.estimate.longitude)}">map</a></div>` : ''}${a.note ? `<div class="muted small">${esc(a.note)}</div>` : ''}</td>
+        <td>${esc(name(a.site_id))}</td><td class="small">${esc(when(a.first_at))}${a.last_at !== a.first_at ? `<br><span class="muted">to ${esc(when(a.last_at))}</span>` : ''}</td><td>${n(a.phones)}</td>
+        <td>${canAct() && (a.status === 'open' || a.status === 'acknowledged') ? `${a.status === 'open' ? `<button class="ghost small" data-sa="${esc(a.id)}" data-op="acknowledge">Acknowledge</button>` : ''}
+          <button class="ghost small" data-sa="${esc(a.id)}" data-op="known">Known</button><button class="ghost small" data-sa="${esc(a.id)}" data-op="close">Close</button>` : esc(a.acted_by ?? '')}</td></tr>`).join('')}</tbody></table>`
+        : '<p class="muted">No alerts. Quiet is good.</p>'}</div>
+    <div class="two">
+      <div class="card"><h2>Set up a site</h2>
+        <label>Site</label><select id="saSite">${sites.filter(s => s.kind !== 'vehicle').map(s => `<option value="${esc(s.id)}">${esc(s.name)}${ready.includes(s) ? ' (on)' : ''}</option>`).join('')}</select>
+        <div class="grid"><div><label>Latitude</label><input id="saLat" placeholder="52.9225"></div><div><label>Longitude</label><input id="saLon" placeholder="-1.4746"></div>
+          <div><label>Radius (metres)</label><input id="saRad" type="number" min="30" max="5000" value="250"></div></div>
+        <p class="muted small">Tip: right-click the building in Google Maps or OpenStreetMap to copy its position. Keep the radius to the site itself so people aren't sharing from the car park next door.</p>
+        <label>Alert on</label>${Object.entries(EVENT).map(([k, l]) => `<label class="small"><input type="checkbox" class="saType" value="${k}"> ${esc(l)}</label>`).join('')}
+        <label>Working hours (leave days empty for all hours)</label><div class="row">${DAYS.map((d, i) => `<label class="small"><input type="checkbox" class="saDay" value="${i + 1}"> ${d}</label>`).join('')}</div>
+        <div class="row"><input id="saFrom" placeholder="07:00" style="width:90px"> to <input id="saTo" placeholder="19:00" style="width:90px"></div>
+        ${canAct() ? '<div class="row" style="margin-top:10px"><button id="saSave">Save site</button><button id="saOff" class="ghost">Turn off for this site</button></div>' : ''}
+        <h3 style="margin-top:16px">People on this site</h3><div id="saSubs" class="small muted">Loading…</div></div>
+      <div class="card"><h2>Known items</h2><p class="muted small">Your own drones, contractors and kit. Matching events are kept but don't alert anyone. "Known" on an alert adds one for 12 hours.</p>
+        ${known.length ? `<table><tbody>${known.map(k => `<tr><td>${esc(k.label)}<div class="muted small">${esc(EVENT[k.type] ?? k.type)} · ${esc(k.match_key)}${k.site_id ? ` · ${esc(name(k.site_id))}` : ' · all sites'}${k.until ? ` · until ${esc(when(k.until))}` : ''}</div></td>
+          <td>${canAct() ? `<button class="ghost small" data-known="${esc(k.id)}">Remove</button>` : ''}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">None yet.</p>'}
+        ${canAct() ? `<label>Label</label><input id="kLabel" placeholder="Roof survey contractor (DJI)"><div class="grid"><div><label>Kind</label><select id="kType">${Object.entries(EVENT).map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('')}</select></div>
+          <div><label>Match</label><input id="kKey" placeholder="drone:dji"></div><div><label>For (days, blank = always)</label><input id="kDays" type="number" min="1"></div></div>
+          <button id="kAdd" style="margin-top:8px">Add</button>` : ''}</div>
+    </div>`;
+  if ($('saEnable')) $('saEnable').onclick = () => guarded($('saEnable'), async () => { await api('saveSettings', { siteAlertsEnabled: true }); show('Site Alerts switched on. Now set up a site below.', true); await alerts(); });
+  $('saStatus').onchange = () => alerts();
+  $('saCsv').onclick = () => guarded($('saCsv'), async () => {
+    const { csv } = await api('exportSiteAlerts', { days: 90 });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: `valescan-site-alerts-${new Date().toISOString().slice(0, 10)}.csv` });
+    a.click(); URL.revokeObjectURL(a.href);
+  });
+  on('[data-sa]', 'click', b => guarded(b, async () => {
+    const note = b.dataset.op === 'close' ? prompt('What was it? (optional)') : null;
+    const label = b.dataset.op === 'known' ? prompt('What is it? e.g. "Roof survey contractor"') || 'Known' : null;
+    await api('actSiteAlert', { alertId: b.dataset.sa, op: b.dataset.op, note, label }); await alerts();
+  }));
+  on('[data-known]', 'click', b => guarded(b, async () => { await api('removeKnown', { knownId: b.dataset.known }); await alerts(); }));
+  if ($('kAdd')) $('kAdd').onclick = () => guarded($('kAdd'), async () => {
+    await api('addKnown', { label: $('kLabel').value, type: $('kType').value, matchKey: $('kKey').value, days: $('kDays').value || null }); await alerts();
+  });
+  const fill = async () => {
+    const s = sites.find(x => x.id === $('saSite').value); if (!s) return;
+    $('saLat').value = s.geofence_lat ?? ''; $('saLon').value = s.geofence_lon ?? ''; $('saRad').value = s.geofence_radius_m ?? 250;
+    const types = s.geofence_lat != null ? s.alert_types ?? [] : ['drone', 'gnss'];
+    document.querySelectorAll('.saType').forEach(c => { c.checked = types.includes(c.value); });
+    const h = s.alert_hours; document.querySelectorAll('.saDay').forEach(c => { c.checked = !!h && h.days.includes(Number(c.value)); });
+    $('saFrom').value = h?.from ?? ''; $('saTo').value = h?.to ?? '';
+    const { subscribers } = await api('listSubscribers', { siteId: s.id });
+    $('saSubs').innerHTML = subscribers.length ? `<table><tbody>${subscribers.map(p => `<tr><td>${esc(p.label ?? 'Phone')}<div class="muted small">${esc(p.platform ?? '')}${p.paused ? ' · paused' : ''}${p.push ? '' : ' · no push yet'}</div></td>
+      <td>${canAct() ? `<select data-sub="${esc(p.id)}"><option value="member" ${p.role === 'member' ? 'selected' : ''}>Member</option><option value="security" ${p.role === 'security' ? 'selected' : ''}>Security</option></select>` : esc(p.role)}</td></tr>`).join('')}</tbody></table>`
+      : 'Nobody has joined yet. Staff join from Workplace → Site Alerts on their phone.';
+    on('[data-sub]', 'change', sel => guarded(null, async () => { await api('setSubscriberRole', { subscriberId: sel.dataset.sub, role: sel.value }); show('Role saved. Security gets the detail and the buttons.', true); }));
+  };
+  $('saSite').onchange = fill; await fill();
+  const saveSite = off => guarded($(off ? 'saOff' : 'saSave'), async () => {
+    const days = [...document.querySelectorAll('.saDay:checked')].map(c => Number(c.value));
+    const { site } = await api('saveSiteAlerting', { siteId: $('saSite').value, lat: off ? null : $('saLat').value, lon: off ? null : $('saLon').value, radiusM: $('saRad').value,
+      types: [...document.querySelectorAll('.saType:checked')].map(c => c.value), hours: days.length ? { days, from: $('saFrom').value || '00:00', to: $('saTo').value || '23:59' } : null });
+    sites = sites.map(x => x.id === site.id ? { ...x, ...site } : x);
+    show(off ? 'Site Alerts turned off for that site.' : 'Saved.', true); await alerts();
+  });
+  if ($('saSave')) { $('saSave').onclick = () => saveSite(false); $('saOff').onclick = () => saveSite(true); }
+}
+
+async function settings() {
+  const { settings: s } = await api('getSettings');
+  $('tab-settings').innerHTML = `<div class="card"><h2>Settings</h2><div class="grid">
+    <div><label>Acknowledge high-priority cases within (hours)</label><input id="stSla" type="number" min="1" max="72" value="${esc(s.sla_hours)}"><p class="muted small">Medium priority gets twice as long.${has('slaEscalation') ? ' Not acknowledged in time: it escalates to the owners.' : ''}</p></div>
+    <div><label>Summary email to managers</label><select id="stDigest" ${has('digests') ? '' : 'disabled'}>${['off', 'daily', 'weekly'].map(v => `<option ${s.digest === v ? 'selected' : ''}>${v}</option>`).join('')}</select>
+      <p class="muted small">Clean sweeps never email anyone. Only urgent cases email straight away.</p></div>
+    <div><label><input type="checkbox" id="stUrgent" ${s.urgent_email ? 'checked' : ''}> Email the responder straight away for high-priority cases</label></div>
+    <div><label>Keep sweep records for (days)</label><input id="stKeep" type="number" min="30" max="2555" value="${esc(s.report_retention_days)}"><p class="muted small">Records linked to an open case are kept until it closes.</p></div>
+    ${has('siteAlerts') ? `<div><label><input type="checkbox" id="stSite" ${s.site_alerts_enabled ? 'checked' : ''}> Site Alerts (drones and GPS jamming at your sites)</label></div>
+    <div><label>Keep Site Alert events for (days)</label><input id="stSiteKeep" type="number" min="1" max="365" value="${esc(s.site_event_retention_days ?? 30)}"></div>` : ''}
+    <div><label><input type="checkbox" id="stWeekly" ${s.weekly_summary !== false ? 'checked' : ''}> Monday email to owners: last week's sweeps, % clear and cases</label></div>
+    ${has('valeSweep') ? `<div><label><input type="checkbox" id="stVale" ${s.escalate_to_vale ? 'checked' : ''}> If a case is still not acknowledged after the owners are told, tell Vale Strategic</label></div>` : ''}
+    </div>${isOwner() ? '<button id="stSave" style="margin-top:10px">Save</button>' : '<p class="muted small">Only owners can change settings.</p>'}</div>
+    <div class="card"><h2>Teams (for usage figures only)</h2>
+      <p class="muted small">Optional. Staff pick their team in the app's settings, and the Overview then shows how many phones in each team are in use. Teams under 5 phones are grouped so no one person can be picked out. One team per line, up to 50.</p>
+      ${isOwner() ? `<textarea id="tmList" rows="5" placeholder="Security&#10;Facilities&#10;Executive office">${esc((s.teams ?? []).join('\n'))}</textarea><div class="row" style="margin-top:8px"><button id="tmSave">Save teams</button></div>`
+        : `<p>${(s.teams ?? []).map(esc).join(', ') || '<span class="muted">None set.</span>'}</p>`}</div>
+    <div class="card"><h2>Your branding</h2>
+      <p class="muted small">Your logo and name go on this dashboard and on printed reports. PNG, JPEG or WebP, under 150 KB.</p>
+      <div class="row">${s.logo_data ? `<img class="brandlogo" alt="" src="${esc(s.logo_data)}">` : '<span class="muted small">No logo yet.</span>'}</div>
+      ${isOwner() ? `<div class="grid"><div><label>Logo</label><input type="file" id="bLogo" accept="image/png,image/jpeg,image/webp"></div>
+        <div><label>Name on reports (optional)</label><input id="bName" maxlength="80" value="${esc(s.display_name ?? '')}" placeholder="${esc(me.org.name)}"></div></div>
+        <div class="row" style="margin-top:10px"><button id="bSave">Save branding</button>${s.logo_data ? '<button class="ghost" id="bClear">Remove logo</button>' : ''}</div>` : ''}</div>
+    <div class="card"><h2>Privacy</h2><p class="small">ValeScan Enterprise protects your people; it doesn't track them. The app sends nothing until someone submits a sweep, and then only the sweep: what was checked, what was flagged, and the site or town they chose. Never GPS, never background location, never contacts or messages. Site Alerts (if switched on) share only an event type, time and signal, plus a drone's own broadcast position; the phone checks it's on site itself. Sweeps of someone's home or personal car stay on their phone unless they choose to share them. Before anything is sent, the person sees exactly what will go.</p>
+    <p class="small muted">A DPIA starter and data processing terms are available from Vale Strategic.</p></div>`;
+  if ($('stSave')) $('stSave').onclick = () => guarded($('stSave'), async () => {
+    await api('saveSettings', { slaHours: $('stSla').value, digest: has('digests') ? $('stDigest').value : undefined, urgentEmail: $('stUrgent').checked,
+      retentionDays: $('stKeep').value, escalateToVale: $('stVale')?.checked, weeklySummary: $('stWeekly').checked,
+      siteAlertsEnabled: $('stSite')?.checked, siteEventRetentionDays: $('stSiteKeep')?.value }); show('Saved.', true);
+  });
+  if ($('tmSave')) $('tmSave').onclick = () => guarded($('tmSave'), async () => {
+    const r = await api('saveTeams', { teams: $('tmList').value.split(/\r?\n/) }); $('tmList').value = r.teams.join('\n'); show('Teams saved. Phones pick them up next time they sync.', true); });
+  const fileUrl = f => new Promise((ok, fail) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => fail(new Error("Couldn't read that file.")); r.readAsDataURL(f); });
+  if ($('bSave')) $('bSave').onclick = () => guarded($('bSave'), async () => {
+    const f = $('bLogo').files[0];
+    if (f && f.size > 150000) throw new Error('That logo is too big. Keep it under 150 KB.');
+    await api('saveBranding', { displayName: $('bName').value, ...(f ? { logo: await fileUrl(f) } : {}) });
+    await load(); show('Branding saved.', true);
+  });
+  if ($('bClear')) $('bClear').onclick = () => guarded($('bClear'), async () => { await api('saveBranding', { logo: null }); await load(); });
+}
+
+sb.auth.onAuthStateChange(event => { if (event === 'SIGNED_IN' && !me) start(); });
+start();
+</script>
+</body>
+</html>
