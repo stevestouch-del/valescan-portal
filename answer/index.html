@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://*.supabase.co; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Can you check this? - ValeScan</title>
+<style>
+  @font-face { font-family:'Hanken Grotesk'; src:url(../fonts/hanken-grotesk-latin-wght-normal.woff2) format('woff2'); font-weight:100 900; font-display:swap; }
+  @font-face { font-family:Newsreader; src:url(../fonts/newsreader-latin-wght-normal.woff2) format('woff2'); font-weight:200 800; font-display:swap; }
+  :root { color-scheme:dark; --bg:#060e18; --card:#0b1724; --line:#2b4157; --fg:#eef1f4; --muted:#98a8b8; --gold:#d9b56a; --red:#e0605a; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:max(24px,env(safe-area-inset-top)) 18px 48px; font:17px/1.5 "Hanken Grotesk","Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width:520px; margin:0 auto; }
+  .word { display:inline-block; font:500 17px/1 Newsreader,Georgia,serif; letter-spacing:.17em; padding-bottom:9px; border-bottom:1px solid #d9b56a80; }
+  h1 { font:400 34px/1.12 Newsreader,Georgia,serif; letter-spacing:-.015em; margin:30px 0 10px; }
+  h2 { font-size:17px; font-weight:600; margin:28px 0 8px; }
+  p { margin:0 0 12px; } .muted { color:var(--muted); }
+  .what { background:var(--card); border-radius:16px; box-shadow:inset 0 1px 0 #ffffff14; padding:18px 20px; margin:20px 0; } .what b { display:block; font-size:19px; } .what dl { margin:14px 0 0; display:grid; gap:10px; } .what dt { font-size:14px; color:var(--muted); } .what dd { margin:0; overflow-wrap:anywhere; }
+  .id { display:flex; gap:10px; align-items:center; justify-content:space-between; } .id code { font:15px ui-monospace,Menlo,Consolas,monospace; user-select:all; }
+  ol { margin:0; padding-left:22px; } li { margin-bottom:6px; }
+  .choice { display:grid; gap:10px; } .choice label { display:flex; gap:12px; align-items:center; min-height:56px; padding:0 18px; border:1px solid var(--line); border-radius:14px; font-weight:600; cursor:pointer; } .choice label:has(:checked) { border-color:var(--gold); background:#d9b56a1a; } .choice input { width:20px; height:20px; accent-color:var(--gold); margin:0; }
+  .f { display:block; margin:18px 0 6px; font-size:15px; color:var(--muted); } input[type=text], textarea { width:100%; min-height:50px; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:#081220; color:var(--fg); font:inherit; }
+  button { font:inherit; font-weight:600; cursor:pointer; border:0; border-radius:12px; } .go { width:100%; min-height:56px; margin-top:20px; background:linear-gradient(180deg,#e6c989,#cfa656); color:#151006; } .go:disabled { opacity:.5; } .copy { min-height:44px; padding:0 16px; background:none; border:1px solid var(--line); color:var(--fg); font-size:15px; }
+  :focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+  .msg { margin-top:14px; padding:12px 14px; border-radius:12px; background:#e0605a22; border:1px solid var(--red); } .msg:empty { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="word">VALESCAN</div>
+  <div id="page"><h1>One moment</h1><p class="muted">Opening your link.</p></div>
+</main>
+<script>
+// ---- Settings: the same two public values as the dashboard. ----
+const SUPABASE_URL = 'https://upqssloazcfcixwpaapn.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwcXNzbG9hemNmY2l4d3BhYXBuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODMyNjcsImV4cCI6MjExMzM1OTI2N30.OdIVw_tBzcn-rMCGWSVlVUa2WtPep_F4JiDo1l2qUSI';
+// -----------------------------------------------------------------
+// The secret is after the #, so it never reaches any server log.
+const token = location.hash.slice(1);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+async function call(body) {
+  const res = await fetch(`${SUPABASE_URL}/functions/v1/case-answer`, {
+    method: 'POST', headers: { 'content-type': 'application/json', apikey: SUPABASE_ANON_KEY }, body: JSON.stringify({ token, ...body }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || 'Something went wrong. Try again in a minute.');
+  return data;
+}
+const done = (title, text) => { $('page').innerHTML = `<h1>${esc(title)}</h1><p class="muted">${esc(text)}</p>`; };
+const STEPS = {
+  wifi: ['Check whether this network, and the way people join it, is what you intended.', 'If something needs changing, change it and choose “We’ve sorted it”.', 'If you’re not certain, say so. Please don’t guess.'],
+  it: lookup => [lookup ? `Look for this ${lookup.label.toLowerCase()} in your list of company equipment, or on your network.` : 'Check whether anyone has put new equipment in this place recently.',
+    'Ask whoever looks after meeting-room and building equipment if you don’t recognise it.', 'If you’re not certain, say so. Please don’t guess.'],
+  tracker: ['Look around the place, including bags, coats, and under seats. On a vehicle, check the wheel arches, bumpers, boot and glovebox.', 'If you find something, take a photo before you touch it.', 'Don’t throw it away or switch it off. It may be needed as evidence.'],
+  security: ['Go to the place and look for anything new or out of place: plugs, sockets, shelves, vents, under the table.', 'If you find something, take a photo before you touch it.', 'Don’t throw it away or switch it off. It may be needed as evidence.'],
+};
+(async () => {
+  let v; try { v = await call({ action: 'view' }); } catch (e) { done('Nothing to do here', e.message); return; }
+  if (v.answered) { done('Already answered', `The answer given was: ${v.answered}. Thank you.`); return; }
+  const wifi = v.category.startsWith('wifi-');
+  const steps = v.who === 'it' ? (wifi ? STEPS.wifi : STEPS.it(v.lookup)) : v.category.startsWith('tracker') ? STEPS.tracker : STEPS.security;
+  const found = new Date(v.found).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  $('page').innerHTML = `<h1>${v.who === 'it' ? (wifi ? 'Can you check this Wi-Fi?' : 'Is this one of ours?') : 'Can you go and look for this?'}</h1>
+    <p class="muted">A security check at ${esc(v.orgName)} ${wifi ? 'noticed something about the Wi-Fi' : v.category === 'physical' ? 'found something that needs a closer look' : 'found a device nobody recognised'}. Your answer goes straight back to the person who asked.</p>
+    <div class="what"><b>${esc(v.title)}</b>${v.about ? `<p style="margin-top:8px">${esc(v.about)}</p>` : ''}<dl><div><dt>Where</dt><dd>${esc(v.place ?? 'Not at a listed place. Ask the person who sent this.')}</dd></div><div><dt>First found</dt><dd>${esc(found)}</dd></div>
+      ${v.words ? `<div><dt>What they saw</dt><dd>${esc(v.words)}</dd></div>` : ''}${v.lookup && v.who === 'it' ? `<div><dt>${esc(v.lookup.label)}</dt><dd class="id"><code id="look">${esc(v.lookup.value)}</code><button class="copy" id="copy" type="button">Copy</button></dd></div>` : ''}</dl></div>
+    <h2>What to check</h2><ol>${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    <h2 id="q">What did you find out?</h2><div class="choice" role="radiogroup" aria-labelledby="q">${v.answers.map(a => `<label><input type="radio" name="answer" value="${esc(a.key)}">${esc(a.label)}</label>`).join('')}</div>
+    <label class="f" for="name">Your name</label><input type="text" id="name" autocomplete="name" maxlength="80">
+    <label class="f" for="note">Anything they should know (optional)</label><textarea id="note" rows="3" maxlength="1000"></textarea>
+    <button class="go" id="go" type="button">Send my answer</button><div class="msg" id="msg" role="alert"></div>`;
+  if ($('copy')) $('copy').onclick = async () => { try { await navigator.clipboard.writeText(v.lookup.value); $('copy').textContent = 'Copied'; } catch { getSelection().selectAllChildren($('look')); } };
+  $('go').onclick = async () => {
+    const answer = document.querySelector('[name=answer]:checked')?.value, name = $('name').value.trim();
+    if (!answer || !name) { $('msg').textContent = answer ? 'Add your name so they know who checked.' : 'Pick one of the answers first.'; return; }
+    $('go').disabled = true; $('msg').textContent = '';
+    try { await call({ action: 'answer', answer, name, note: $('note').value }); done('Thank you', 'Your answer has been sent. You can close this page.'); scrollTo(0, 0); }
+    catch (e) { $('msg').textContent = e.message; $('go').disabled = false; }
+  };
+})();
+</script>
+</body>
+</html>

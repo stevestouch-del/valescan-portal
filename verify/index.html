@@ -34,7 +34,7 @@
 const SUPABASE_URL = 'https://upqssloazcfcixwpaapn.supabase.co';
 // --------------------------------------------------
 const WORKFLOW = { boardroom: 'Boardroom sweep', seal: 'Seal check', hotel: 'Hotel room sweep', vehicle: 'Vehicle sweep', office: 'Room / office sweep', quick: 'Quick sweep' };
-const VERDICT = { clear: 'Clear: nothing new or suspicious found', look: 'Worth a look: something to check', check: 'Check needed: possible surveillance device flagged' };
+const VERDICT = { clear: 'Nothing flagged by these checks at this time', look: 'Worth a look: something to check', check: 'Check needed: possible surveillance device flagged' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const when = iso => new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 const hex = h => new Uint8Array(h.match(/../g).map(b => parseInt(b, 16)));
@@ -82,7 +82,7 @@ async function check(link) {
       <tr><td>Certificate ID</td><td class="fp">${esc(p.id)}</td></tr>
       <tr><td>Evidence hash</td><td class="fp">${esc(p.reportHash)}</td></tr>
       <tr><td>Phone key / ValeScan key</td><td class="fp">${esc(p.phone)} / ${esc(keyHex.slice(0, 16))}</td></tr>
-    </table></div>`;
+    </table><p class="muted">This records a quick staff sweep with a phone. It can miss devices that are switched off, wired in, only recording, or using mobile signal alone. It isn't proof that a place is free of devices, and doesn't replace a professional sweep.</p></div>`;
 }
 document.getElementById('go').onclick = () => check(document.getElementById('paste').value.trim());
 check(location.hash);

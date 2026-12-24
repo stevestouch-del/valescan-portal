@@ -31,8 +31,8 @@
 
   <div class="grid">
     <div class="card"><b>Held in the UK</b>All customer data is stored in London (Supabase on AWS eu-west-2).</div>
-    <div class="card"><b>Nothing until Send</b>The app sends nothing about a sweep until the person taps Send, and shows them exactly what will go first.</div>
-    <div class="card"><b>No location tracking</b>Never GPS, never background location. Places are recorded by site or town, picked by the person.</div>
+    <div class="card"><b>Nothing until Send</b>The app sends nothing about a sweep or a tracker warning until the person taps Send, and shows them exactly what will go first.</div>
+    <div class="card"><b>No location tracking</b>Never background location, never anyone's route. Places are recorded by site or town, picked by the person. Someone who thinks they're being tracked can choose to add where they are, once.</div>
     <div class="card"><b>Private by default</b>Sweeps of someone's home or own car stay on their phone unless they choose to share them.</div>
     <div class="card"><b>Each customer walled off</b>Every organisation's data is kept apart, and managers only see their own area.</div>
     <div class="card"><b>Signed, not trusted</b>Each phone signs what it sends with its own key, so reports can't be forged or replayed from elsewhere.</div>
@@ -46,7 +46,8 @@
     <tr><td>A sweep of a company place, when the person taps Send</td><td>Sweep type, the place they chose, what the phone could check, start and finish time, device counts, anything flagged, the devices seen (to build the place's known-good baseline) and their note.</td></tr>
     <tr><td>A hotel-room sweep, when sent</td><td>As above, without the list of devices seen.</td></tr>
     <tr><td>A sweep of their home or own car</td><td>Nothing, unless they choose to share it.</td></tr>
-    <tr><td>GPS, background location, contacts, messages, photos</td><td>Never.</td></tr>
+    <tr><td>A tracker warning while travelling, when the person taps Send</td><td>The device, when it was first noticed and how many places it stayed near them (a number, not the places), a company vehicle and note if they add them. Where they are, only if they choose to add it: one position, not live, which they can remove again. It goes 30 days after the case closes.</td></tr>
+    <tr><td>Background location, routes, contacts, messages, photos</td><td>Never.</td></tr>
   </table>
 
   <h2>Who can see it</h2>
