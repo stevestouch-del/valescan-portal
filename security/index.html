@@ -43,12 +43,12 @@
     <tr><th>When</th><th>What</th></tr>
     <tr><td>Activation</td><td>The activation code, the phone's public key, a signature and the phone model.</td></tr>
     <tr><td>Licence check-in (every few hours)</td><td>Licence ID, public key, a signature, and the team they picked if you use teams. We note when each phone last checked in. Nothing about sweeps.</td></tr>
-    <tr><td>A sweep of a company place, when the person taps Send</td><td>Sweep type, the place they chose, what the phone could check, start and finish time, device counts, anything flagged, the steps they ticked, their note, and the devices seen, to build the list of what belongs there. That list can include people's own phones and watches that were nearby. In an office or meeting room, an Android phone also sends the Wi-Fi networks around it.</td></tr>
+    <tr><td>A sweep of a company place, when the person taps Send</td><td>Sweep type, the place they chose, what the phone could check, start and finish time, device counts, anything flagged, the steps they ticked, their note, any photos they chose to take, what they read on any numbered tamper seals, and the devices seen, to build the list of what belongs there. That list can include people's own phones and watches that were nearby. In an office or meeting room, an Android phone also sends the Wi-Fi networks around it.</td></tr>
     <tr><td>A hotel-room sweep, when sent</td><td>As above, without the list of devices seen.</td></tr>
     <tr><td>A sweep of their home or own car</td><td>Nothing, unless they choose to share it.</td></tr>
     <tr><td>A tracker warning while travelling, when the person taps Send</td><td>The device, when it was first noticed and how many places it stayed near them (a number, not the places), a company vehicle and note if they add them. Where they are, only if they choose to add it: one position, not live, which they can remove again. It goes 30 days after the case closes.</td></tr>
     <tr><td>Site Alerts, only if you switch them on and the person joins</td><td>That a possible drone was picked up, when, the site and the signal strength, plus a drone's own broadcast position. The phone checks for itself that it's on site.</td></tr>
-    <tr><td>Background location, routes, contacts, messages, photos</td><td>Never.</td></tr>
+    <tr><td>Background location, routes, contacts, messages, the photos already on the phone</td><td>Never.</td></tr>
   </table>
 
   <h2>Who can see it</h2>
@@ -56,7 +56,7 @@
     <tr><td>Staff</td><td>Their own sweeps, and the status of any case they raised.</td></tr>
     <tr><td>Managers</td><td>Cases, sweeps and places in their area (region, department or chosen places). Viewers can look but not change anything. The dashboard doesn't show who did a sweep. It does name someone who asks for help with a tracker, and lists the phones that join Site Alerts.</td></tr>
     <tr><td>Owners</td><td>Everything for their organisation, plus people and settings.</td></tr>
-    <tr><td>Vale Strategic</td><td>Licence administration (each licence's label, which is the person's work email if they used a join link, the phone model and when it last checked in), read-only support access to help you, and (Executive, only if you switch it on) cases nobody acknowledged in time.</td></tr>
+    <tr><td>Vale Strategic</td><td>Licence administration (each licence's label, which is the person's work email if they used a join link, the phone model and when it last checked in), read-only support access to help you (your portal lists every day we look), and (Executive, only if you switch it on) cases nobody acknowledged in time.</td></tr>
   </table>
 
   <h2>How it's protected</h2>
@@ -91,6 +91,8 @@
     <tr><td>Stripe</td><td>Card payments, if you pay by card</td><td>See Stripe's data processing terms</td></tr>
     <tr><td>Resend</td><td>Sends sign-in codes, urgent case alerts and summaries</td><td>See Resend's data processing terms</td></tr>
   </table>
+  <p>Photos sit in a private store that only our server can open, with where they were taken and other hidden details removed. They are shown only to your own signed-in people who look after that place, never to our support team. If a manager asks for a photo of a room from its doorway, staff are told to leave people, screens and whiteboards out of it, and it is deleted with the sweep it belongs to. A photo on a case is kept with the case, and a manager can delete the picture at any time.</p>
+  <p>If an owner connects your own Microsoft Teams or Slack, we post short messages there that say something needs opening, never where or what. If an owner makes a key for Excel or Power BI, anyone holding it can read your places, monthly figures and cases, with no phones, people or notes. Both are off until you turn them on, and an owner can stop them at any time.</p>
 
   <h2>Paperwork</h2>
   <p>We provide a data processing agreement, a DPIA starter and answers to standard security questionnaires on request. You are the controller of your staff's data; Vale Strategic is your processor.</p>

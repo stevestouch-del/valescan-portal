@@ -49,6 +49,7 @@
   button { cursor:pointer; border:1px solid transparent; background:linear-gradient(180deg,#e6c989,#cfa656); color:#151006; min-height:42px; padding:0 18px; border-radius:10px; font:inherit; font-weight:600; } button:hover { filter:brightness(1.06); }
   button.ghost { background:none; border-color:var(--line2); color:var(--fg); } button.ghost:hover { background:#ffffff0a; } button.danger { background:none; border-color:#7d3a3a; color:var(--red-text); }
   button.small { min-height:34px; padding:0 12px; font-size:13.5px; } button:disabled { opacity:.5; cursor:default; } button.link { background:none; border:0; padding:0; min-height:0; color:var(--gold); font-weight:500; }
+  .ticks { max-height:210px; overflow-y:auto; border:1px solid var(--line); border-radius:10px; padding:4px 14px; margin-top:8px; }
   .chips { display:flex; gap:6px; flex-wrap:wrap; } .chips button { min-height:36px; padding:0 14px; border-radius:99px; background:none; border-color:var(--line); color:#b9c5d1; font-weight:500; font-size:14px; white-space:nowrap; } .chips button:hover { border-color:var(--line2); } .chips button.on { background:var(--gold-soft); border-color:#d9b56a8c; color:#f1dcae; } .chips small { opacity:.7; margin-left:5px; }
   .sw { position:relative; width:46px; height:28px; margin:0; flex:none; } .sw input { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:pointer; } .sw i { position:absolute; inset:0; border-radius:99px; background:var(--line2); pointer-events:none; } .sw i::after { content:''; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff; transition:left .15s; } .sw input:checked + i { background:var(--gold); } .sw input:checked + i::after { left:21px; } .sw input:focus-visible + i { outline:2px solid var(--gold); outline-offset:2px; } .sw input:disabled + i { opacity:.5; }
   .bar2 { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:16px; } .bar2 input[type=search], .bar2 select { width:auto; } .bar2 input[type=search] { flex:0 1 280px; } .bar2 .end { margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; }
@@ -80,6 +81,11 @@
   .cols { position:absolute; inset:0; display:flex; } .col { flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:2px; position:relative; border-radius:6px; } .col:hover, .col:focus-visible { background:#ffffff08; } .col i { display:block; width:min(18px,56%); min-height:2px; } .col i:first-child { border-radius:4px 4px 0 0; } .col > span { position:absolute; top:100%; margin-top:6px; font-size:12px; color:var(--muted); white-space:nowrap; }
   .half .col:nth-child(even) > span { display:none; }
   .c-clear { background:#1f9e89; } .c-look { background:#d4a843; } .c-check { background:#e0605a; } .c-one { background:#5b8fb9; } .c-part { background:#71859a; } .legend { display:flex; gap:14px; font-size:13px; color:var(--muted); flex-wrap:wrap; } .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; }
+  .photos { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; margin-top:10px; } .photos figure { margin:0; } .photos .shot { display:block; width:100%; aspect-ratio:4/3; padding:0; overflow:hidden; border-radius:12px; border:1px solid var(--line); background:#0a1420; color:var(--muted); font-size:13px; }
+  .photos img { width:100%; height:100%; object-fit:cover; display:block; } .photos figcaption { font-size:12.5px; color:var(--muted); margin-top:6px; overflow-wrap:anywhere; } .photos .gone div { aspect-ratio:4/3; display:grid; place-items:center; border:1px dashed var(--line); border-radius:12px; color:var(--muted); font-size:13px; }
+  #photoDialog { max-width:min(96vw,1200px); padding:12px; } #photoBig { display:block; max-width:100%; max-height:80vh; margin:0 auto 12px; border-radius:8px; }
+  .rpt .shots figure { margin:0 0 16px; break-inside:avoid; } .rpt .shots img { max-width:100%; max-height:120mm; display:block; } .rpt .shots figcaption { font-size:11.5px; margin-top:4px; overflow-wrap:anywhere; }
+  .cnt { display:flex; align-items:center; gap:8px; margin:2px 0 12px 28px; font-size:13px; } .cnt input { width:76px; margin:0; padding:6px 8px; }
   details.tv { font-size:13px; } details.tv summary, details summary { cursor:pointer; color:var(--muted); } details.tv td, details.tv th { padding:5px 8px; }
   #tip { position:fixed; z-index:60; pointer-events:none; background:#f4efe3; color:#151006; border-radius:9px; padding:9px 12px; font-size:13px; box-shadow:0 8px 24px #0009; white-space:pre-line; max-width:260px; } #tip:empty { display:none; }
   .hb { display:grid; grid-template-columns:minmax(90px,38%) minmax(0,1fr) 44px; gap:10px; align-items:center; padding:7px 0; font-size:14px; } .hb > span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .hb > div { display:flex; gap:2px; height:12px; } .hb i { display:block; height:100%; } .hb i:last-child { border-radius:0 4px 4px 0; } .hb > span:last-child { text-align:right; font-variant-numeric:tabular-nums; }
@@ -170,6 +176,7 @@
   .rpt .cant { margin-top:14px; } .rpt .cant b { color:#0b1b2b; } .rpt .sign { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:28px; margin-top:16px; } .rpt .sign i { display:block; border-bottom:1px solid #0b1b2b; height:20px; } .rpt footer { margin-top:9px; padding:0; border:0; font-size:11px; color:#51616f; } .rpt tr, .rpt .decide, .rpt .sign { break-inside:avoid; }
   .rpt.casefile td:first-child { width:10.5em; } .rpt.casefile .fine { margin-top:1px; } .rpt.casefile .tech { overflow-wrap:anywhere; background:none; color:inherit; padding:0; } .rpt a { color:#0b1b2b; }
   .rpt.logbook td:first-child { white-space:nowrap; } .rpt.logbook td:nth-child(3) { width:30%; } .rpt.logbook thead { display:table-header-group; } @media (max-width:560px) { .rpt.logbook td:first-child { white-space:normal; } }
+  .rpt.pack h2 + p { margin:0; } .rpt.pack thead { display:table-header-group; } .rpt.pack td { overflow-wrap:break-word; } .rpt.pack .nb { white-space:nowrap; }
   .paper { background:#fff; border-radius:6px; padding:clamp(18px,4vw,40px); margin-top:20px; overflow-x:auto; } @media (max-width:560px) { .paper .pair { grid-template-columns:minmax(0,1fr); } .paper .rhead { display:block; } .paper .right { text-align:left; } }
   .steps { list-style:none; padding:0; margin:6px 0 0; } .steps li { display:flex; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); } .steps b { flex:none; width:7.2em; font-weight:600; } .steps .no { color:var(--gold); } .steps .yes { color:var(--green-text); }
   @media print { #side, #top, #tabs, .noprint, #toast, #tip { display:none !important; } #shell { display:block; } body { background:#fff; color:#000; } .card { border:0; background:none; } body.qronly .wrap > *:not(#qrArea) { display:none !important; } body.qronly #qrArea { display:block; } .qrsheet { grid-template-columns:repeat(3,1fr); } .qrsigns .qr { border:0; break-after:page; padding-top:30mm; } .qrsigns .qr:last-child { break-after:auto; } .qrsigns img { width:120mm; height:120mm; } .qrsigns b { font-size:34pt; line-height:1.15; margin-top:10mm; } .qrsigns small { font-size:15pt; margin-top:5mm; }
@@ -222,6 +229,7 @@
 <dialog id="caseDialog" class="drawer"><div id="caseBody"></div></dialog>
 <dialog id="siteDialog"><div id="siteBody"></div></dialog>
 <dialog id="baselineDialog"><div id="baselineBody"></div></dialog>
+<dialog id="photoDialog"><img id="photoBig" alt="Photo"><div class="row"><button class="ghost" data-close>Close</button></div></dialog>
 <dialog id="askDialog"><form method="dialog" id="askBody"></form></dialog>
 <dialog id="findDialog"><input id="findBox" type="search" placeholder="Find a place, registration, case or page" autocomplete="off"><div id="findList"></div></dialog>
 
@@ -260,10 +268,12 @@ const ago = iso => { if (!iso) return 'never'; const m = Math.round((Date.now() 
 const n = v => Number(v ?? 0).toLocaleString('en-GB');
 const KIND = { boardroom: 'Boardroom / meeting room', office: 'Office', building: 'Whole building', hotel: 'Hotel', vehicle: 'Vehicle', other: 'Other' };
 const WORKFLOW = { boardroom: 'Boardroom sweep', seal: 'Meeting check', hotel: 'Hotel room', vehicle: 'Vehicle', office: 'Room / office', quick: 'Quick sweep' };
-const CATEGORY = { 'tracker-near': 'Possible tracker close by', tool: 'Hacking tool', camera: 'Camera', microphone: 'Microphone / smart speaker', 'ble-sensing': 'Bluetooth camera or recorder', 'tracker-far': 'Tracker further away', physical: 'Found by eye', 'tracker-travel': 'Flagged by someone travelling', 'wifi-copy': 'Possible copy of your Wi-Fi', 'wifi-open': 'Wi-Fi with weak or no password', 'wifi-shared': "Wi-Fi that's easy to join", 'wifi-new': 'New Wi-Fi network', 'wifi-hotspot': 'Phone hotspot in a secure area' };
+const CATEGORY = { 'tracker-near': 'Possible tracker close by', tool: 'Hacking tool', camera: 'Camera', microphone: 'Microphone / smart speaker', 'ble-sensing': 'Bluetooth camera or recorder', 'tracker-far': 'Tracker further away', seal: 'Tamper seal', physical: 'Found by eye', 'tracker-travel': 'Flagged by someone travelling', 'wifi-copy': 'Possible copy of your Wi-Fi', 'wifi-open': 'Wi-Fi with weak or no password', 'wifi-shared': "Wi-Fi that's easy to join", 'wifi-new': 'New Wi-Fi network', 'wifi-hotspot': 'Phone hotspot in a secure area' };
 // With no name of its own, one of these looks the same to us as every other: any AirTag, any pair of the same glasses.
 const looksAlike = fp => /^ble:sig:.*\|n-$/.test(fp ?? '');
-const flaggedNote = d => d.flagged ? `<br><small><b>${esc(d.flagged)}.</b> ${looksAlike(d.fp) ? "Others like it look the same to us, so ticking this stops us flagging any of them here." : 'Only tick it if you know what it is.'}</small>` : '';
+/** How many of a look-alike belong in a room. */
+const countBox = (d, k, value) => `<span class="cnt">How many belong here? <input type="number" min="1" max="99" ${k}="${esc(d.fp)}" value="${esc(value ?? '')}" placeholder="Any" aria-label="How many ${esc(d.label)} belong here"></span>`;
+const flaggedNote = d => d.flagged ? `<br><small><b>${esc(d.flagged)}.</b> ${looksAlike(d.fp) ? "Others like it look the same to us, so ticking this stops us flagging any of them here, unless you say how many belong." : 'Only tick it if you know what it is.'}</small>` : '';
 const OUTCOME = { 'found-removed': 'Found and removed', 'company-kit': "Company kit (it's ours)", 'personal-device': "Someone's personal device", 'not-found': 'Not found', 'false-alarm': 'False alarm', other: 'Other' };
 const VERDICT = { clear: 'Nothing flagged', look: 'Worth a look', check: 'Check now', partial: 'Only partly ran' };
 const STATUS = { open: 'New', acknowledged: 'Being dealt with', investigating: 'Being dealt with', closed: 'Closed', overdue: 'Nobody on it yet' };
@@ -295,6 +305,7 @@ const GUIDE = {
   camera: { means: 'Something here can send video over the network. It may be a meeting-room camera or a doorbell, or it may be hidden.', do: ['Hold private meetings somewhere else until you know what it is.', 'Ask IT whether it belongs to them.', "If it doesn't, ask local security to look for it."], ask: 'it' },
   microphone: { means: 'Something here can listen. It is often a smart speaker or a conference phone, but nobody has told ValeScan it belongs.', do: ['Hold private conversations somewhere else until you know what it is.', 'Ask IT whether it belongs to them.', "If it doesn't, ask local security to look for it."], ask: 'it' },
   'ble-sensing': { means: 'A small wireless device was found that may be able to record sound or pictures, and nobody has told ValeScan it belongs.', do: ['Hold private conversations somewhere else until you know what it is.', 'Ask IT whether it belongs to them.', "If it doesn't, ask local security to look for it."], ask: 'it' },
+  seal: { means: 'A numbered seal in this room isn\'t as it should be, so whatever it covers may have been opened. It may also be a mistyped number, or a seal replaced after maintenance.', do: ['Ask facilities and IT whether anyone has worked on it.', 'If nobody has, look at what the seal covers before the room is used for anything private.', 'Once you\'re happy, fit a new seal and put its number on the place\'s page.'], ask: 'security' },
   physical: { means: "Someone doing a sweep saw or felt something that didn't look right. It may turn out to be ordinary equipment.", do: ['Hold private conversations somewhere else until you know what it is.', "Leave it where it is. Don't unplug it or open it. Take a photo if it's safe.", 'Ask local security to look at it, and IT whether it belongs to them.'], ask: 'security' },
 };
 // Wi-Fi cases arrive already explained: each line starts with what it is.
@@ -304,6 +315,7 @@ const isTravel = k => k.category === 'tracker-travel';
 const placeName = k => k.site_name ?? (isTravel(k) ? 'While travelling' : 'Away from your listed places');
 const isWifi = k => !!k.category?.startsWith('wifi-');
 const guideFor = k => { if (isWifi(k)) return wifiGuide(k); if (isTravel(k)) return GUIDE['tracker-travel'];
+  if (k.category === 'seal') return { ...GUIDE.seal, means: `${k.detail?.[0] ?? ''} ${GUIDE.seal.means}` };
   if (k.category === 'physical') return { ...GUIDE.physical, means: `${GUIDE.physical.means} ${k.detail?.[0] ? `They wrote: "${k.detail[0]}"` : "They didn't add a description, so ask them what they saw."}` };
   const g = GUIDE[k.category] ?? GUIDE['ble-sensing']; return !k.correlation ? g : { ...g, ask: 'security', do: k.category?.startsWith('tracker') ? g.do : [...g.do.slice(1), TRACKER_DO[2]],
   means: k.correlation === 'following' ? `The same device turned up at more than one of your places at the same time as the same phone. That can mean it's hidden on someone, or in their bag or vehicle. ${k.correlation_likelihood === 'likely' ? "We're fairly sure it's the same device each time." : "It may also be two devices that look alike."}` : "The same device has turned up around several of your people. It may just be a colleague's own, but it's worth checking." }; };
@@ -797,7 +809,7 @@ async function openCase(caseId) {
   const k = d.case, asks = d.asks ?? [], g = guideFor(k);
   const act = canAct() && k.status !== 'closed';
   const note = t => esc((t ?? '').replace(/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/g, x => d.team.find(m => m.id === x)?.name ?? 'someone').replace(/^[a-z-]+(?=:|$)/, x => OUTCOME[x] ?? x));
-  const DID = { opened: 'Found', acknowledge: 'Took it on', acknowledged: 'Took it on', investigate: 'Started looking into it', investigating: 'Started looking into it', assign: 'Handed over', assigned: 'Handed over', close: 'Closed', closed: 'Closed', reopen: 'Reopened', note: 'Note', asked: 'Asked for help', answered: 'Answered', escalated: 'Reminder sent', correlated: 'Seen in more than one place', vale_sweep_requested: 'Asked Vale Strategic', sweep_requested: 'Asked Vale Strategic', flagged_again: 'Flagged again by the same person', location_removed: 'They removed where they were', handled: 'Device handled', file_details: 'Case file details', file_made: 'Case file printed' };
+  const DID = { photo_added: 'Photo added', photo_removed: 'Photo removed', opened: 'Found', acknowledge: 'Took it on', acknowledged: 'Took it on', investigate: 'Started looking into it', investigating: 'Started looking into it', assign: 'Handed over', assigned: 'Handed over', close: 'Closed', closed: 'Closed', reopen: 'Reopened', note: 'Note', asked: 'Asked for help', answered: 'Answered', escalated: 'Reminder sent', correlated: 'Seen in more than one place', vale_sweep_requested: 'Asked Vale Strategic', sweep_requested: 'Asked Vale Strategic', flagged_again: 'Flagged again by the same person', location_removed: 'They removed where they were', handled: 'Device handled', file_details: 'Case file details', file_made: 'Case file printed' };
   const reply = asks.find(a => a.answered_at), waiting = asks.find(a => !a.answered_at && Date.parse(a.expires_at) > Date.now() && (!reply || a.created_at > reply.answered_at));
   const other = reply?.who === 'it' ? 'security' : 'it';
   const askBtn = (who, main) => `<button class="${main ? '' : 'ghost'}" data-ask="${who}">Ask ${who === 'it' ? 'IT' : 'local security'}</button>`;
@@ -823,6 +835,7 @@ async function openCase(caseId) {
     <h3 class="big">What this means</h3><p>${esc(g.means)}</p>
     ${k.status === 'closed' ? '' : `<h3 class="big">What to do</h3><ol class="steps">${g.do.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`}
     ${act ? `<div class="row asks" id="asks">${askBtn(g.ask, !reply && !waiting)}${askBtn(g.ask === 'it' ? 'security' : 'it')}${vale}</div><p class="muted small" style="margin-top:8px">They get a link with everything they need. They don't need a login, and their answer comes back here.</p>` : ''}
+    ${(d.photos ?? []).length || canAct() ? `<h3 class="big">Photos</h3>${photoGrid(d.photos ?? [])}${canAct() ? `<div class="row" style="margin-top:12px"><button class="ghost small" id="phPick">Add a photo</button><input type="file" id="phAdd" accept="image/*" hidden></div><p class="muted small" style="margin-top:8px">Photograph it where it was found, before anyone moves it. Leave people out of the picture. Where it was taken and other hidden details are removed, so keep your original as well.</p>` : ''}` : ''}
     ${(isTravel(k) ? d.site || flags.some(f => f.spot) : k.category?.startsWith('tracker') || k.correlation) ? `<button class="link" id="caseMap" style="margin-top:12px">See ${isTravel(k) ? 'it' : 'where it was found'} on the map</button>` : ''}
     <p class="msg" id="caseMsg" style="margin-top:14px"></p>
     ${act ? `<h3 class="big" id="closeHead">Know what it was?</h3><p class="muted">Pick one and close it.</p><div class="choices" id="choices">${Object.entries(OUTCOME).map(([v, l]) => `<label><input type="radio" name="outcome" value="${v}">${esc(l)}</label>`).join('')}</div>
@@ -839,13 +852,16 @@ async function openCase(caseId) {
   if ($('toAsk')) $('toAsk').onclick = () => $('asks').scrollIntoView({ block: 'center', behavior: 'smooth' });
   if ($('toClose')) $('toClose').onclick = () => $('closeHead').scrollIntoView({ block: 'start', behavior: 'smooth' });
   $('caseFile').onclick = () => guarded($('caseFile'), () => openCaseFile(caseId, refresh), $('caseMsg'));
+  loadPhotos(body); on('[data-unphoto]', 'click', b => guarded(b, async () => { if (await removePhoto(b.dataset.unphoto)) await openCase(caseId); }, $('caseMsg')), body);
+  if ($('phPick')) $('phPick').onclick = () => $('phAdd').click();
+  if ($('phAdd')) $('phAdd').onchange = () => guarded(null, async () => { const f = $('phAdd').files[0]; if (!f) return; show('Adding the photo…', true, $('caseMsg')); await api('addPhoto', { caseId, data: await shrinkPhoto(f) }); await openCase(caseId); show('Photo added.', true, $('caseMsg')); }, $('caseMsg'));
   if ($('caseMap')) $('caseMap').onclick = () => { $('caseDialog').close(); $('placeDialog').close(); mapMode = 'trackers'; mapPick = { caseId }; go('map'); };
   on('[data-spot]', 'click', async b => { try { await navigator.clipboard.writeText(b.dataset.spot); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren(b.previousElementSibling); } }, body);
   if (!$('caseDialog').open) $('caseDialog').showModal();
   const refresh = async () => { await openCase(caseId); await refreshCases(); if (['cases', 'overview', 'watch', 'map'].includes(current)) await go(current, false); };
   if ($('kitEverywhere') && (me.me.scoped || !k.site_id)) $('kitEverywhere').closest('label').remove(); // only for people who look after everywhere, and a case with a place
   const chosen = () => body.querySelector('[name=outcome]:checked')?.value;
-  const picked = () => { $('closeBox').classList.toggle('hidden', !chosen()); $('kitBox').classList.toggle('hidden', chosen() !== 'company-kit' || k.category === 'physical'); };
+  const picked = () => { $('closeBox').classList.toggle('hidden', !chosen()); $('kitBox').classList.toggle('hidden', chosen() !== 'company-kit' || k.kind === 'physical'); };
   on('[name=outcome]', 'change', picked, body);
   on('[data-pick]', 'click', b => { body.querySelector(`[name=outcome][value=${b.dataset.pick}]`).checked = true; picked(); $('closeBox').scrollIntoView({ block: 'center', behavior: 'smooth' }); }, body);
   on('[data-op]', 'click', b => guarded(b, async () => {
@@ -862,11 +878,39 @@ async function openCase(caseId) {
     await refresh(); if (sent === false) show(`Your request is on the case, but the email to Vale Strategic didn't go. Please email them at ${contact}.`, false, $('caseMsg')); else show('Vale Strategic has your request and will get in touch.', true, $('caseMsg'));
   }, $('caseMsg')), body);
 }
-const DIDFILE = { opened: 'Found, and a case was opened', acknowledge: 'Took the case on', acknowledged: 'Took the case on', investigate: 'Started looking into it', investigating: 'Started looking into it', assign: 'Case handed over', assigned: 'Case handed over', close: 'Case closed', closed: 'Case closed', reopen: 'Case opened again',
+/** Pictures are fetched one at a time after the page is drawn, and shown from memory, so there's never a link to one. */
+const photoGrid = (list, small = false) => list.length ? `<div class="photos">${list.map(p => p.removed_at ? `<figure class="gone"><div>Removed</div><figcaption>${esc(p.removed_reason ?? '')}<br>${esc(p.removed_by ?? '')}, ${day(p.removed_at)}</figcaption></figure>`
+  : `<figure><button class="shot" data-photo="${esc(p.id)}" aria-label="Open this photo"><span class="loading"></span></button><figcaption>${p.step_title ? `${esc(p.step_title)}<br>` : ''}${p.added_by ? `Added by ${esc(p.added_by)}` : 'Taken during the sweep'}, ${when(p.taken_at)}${canAct() && !small ? ` <button class="link" data-unphoto="${esc(p.id)}">Remove</button>` : ''}</figcaption></figure>`).join('')}</div>` : '<p class="muted">None yet.</p>';
+const pictures = new Map();
+const picture = async id => { if (!pictures.has(id)) pictures.set(id, (await api('photo', { photoId: id })).image); return pictures.get(id); };
+async function loadPhotos(root) {
+  for (const b of root.querySelectorAll('[data-photo]')) {
+    try { const src = await picture(b.dataset.photo); if (!b.isConnected) return; b.innerHTML = `<img alt="" src="${src}">`; b.onclick = () => { $('photoBig').src = src; $('photoDialog').showModal(); }; }
+    catch { b.textContent = me?.support ? "Support can't open photos" : "Couldn't open it"; b.disabled = true; }
+  }
+}
+async function removePhoto(id) {
+  const a = await ask({ title: 'Remove this photo?', body: "The picture is deleted for good. The case keeps a note that there was one, who removed it and why.", input: 'Why?', actions: [['go', 'Remove it']] });
+  if (!a) return false;
+  await api('removePhoto', { photoId: id, reason: a.value }); pictures.delete(id); return true;
+}
+/** Big enough to read a label, small enough to send. Drawing it afresh also leaves the hidden details behind. */
+async function shrinkPhoto(f) {
+  const url = URL.createObjectURL(f);
+  try {
+    const img = new Image(); img.src = url; await img.decode().catch(() => { throw new Error("This browser can't open that picture. Save it as a JPEG and try again."); });
+    const k = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    for (const q of [0.88, 0.75, 0.6]) { const s = c.toDataURL('image/jpeg', q).split(',')[1]; if (s.length < 5_000_000) return s; }
+    throw new Error('That photo is too big. Try a smaller one.');
+  } finally { URL.revokeObjectURL(url); }
+}
+const DIDFILE = { photo_added: 'Photo added', photo_removed: 'Photo removed', opened: 'Found, and a case was opened', acknowledge: 'Took the case on', acknowledged: 'Took the case on', investigate: 'Started looking into it', investigating: 'Started looking into it', assign: 'Case handed over', assigned: 'Case handed over', close: 'Case closed', closed: 'Case closed', reopen: 'Case opened again',
   note: 'Note', asked: 'Asked for help', answered: 'Answered', escalated: 'Reminder sent, as nobody had picked it up', correlated: 'Seen in more than one place', vale_sweep_requested: 'Professional sweep asked for', sweep_requested: 'Professional sweep asked for', flagged_again: 'Flagged again by the same person', location_removed: 'The person removed where they were', handled: 'Device handled' };
 /** The case on paper. Facts first, then the order of events, then what isn't known. */
-function caseFileHtml({ ref, case: k, site, brand, timeline, sweeps, moreSweeps, before, flags }, { names, personal }) {
-  const travel = isTravel(k), seen = k.category === 'physical', closed = k.status === 'closed', wifi = isWifi(k), ours = wifi || ['company-kit', 'personal-device', 'not-found', 'false-alarm'].includes(k.outcome);
+function caseFileHtml({ ref, case: k, site, brand, timeline, sweeps, moreSweeps, before, flags, pictures: shots = [] }, { names, personal, photos }) {
+  const travel = isTravel(k), seen = k.kind === 'physical', closed = k.status === 'closed', wifi = isWifi(k), ours = wifi || ['company-kit', 'personal-device', 'not-found', 'false-alarm'].includes(k.outcome);
   const where = site ? `${siteName(site)}${site.town ? `, ${site.town}` : ''}` : travel ? 'while travelling' : 'away from the listed places';
   const facts = `${travel ? 'A member of staff flagged this while travelling' : seen ? `A member of staff found this by eye at ${esc(where)}` : `A phone sweep picked this up ${site ? `at ${esc(where)}` : where}`} on ${day(k.opened_at)}. ${closed ? `The case was closed on ${day(k.closed_at)}: ${esc((OUTCOME[k.outcome] ?? 'closed').toLowerCase())}.` : 'The case is still open.'}`;
   const by = e => e.by === 'system' ? 'ValeScan' : names ? cap(e.by) : /\(IT\)$/.test(e.by) ? 'IT' : /\(Local security\)$/.test(e.by) ? 'Local security' : 'A manager';
@@ -880,23 +924,25 @@ function caseFileHtml({ ref, case: k, site, brand, timeline, sweeps, moreSweeps,
       ${k.correlation ? fact('Seen elsewhere', esc(follow(k.correlation, k.correlation_likelihood))) : ''}${ours ? '' : fact('Where it is now', k.kept_at ? esc(k.kept_at) : none) + fact('Photos', k.photos ? esc(k.photos) : none) + fact('Police reference', k.police_ref ? esc(k.police_ref) : none)}${k.closing_note ? fact('Closing note', esc(k.closing_note)) : ''}</tbody></table>
     ${personal && flags.length ? `<h2>From the person who flagged it</h2>${flags.map(spot).join('')}` : ''}
     <h2>What happened, in order</h2><table class="tl"><tbody>${timeline.map(e => `<tr><td>${when(e.at)}</td><td><b>${esc(e.kind === 'opened' && !seen && !travel ? 'Picked up, and a case was opened' : DIDFILE[e.kind] ?? cap(e.kind.replace(/_/g, ' ')))}</b>${said(e)}<div class="fine">${esc(by(e))}${e.writtenAt ? `. Written down later, ${when(e.writtenAt)}` : ''}</div></td></tr>`).join('') || '<tr><td>Nothing recorded.</td></tr>'}</tbody></table>
+    ${photos && shots.length ? `<h2>Photos</h2><div class="shots">${shots.map((p, i) => p.removed ? `<p class="fine">Photo ${i + 1} was removed on ${day(p.removed.at)}: ${esc(p.removed.why ?? '')}</p>` : `<figure>${pictures.has(p.id) ? `<img alt="Photo ${i + 1}" src="${pictures.get(p.id)}">` : '<p class="fine">This photo could not be opened.</p>'}<figcaption>Photo ${i + 1}${p.step ? `, ${esc(p.step)}` : ''}. ${p.byStaff ? `Taken during the sweep, ${when(p.at)}` : `Added to the case ${when(p.at)}`}<br><span class="tech">SHA-256 ${esc(p.sha256)}</span></figcaption></figure>`).join('')}</div><p class="fine">Hidden details such as location were removed before each picture was stored. The long number under each one changes if the stored picture is altered.</p>` : ''}
     ${sweeps.length ? `<h2>Sweeps that picked it up</h2><table class="tl"><tbody>${sweeps.map(s => `<tr><td>${when(s.at)}</td><td>${s.record ? `${SWEPT[s.workflow] ?? 'Sweep'}${s.place ? `, ${esc(s.place)}` : ''}<div class="fine">Record ${esc(s.record)}${s.certificateUrl ? `. <a href="${esc(s.certificateUrl)}">Signed certificate</a>` : ''}</div>` : 'The record of this sweep is no longer held'}</td></tr>`).join('')}</tbody></table>${moreSweeps ? `<p class="fine">And ${plural(moreSweeps, 'more sweep')}.</p>` : ''}` : ''}
     <h2>What we don't know</h2><p>${wifi ? 'Whether anyone has used this to get in. ' : ours ? '' : 'Who put it there, how long it was there, or whether it recorded anything. '}${seen || wifi ? '' : 'A radio signal shows that a device was near the phone. It doesn\'t show exactly where it was or who it belongs to. '}${before ? `The last full sweep of this place before it was found, on ${day(before.at)}, ${before.result === 'clear' ? "flagged nothing. That doesn't prove it wasn't there" : 'flagged something as well'}.` : site ? 'There is no earlier full sweep of this place on record to compare with.' : ''}</p>
     <footer>Made ${when(new Date().toISOString())} with ValeScan Enterprise from Vale Strategic. ${(z => z === 'Europe/London' ? 'Times are UK time' : `Times are for ${esc(z.replace(/_/g, ' '))}`)(Intl.DateTimeFormat().resolvedOptions().timeZone)}. Entries can't be changed once written: later ones are added with their own time. The person who found it isn't named here. The company knows how to reach them.</footer></div>`;
 }
 const GAP = { summary: 'Say what happened in two or three sentences', photos: 'Say who holds the photos. Take them before anyone moves it, and keep the originals', handled: 'Write down who has touched or moved it, and when', kept: 'Say where it is now, if it has been found', police: 'Add the police reference, if you report it' };
 async function openCaseFile(caseId, refresh) {
-  const opts = { names: true, personal: false };
+  const opts = { names: true, personal: false, photos: true };
   const local = t => new Date(t - new Date(t).getTimezoneOffset() * 60000).toISOString().slice(0, 16);
   const draw = async () => {
-    const f = await api('caseFile', { caseId, personal: opts.personal }), k = f.case, ours = isWifi(k) || ['company-kit', 'personal-device', 'not-found', 'false-alarm'].includes(k.outcome), act = canAct();
+    const f = await api('caseFile', { caseId, personal: opts.personal }), k = f.case; if (opts.photos) for (const p of f.pictures ?? []) if (!p.removed) await picture(p.id).catch(() => {});
+    const ours = isWifi(k) || ['company-kit', 'personal-device', 'not-found', 'false-alarm'].includes(k.outcome), act = canAct();
     $('siteBody').innerHTML = `<div class="dhead"><div><h2 class="t">Case file</h2><p class="muted">${esc(k.title)}</p></div>${closeBtn}</div>
       ${act && f.gaps.length ? `<div class="card reply wait"><h2>Before you hand this over</h2><ul>${f.gaps.map(g => `<li>${GAP[g]}</li>`).join('')}</ul></div>` : ''}
       ${act ? `<details class="more" ${f.gaps.length ? 'open' : ''}><summary>Fill in the details</summary><label for="cfSum">What happened, in your own words</label><textarea id="cfSum" maxlength="1000" placeholder="A small box with a wire was found under the table before a board meeting. It was left in place, and removed by professionals the next day.">${esc(k.file_summary ?? '')}</textarea>
         <div class="grid ${ours ? 'hidden' : ''}"><div><label for="cfKept">Where is it now?</label><input id="cfKept" maxlength="200" value="${esc(k.kept_at ?? '')}" placeholder="Sealed bag in the security safe"></div><div><label for="cfPhotos">Who holds the photos?</label><input id="cfPhotos" maxlength="200" value="${esc(k.photos ?? '')}" placeholder="Head of Security, 4 photos taken in place"></div><div><label for="cfPolice">Police reference</label><input id="cfPolice" maxlength="80" value="${esc(k.police_ref ?? '')}"></div></div>
         <div class="row" style="margin-top:12px"><button id="cfSave">Save the details</button></div></details>
       ${ours ? '' : `<details class="more"><summary>Add who touched or moved it (${n(f.handled)})</summary><p class="muted small">One entry each time it is touched, moved or passed on. They can't be changed once they're added.</p><div class="grid"><div><label for="cfAt">When</label><input id="cfAt" type="datetime-local" max="${local(Date.now())}" value="${local(Date.now())}"></div></div><label for="cfWhat">What was done, and who did it</label><input id="cfWhat" maxlength="500" placeholder="Removed and sealed in a bag by our sweep contractor"><div class="row" style="margin-top:12px"><button id="cfAdd">Add it</button></div></details>`}` : ''}
-      <details class="more"><summary>What to include</summary><label><input type="checkbox" id="cfNames" ${opts.names ? 'checked' : ''}> Names of the people who dealt with the case</label>${f.hasPersonal ? `<label><input type="checkbox" id="cfPersonal" ${opts.personal ? 'checked' : ''}> What the traveller wrote, and where they were if we still hold it. Ask them first</label>` : ''}</details>
+      <details class="more"><summary>What to include</summary><label><input type="checkbox" id="cfNames" ${opts.names ? 'checked' : ''}> Names of the people who dealt with the case</label>${(f.pictures ?? []).length ? `<label><input type="checkbox" id="cfShots" ${opts.photos ? 'checked' : ''}> The photos (${n(f.pictures.length)})</label>` : ''}${f.hasPersonal ? `<label><input type="checkbox" id="cfPersonal" ${opts.personal ? 'checked' : ''}> What the traveller wrote, and where they were if we still hold it. Ask them first</label>` : ''}</details>
       <div class="row" style="margin-top:14px"><button id="cfPrint">Print or save as PDF</button></div><p class="msg" id="cfMsg"></p><div class="paper" id="cfPaper">${caseFileHtml(f, opts)}</div>`;
     if (!$('siteDialog').open) $('siteDialog').showModal();
     const doing = (btn, fn) => guarded(btn, fn, $('cfMsg')), typed = () => act && ['cfSum', 'cfKept', 'cfPhotos', 'cfPolice'].some((x, i) => $(x).value.trim() !== (k[['file_summary', 'kept_at', 'photos', 'police_ref'][i]] ?? ''));
@@ -904,6 +950,7 @@ async function openCaseFile(caseId, refresh) {
     if (act) $('cfSave').onclick = () => doing($('cfSave'), async () => { await save(); await draw(); await refresh(); show('Saved.', true); });
     if ($('cfAdd')) $('cfAdd').onclick = () => doing($('cfAdd'), async () => { if (!$('cfAt').value) throw new Error('Say when it happened.'); const at = new Date($('cfAt').value).toISOString(), what = $('cfWhat').value; if (typed()) await save(); await api('caseHandled', { caseId, at, what }); await draw(); await refresh(); show('Added to the case.', true); });
     $('cfNames').onchange = () => { opts.names = $('cfNames').checked; $('cfPaper').innerHTML = caseFileHtml(f, opts); };
+    if ($('cfShots')) $('cfShots').onchange = () => { opts.photos = $('cfShots').checked; $('cfPaper').innerHTML = caseFileHtml(f, opts); };
     if ($('cfPersonal')) $('cfPersonal').onchange = () => doing($('cfPersonal'), async () => { opts.personal = $('cfPersonal').checked; if (typed()) await save(); await draw(); });
     $('cfPrint').onclick = () => doing($('cfPrint'), async () => { if (typed()) { await save(); await draw(); } const html = $('cfPaper').innerHTML; if (act) await api('caseFileMade', { caseId, personal: opts.personal }); printDoc(html); });
   };
@@ -964,13 +1011,18 @@ function editSite(s, kind = 'boardroom') {
         <p class="muted small">Known devices listed for everywhere won't count here.</p></div>` : ''}
       <div id="vehBox"><label>Registration</label><input id="sReg" value="${esc(s?.vehicle_reg ?? '')}"><label>Vehicle type</label>
         <select id="sVType">${['fleet', 'pool', 'personal'].map(t => `<option value="${t}" ${s?.vehicle_type === t ? 'selected' : ''}>${VTYPE[t]}</option>`).join('')}</select></div></div>
+    <details class="more" ${s?.room_photos || s?.seals?.length ? 'open' : ''}><summary>Extra checks for this place (optional)</summary>
+      <label class="keep" id="roomBox"><input id="sRoom" type="checkbox" ${s?.room_photos ? 'checked' : ''}><span>Ask for a photo from the doorway<small>You can compare each photo with the one from the sweep before and see what has changed. Ask staff to leave people, screens and whiteboards out of it.</small></span></label>
+      <label for="sSeals" style="margin-top:14px">Numbered tamper seals, one to a line: where it is, then a comma, then its number</label><textarea id="sSeals" rows="4" placeholder="Ceiling panel by the window, 004512&#10;Floor socket under the table, 004513">${esc((s?.seals ?? []).map(x => `${x.where}, ${x.number}`).join('\n'))}</textarea>
+      <p class="muted small">Staff see where each seal is, but not the number it should show. We tell you if one is missing, damaged or different. A seal can show that something was opened. It can't prove that nothing was, because a careful person can sometimes lift and replace one.</p></details>
     <div class="row" style="margin-top:14px"><button id="sSave">Save</button><button class="ghost" id="sCancel">Cancel</button>${s ? '<button class="danger" id="sArchive" style="margin-left:auto">Remove</button>' : ''}</div>
     <p class="msg" id="sMsg"></p>`;
-  const veh = () => $('vehBox').classList.toggle('hidden', $('sKind').value !== 'vehicle'); $('sKind').onchange = veh; veh();
+  const veh = () => { $('vehBox').classList.toggle('hidden', $('sKind').value !== 'vehicle'); $('roomBox').classList.toggle('hidden', !['boardroom', 'office', 'building', 'hotel', 'other'].includes($('sKind').value)); }; $('sKind').onchange = veh; veh();
   $('siteDialog').showModal();
   $('sCancel').onclick = () => $('siteDialog').close();
   $('sSave').onclick = () => guarded($('sSave'), async () => {
-    const saved = await api('saveSite', { siteId: s?.id, name: $('sName').value, kind: $('sKind').value, town: $('sTown').value, region: $('sRegion')?.value, department: $('sDept')?.value,
+    const seals = $('sSeals').value.split(/\r?\n/).filter(l => l.trim()).map(l => { const at = l.lastIndexOf(','); if (at < 1) throw new Error(`Put a comma between where the seal is and its number: "${l.trim()}"`); return { where: l.slice(0, at).trim(), number: l.slice(at + 1).trim() }; });
+    const saved = await api('saveSite', { roomPhotos: $('sRoom').checked, seals, siteId: s?.id, name: $('sName').value, kind: $('sKind').value, town: $('sTown').value, region: $('sRegion')?.value, department: $('sDept')?.value,
       responderId: $('sResp')?.value || null, sweepIntervalDays: $('sEvery')?.value || null, vehicleReg: $('sReg').value, vehicleType: $('sVType').value, secureMode: $('sSecure')?.value });
     $('siteDialog').close(); await reloadPlaces(); if ($('placeDialog').open) await openPlace(saved.site.id); show('Saved.', true);
     const added = !s && sites.find(x => x.id === saved.site.id); if (added?.qr_token) openQr([added]);
@@ -1060,20 +1112,21 @@ async function openBaseline(siteId) {
     <p class="muted">Tell us what is meant to be here, and we'll only flag what's new. Staff see the names when they scan this place's QR code, but can't change them. In a secure area they only see how many.</p>
     ${d.refreshDue ? '<p class="pill medium">This list is over 90 days old. Sweep the place, then confirm the new list.</p>' : ''}
     ${draft.length ? `<div class="card"><h2>Found in a sweep here (${n(draft.length)} devices)</h2><p class="small">Untick anything you don't recognise, then confirm. Not sure? Ask IT.${draft.some(x => x.flagged) ? ' Anything flagged or not yet approved is at the top and left unticked.' : ''}</p>
-      <div style="max-height:260px;overflow:auto">${draft.map(x => `<label style="color:var(--fg)"><input type="checkbox" class="blk" value="${esc(x.fp)}" ${x.flagged ? '' : 'checked'}> ${esc(x.label)} <span class="fp">${esc(x.fp)}</span>${flaggedNote(x)}</label>`).join('')}</div>
+      <div style="max-height:260px;overflow:auto">${draft.map(x => `<label style="color:var(--fg)"><input type="checkbox" class="blk" value="${esc(x.fp)}" ${x.flagged ? '' : 'checked'}> ${esc(x.label)} <span class="fp">${esc(x.fp)}</span>${flaggedNote(x)}</label>${x.countable ? countBox(x, 'data-cnt', x.max ?? x.n ?? 1) : ''}`).join('')}</div>
       ${canAct() ? '<button id="blApprove" style="margin-top:8px">Yes, these belong here</button>' : ''}</div>` : ''}
     ${d.suggestions.length ? `<div class="card"><h2>Keeps turning up (${n(d.suggestions.length)})</h2><p class="small">Seen in several recent sweeps here and never part of a case. Probably yours: add them?</p>
       ${d.suggestions.slice(0, 50).map(x => `<label style="color:var(--fg)"><input type="checkbox" class="sug" value="${esc(x.fp)}" data-label="${esc(x.label)}" checked> ${esc(x.label)} <span class="fp">${esc(x.fp)}</span></label>`).join('')}
       ${canAct() ? '<button id="sugAdd" class="ghost" style="margin-top:8px">Add the ticked ones</button>' : ''}</div>` : ''}
     <div class="card"><h2>Agreed list (${n(approved.length)} devices)${d.approved ? `, ${day(d.approved.approved_at)} by ${esc(d.approved.approved_by)}` : ''}</h2>
-      ${approved.length ? `<div style="max-height:220px;overflow:auto" class="small">${approved.map(x => `<div>${esc(x.label)} <span class="fp">${esc(x.fp)}</span></div>`).join('')}</div>` : `<p class="muted small">${draft.length ? 'Confirm the list above.' : 'Not yet: sweep this place once and the list appears here.'}</p>`}
+      ${approved.length ? `<div style="max-height:220px;overflow:auto" class="small">${approved.map(x => `<div>${esc(x.label)} <span class="fp">${esc(x.fp)}</span>${x.countable && canAct() ? countBox(x, 'data-max', x.max) : x.max ? ` <b>(${n(x.max)})</b>` : ''}</div>`).join('')}</div>${approved.some(x => x.countable) ? '<p class="muted small" style="margin-top:10px">Some devices, such as AirTags, all look the same to us. Say how many belong here and we flag it when a sweep hears more than that at once. Leave it empty to allow any number. This needs the latest app on the phone doing the sweep.</p>' : ''}` : `<p class="muted small">${draft.length ? 'Confirm the list above.' : 'Not yet: sweep this place once and the list appears here.'}</p>`}
       ${canAct() && d.approved ? '<button class="ghost small" id="blRe" style="margin-top:8px">Start a new list (after a refit or new kit)</button>' : ''}</div>
     <p class="msg" id="blMsg"></p>`;
   if (!$('baselineDialog').open) $('baselineDialog').showModal();
   if ($('blApprove')) $('blApprove').onclick = () => guarded($('blApprove'), async () => {
     const fps = [...document.querySelectorAll('.blk:checked')].map(c => c.value);
-    const r = await api('approveBaseline', { siteId, fps }); await reloadPlaces(); if ($('placeDialog').open) await openPlace(siteId); await openBaseline(siteId); show(`Saved. ${plural(r.devices, 'device')} belong here.`, true, $('blMsg'));
+    const r = await api('approveBaseline', { siteId, fps, counts: Object.fromEntries([...document.querySelectorAll('[data-cnt]')].map(x => [x.dataset.cnt, x.value])) }); await reloadPlaces(); if ($('placeDialog').open) await openPlace(siteId); await openBaseline(siteId); show(`Saved. ${plural(r.devices, 'device')} belong here.`, true, $('blMsg'));
   }, $('blMsg'));
+  on('[data-max]', 'change', x => guarded(null, async () => { await api('setExpected', { siteId, fp: x.dataset.max, count: x.value }); show(x.value ? 'Saved. We flag it if a sweep hears more.' : 'Saved. Any number is fine here.', true, $('blMsg')); }, $('blMsg')));
   if ($('sugAdd')) $('sugAdd').onclick = () => guarded($('sugAdd'), async () => {
     const devices = [...document.querySelectorAll('.sug:checked')].map(c => ({ fp: c.value, label: c.dataset.label }));
     await api('addToBaseline', { siteId, devices }); await openBaseline(siteId);
@@ -1263,6 +1316,9 @@ async function sweepDetail(reportId, after) {
       return s.optional && !got.length ? mark(false, 'Not used', `${esc(s.title)}. Optional`) : mark(!not.length, !not.length ? 'Ticked' : got.length ? 'Part ticked' : 'Not ticked', `${esc(s.title)}${got.length && not.length ? `<br><small class="muted">Not ticked: ${not.map(k => esc(k.label)).join('; ')}</small>` : ''}`); }).join('')}</ul>`
       : `<p class="muted">${r.workflow === 'quick' ? "A quick sweep has no steps to tick: it's the radio check only." : "Not recorded. This sweep came from a version of the app that didn't send the ticks."}</p>`}
     ${r.byEye.map(f => `<p style="margin-top:8px"><b>${esc(f.title)}</b>${f.detail ? `: ${esc(f.detail)}` : ''}</p>`).join('')}
+    ${r.seals ? `<h3>Tamper seals</h3><ul class="steps">${r.seals.map(x => mark(x.result === 'ok', { ok: 'Matches', different: 'Different', damaged: 'Damaged', missing: 'Missing', 'not-checked': 'Not checked' }[x.result], `${esc(x.where)}${x.result === 'different' ? `<br><small class="muted">Should read ${esc(x.expected)}. They read ${esc(x.read)}</small>` : ''}`)).join('')}</ul>` : ''}
+    ${r.photos?.some(p => p.kind === 'room') ? `<h3>The room</h3>${photoGrid(r.photos.filter(p => p.kind === 'room'))}${r.roomBefore ? `<p style="margin-top:14px"><b>Last time, ${day(r.roomBefore.at)}</b></p>${photoGrid(r.roomBefore.photos, true)}` : '<p class="muted small" style="margin-top:8px">There is no earlier photo to compare it with yet.</p>'}` : ''}
+    ${r.photos?.some(p => p.kind !== 'room') ? `<h3>Photos</h3>${photoGrid(r.photos.filter(p => p.kind !== 'room'))}` : ''}
     <h3>Checked by the phone</h3><ul class="steps">${mark(r.checked_ble, r.checked_ble ? 'Ran' : "Didn't run", `Bluetooth${r.checked_ble ? `, ${plural(r.ble_count, 'device')} heard` : ''}`)}
       ${mark(r.checked_classic, r.checked_classic ? 'Ran' : r.checked_classic === false ? "Didn't run" : iphone ? 'Not possible' : 'Not recorded', `Older-style Bluetooth in pairing mode${r.checked_classic ? `, ${n(r.classic_count)} heard` : iphone ? ". iPhones can't hear it" : ''}`)}
       ${mark(r.checked_wifi, r.checked_wifi ? 'Ran' : r.partial && !iphone ? "Didn't run" : 'Not checked', `Devices on the Wi-Fi${r.checked_wifi ? `, ${n(r.network_count)} answered` : iphone ? ". iPhones can't check this" : r.partial ? '' : ". The phone wasn't on Wi-Fi"}`)}
@@ -1271,6 +1327,7 @@ async function sweepDetail(reportId, after) {
       <div class="grid"><div><label for="mvTo">It was really at</label><select id="mvTo"><option value="">Choose the place</option>${others.map(x => `<option value="${esc(x.id)}">${esc(siteName(x))}</option>`).join('')}</select></div><div><label for="mvWhy">What happened (no names, please)</label><input id="mvWhy" maxlength="200" placeholder="Picked the wrong room in the app"></div></div>
       <div class="row" style="margin-top:12px"><button id="mvGo">Move this sweep</button></div><p class="msg" id="mvMsg"></p></details>` : ''}`;
   if (!$('siteDialog').open) $('siteDialog').showModal();
+  loadPhotos($('siteBody')); on('[data-unphoto]', 'click', b => guarded(b, async () => { if (await removePhoto(b.dataset.unphoto)) await openSweep(reportId, after); }), $('siteBody'));
   on('[data-swcase]', 'click', b => { $('siteDialog').close(); openCase(b.dataset.swcase); }, $('siteBody'));
   if ($('mvGo')) $('mvGo').onclick = () => guarded($('mvGo'), async () => {
     if (!$('mvTo').value) throw new Error('Choose the place it was really at.');
@@ -1317,7 +1374,7 @@ async function reports() {
   const y = Number(from.slice(0, 4)), mo = Number(from.slice(5, 7)), whole = from.endsWith('-01') && to === new Date(Date.UTC(y, mo, 0)).toISOString().slice(0, 10);
   const before = whole ? { from: new Date(Date.UTC(y, mo - 2, 1)).toISOString().slice(0, 10), to: new Date(Date.UTC(y, mo - 1, 0)).toISOString().slice(0, 10) } : { from: new Date(Date.parse(from) - days * 86400000).toISOString().slice(0, 10), to: new Date(Date.parse(from) - 86400000).toISOString().slice(0, 10) };
   const root = $('tab-reports');
-  const [now, prev, shelf] = await Promise.all([api('summary', { from, to }), api('summary', before).catch(() => null), api('reportShelf').catch(() => ({ months: [], signed: [] }))]);
+  const [now, pro, prev, shelf] = await Promise.all([api('summary', { from, to }), api('professional'), api('summary', before).catch(() => null), api('reportShelf').catch(() => ({ months: [], signed: [] }))]);
   const lastYear = whole ? shelf.months.find(x => x.month === `${y - 1}-${from.slice(5, 7)}`) ?? null : null;
   // Sweeps deleted for their age would make the period before look quieter than it was.
   const s = now.summary, p = !prev?.deleted && !now.deleted && (prev?.summary.sweeps || prev?.summary.casesOpened) ? prev.summary : null;
@@ -1342,6 +1399,11 @@ async function reports() {
       <div class="paper" id="rPaper"></div></div>
     ${shelf.signed.length ? `<div class="card"><h2>Signed reports</h2><p class="muted small">Each one is kept as it was when it was signed.</p><div class="scroll" style="margin-top:8px"><table><thead><tr><th>Report</th><th>Signed by</th><th>Signed</th><th></th></tr></thead><tbody>${shelf.signed.map((x, i) => `<tr><td><b>${esc(spanName(x.period_from, x.period_to))}</b>${shelf.signed.slice(0, i).some(z => z.period_from === x.period_from && z.period_to === x.period_to) ? '<br><small class="muted">Replaced by a later one</small>' : ''}</td><td>${esc(x.signer)}</td><td>${day(x.signed_at)}</td><td><button class="ghost small" data-signed="${esc(x.id)}">Open</button></td></tr>`).join('')}</tbody></table></div></div>` : ''}
     ${shelf.months.length > 1 ? `<div class="card"><h2>Month by month</h2><p class="muted small">Totals for the whole company. They're kept after the sweeps themselves are deleted, so you can compare one year with the next.</p><div class="scroll" style="margin-top:8px"><table><thead><tr><th>Month</th><th>Planned sweeps on time</th><th>Sweeps</th><th>Cases opened</th><th>Found and removed</th></tr></thead><tbody>${shelf.months.slice(0, 24).map(x => `<tr><td><b>${esc(spanName(`${x.month}-01`))}</b></td><td>${x.due ? `${Math.round(100 * x.onTime / x.due)}% <span class="small muted">(${n(x.onTime)} of ${n(x.due)})</span>` : '–'}</td><td>${n(x.sweeps)}</td><td>${n(x.casesOpened)}</td><td>${n(x.removed)}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
+    ${sites.length ? `<div class="card"><div class="chead" style="margin:0"><div><h2>Professional sweeps</h2><p class="muted small" style="margin-top:6px">Visits by a sweep team, kept beside your own sweeps but never added up with them. They show on the board report and in each place's logbook.</p></div>${canAct() ? '<button id="proAdd">Record a visit</button>' : ''}</div>
+      ${pro.visits.length ? `<div class="scroll" style="margin-top:10px"><table><thead><tr><th>Place</th><th>Last visit</th><th>Next due</th></tr></thead><tbody>${pro.visits.slice(0, 40).map(v => `<tr><td><b>${esc(v.name)}</b></td><td>${dueDay(v.last)}${v.by ? ` <span class="small muted">${esc(v.by)}</span>` : ''}</td><td>${v.due ? `${dueDay(v.due)} ${v.overdue ? pill('overdue', 'Overdue') : ''}` : '<span class="muted">Not set</span>'}</td></tr>`).join('')}</tbody></table></div>${pro.visits.length > 40 ? `<p class="muted small" style="margin-top:10px">Showing the 40 due soonest, of ${n(pro.visits.length)}.</p>` : ''}` : '<p class="muted" style="margin-top:12px">None on record yet.</p>'}</div>` : ''}
+    ${sites.length ? `<div class="card"><h2>Pack for an auditor or insurer</h2><p class="muted small" style="max-width:85ch">Every place in one document for the dates above: what was due, what was done, late and missed sweeps with the reasons, cases and how they ended, professional sweeps and what is still to do. Read it before you send it. If it's going outside the company, you can leave out the names of places.</p>
+      <label class="keep"><input id="apHide" type="checkbox"><span>Leave out place names<small>They become "Boardroom 1", "Vehicle 3" and so on. Reasons and notes typed by your team stay as they were written.</small></span></label>
+      <div class="row" style="margin-top:12px"><button id="apOpen">Open the pack</button></div></div>` : ''}
     ${sites.length ? `<div class="card"><h2>Sweep logbook for one place</h2><p class="muted small">For an auditor, or anyone who asks what was done in a room or a car. Every sweep that was due, what happened, and what is still to do, with the gaps left in.</p>
       <div class="grid"><div><label for="lgSite">Place or vehicle</label><select id="lgSite">${sites.map(x => `<option value="${esc(x.id)}">${esc(siteName(x))}</option>`).join('')}</select></div></div><button class="ghost" id="lgOpen" style="margin-top:12px">Open the logbook</button></div>` : ''}
     <div class="two"><div class="card"><h2>Spreadsheet of sweeps</h2><p class="muted small">Every sweep in this period with its place, result and certificate link. No names and no phone details.</p>
@@ -1367,6 +1429,8 @@ async function reports() {
     await reports(); await openSigned(id); show('Signed. A copy is kept under Signed reports.', true);
   });
   on('[data-signed]', 'click', b => guarded(b, () => openSigned(b.dataset.signed)), root);
+  if ($('apOpen')) $('apOpen').onclick = () => guarded($('apOpen'), () => openPack(from, to, $('apHide').checked));
+  if ($('proAdd')) $('proAdd').onclick = () => recordVisit([], reports);
   if ($('lgOpen')) $('lgOpen').onclick = () => guarded($('lgOpen'), async () => { logPeriod = { key: 'custom', from, to }; await openLogbook(sites.find(x => x.id === $('lgSite').value)); });
   $('xGo').onclick = () => guarded($('xGo'), async () => {
     const v = $('xVerdict').value;
@@ -1383,7 +1447,9 @@ function printDoc(html) {
   $('printReport').innerHTML = html;
   document.body.classList.add('report');
   addEventListener('afterprint', () => document.body.classList.remove('report'), { once: true });
-  print();
+  // Photos have to be ready first, or they print as blanks.
+  const shots = [...$('printReport').querySelectorAll('.shots img')];
+  if (shots.length) Promise.all(shots.map(i => i.decode().catch(() => {}))).then(() => print()); else print();
 }
 /** "November 2026" for a whole month, otherwise the dates. */
 function spanName(from, to) {
@@ -1392,7 +1458,7 @@ function spanName(from, to) {
 }
 async function openSigned(reportId) {
   const { report: r, signer, signed_at, logo } = await api('signedReport', { reportId });
-  const paper = boardHtml({ summary: r.summary, brand: { logo, displayName: r.name }, scoped: false, duesSince: r.duesSince, deleted: r.deleted }, r.before, { decisions: r.decisions, signer, lastYear: r.lastYear, signed: { at: signed_at, planned: r.planned, scheduled: r.scheduled } });
+  const paper = boardHtml({ summary: r.summary, professional: r.professional, brand: { logo, displayName: r.name }, scoped: false, duesSince: r.duesSince, deleted: r.deleted }, r.before, { decisions: r.decisions, signer, lastYear: r.lastYear, signed: { at: signed_at, planned: r.planned, scheduled: r.scheduled } });
   $('siteBody').innerHTML = `<div class="dhead"><div><h2 class="t">Signed report</h2><p class="muted">Signed by ${esc(signer)}, ${when(signed_at)}</p></div>${closeBtn}</div><button id="sgPrint">Print or save as PDF</button><div class="paper">${paper}</div>`;
   if (!$('siteDialog').open) $('siteDialog').showModal();
   $('sgPrint').onclick = () => printDoc(paper);
@@ -1400,7 +1466,7 @@ async function openSigned(reportId) {
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
 const word = (c, one, many = `${one}s`) => `${WORDS[c] ?? n(c)} ${c === 1 ? one : many}`;
 /** The one-page report. It opens with the answer, shows what was missed, and says plainly what it can't tell you. */
-function boardHtml({ summary: s, brand, scoped, duesSince, deleted = 0 }, before, { decisions, signer, lastYear = null, signed = null }) {
+function boardHtml({ summary: s, professional = [], brand, scoped, duesSince, deleted = 0 }, before, { decisions, signer, lastYear = null, signed = null }) {
   const asOf = signed ? Date.parse(signed.at) : Date.now(), planning = signed ? signed.planned : has('compliance'), anyDue = signed ? signed.scheduled : sites.some(x => x.sweep_interval_days);
   const d = s.dues, last = new Date(Date.parse(s.to) - 86400000), removed = s.outcomes.find(x => x.outcome === 'found-removed')?.count ?? 0;
   const from = new Date(s.from), month = from.getUTCDate() === 1 && new Date(s.to).getUTCDate() === 1 && last.getUTCMonth() === from.getUTCMonth();
@@ -1433,16 +1499,67 @@ function boardHtml({ summary: s, brand, scoped, duesSince, deleted = 0 }, before
     <div class="pair"><div><h2>What the ${plural(s.sweeps, 'sweep')} showed</h2><table><tbody>${row('Nothing flagged', n(s.clear))}${row('Something flagged', n(s.flagged))}${row('Only partly ran, so in neither of those', n(s.partial))}${s.meetingChecks ? row('Quick checks before a meeting, included above', n(s.meetingChecks)) : ''}</tbody></table></div>
       <div><h2>How much was checked</h2><table><tbody>${row('Bluetooth and Wi-Fi both checked', n(s.coverage.full))}${row('Bluetooth only (iPhones, cars, or not on Wi-Fi)', n(s.coverage.bluetoothOnly))}${s.ticks ? row(`Looked at by eye and hand, as ticked by staff${s.ticks.sweeps < s.sweeps ? ` (${plural(s.ticks.sweeps, 'sweep')} recorded it)` : ''}`, `${s.ticks.pct}%`) : row('Looked at by eye and hand', 'Not recorded')}</tbody></table></div></div>
     <h2>What was raised, and what happened</h2><table><tbody>${raised.length ? raised.map(r => `<tr><td>${esc(r.title)}${r.place ? `<span class="soft">, ${esc(r.place)}</span>` : ''}</td><td class="did">${closedBy(r) ? esc(OUTCOME[r.outcome] ?? 'Closed') : openFor(r)}</td></tr>`).join('') : '<tr><td>Nothing was raised in this period.</td></tr>'}</tbody></table>${more ? `<p class="fine">And ${plural(more, 'more case')}, in the portal.</p>` : ''}
+    ${professional.length ? `<h2>Professional sweeps</h2><table><tbody>${professional.slice(0, 6).map(v => `<tr><td>${dueDay(v.on)}${v.by ? `, ${esc(v.by)}` : ''}<span class="soft">, ${v.places.length > 3 ? plural(v.places.length, 'place') : v.places.map(esc).join(', ')}</span></td><td class="did">${v.found ? PROFOUND[v.found] : 'See the logbook'}</td></tr>`).join('')}</tbody></table>${professional.length > 6 ? `<p class="fine">And ${plural(professional.length - 6, 'more visit')}, in the portal.</p>` : ''}` : ''}
     <p class="fine cant"><b>What this can't tell you.</b> ${LIMITS}</p>
     ${signed ? `<p class="lede"><b>Checked and signed by:</b> ${esc(signer)}, ${when(signed.at)}, in the ValeScan portal.</p>` : `<div class="sign"><span>Checked and signed by: ${signer ? esc(signer) : ''}<i></i></span><span>Date<i></i></span></div>`}
     <footer>Made ${when(new Date(asOf).toISOString())} with ValeScan Enterprise from Vale Strategic. Sweeps were done by members of staff. This report never says who swept or who didn't.</footer></div>`;
 }
 
+// ---------------------------------------------------------------- the pack for an auditor or insurer
+function packHtml({ pack: { totals: t, places, notDone, cases, actions }, planned, scoped, keptSince, visits, brand }, { from, to, hidden }) {
+  const dash = '–', nb = x => `<span class="nb">${x}</span>`, d8 = x => x ? nb(day(x)) : dash, theDay = x => dueDay(`${x.slice(0, 10)}T12:00:00Z`), table = (heads, rows) => `<table><thead><tr>${heads.map(h => `<th${h[1] ? ' class="num"' : ''}>${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((x, i) => `<td${heads[i][1] ? ' class="num"' : ''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const undone = t.missed + t.waiting, due = planned && t.due;
+  const answer = due ? `${n(t.onTime)} of ${plural(t.due, 'planned sweep')} ${t.onTime === 1 ? 'was' : 'were'} done on time${t.late ? `, ${n(t.late)} ${t.late === 1 ? 'was' : 'were'} late` : ''}${undone ? ` and ${n(undone)} ${undone === 1 ? "wasn't" : "weren't"} done` : ''}, across ${plural(t.scheduled, 'place')} with a schedule.` : `${plural(t.sweeps, 'sweep')} ${t.sweeps === 1 ? 'was' : 'were'} done across ${plural(t.places, 'place')}.`;
+  return `<div class="rpt pack"><div class="rhead"><div>${brand.logo ? `<img alt="" src="${esc(brand.logo)}">` : ''}<h1>${esc(brand.displayName || me.org.name)}</h1><div class="soft">Record of staff sweeps, ${theDay(from)} to ${theDay(to)}${scoped ? ', part of the company only' : ''}</div></div><div class="soft right">Confidential<br>For an auditor or insurer</div></div>
+    <p class="answer">${answer}</p>
+    ${keptSince ? `<p class="fine"><b>Not every sweep is counted.</b> Sweeps from before ${day(keptSince)} have been deleted because of their age. Due dates and entries added by hand are complete.</p>` : ''}${t.neverSwept ? `<p class="fine">${plural(t.neverSwept, 'place')} had no full sweep in these dates.</p>` : ''}
+    <h2>Every place</h2>${table([['Place'], ...(due ? [['Due', 1], ['On time', 1], ['Late', 1], ['Not done', 1]] : []), ['Sweeps', 1], ['Last sweep'], ['Last professional'], ['Open cases', 1]],
+      places.map(p => [`${esc(p.name)}<br><span class="soft">${[p.town && esc(p.town), planned ? p.interval ? `every ${p.interval === 1 ? 'day' : `${n(p.interval)} days`}` : 'no schedule' : '', p.archived ? 'no longer used' : ''].filter(Boolean).join(', ')}</span>`, ...(due ? [n(p.due), n(p.onTime), n(p.late), n(p.missed + p.waiting)] : []), n(p.sweeps), d8(p.lastSweep), p.lastProfessional ? nb(theDay(p.lastProfessional)) : dash, n(p.openCases)]))}
+    <p class="fine">Sweeps can be more than were due, as extra ones count here.${t.partial ? ` ${plural(t.partial, 'sweep')} only partly ran, and ${t.partial === 1 ? "doesn't" : "don't"} meet a due date.` : ''} ${t.reviewed ? `A manager has signed the logbook of ${n(t.reviewed)} of these places.` : "No manager has signed a place's logbook yet."}</p>
+    ${due ? `<h2>Late and missed sweeps</h2>${notDone.length ? table([['Place'], ['Was due'], ['What happened'], ['Reason given']], notDone.map(x => [esc(x.place), dueDay(x.dueAt), x.status === 'late' ? `Late, done ${day(x.sweptAt)}` : x.status === 'missed' ? 'Missed' : 'Overdue, not done yet', x.reason ? esc(x.reason) : 'None given'])) : '<p>None. Every planned sweep was done on time.</p>'}` : ''}
+    <h2>Cases</h2>${cases.length ? table([['Reference'], ['What and where'], ['Raised'], ['How it ended']], cases.map(k => [nb(esc(k.ref)), `${esc(k.title)}<br><span class="soft">${esc(k.place)}</span>`, nb(day(k.openedAt)), k.closedAt ? `${esc(OUTCOME[k.outcome] ?? 'Closed')}, ${day(k.closedAt)}` : `Still open on ${theDay(to)}`])) : '<p>No cases were open in these dates.</p>'}
+    <h2>Professional sweeps</h2>${visits.length ? table([['Date'], ['Done by'], ['Places'], ['Result']], visits.map(v => [dueDay(v.on), v.by ? esc(v.by) : 'See the logbook', v.places.map(esc).join(', '), `${v.found ? PROFOUND[v.found] : 'See the logbook'}${v.ref ? `. Report ${esc(v.ref)}` : ''}`])) : '<p>None on record in these dates.</p>'}
+    ${actions.length ? `<h2>Still to put right</h2>${table([['Place'], ['What'], ['Raised']], actions.map(a => [esc(a.place), esc(a.body), theDay(a.raised)]))}` : ''}
+    <h2>How these records are kept</h2><p class="fine" style="font-size:12.5px">Each phone signs what it sends, and each sweep is written down as it arrives. Nobody at ${esc(brand.displayName || me.org.name)} can edit one. A sweep recorded against the wrong place can be moved, with a reason, and stays marked as moved. Entries added by hand can only be withdrawn, and stay on show. Ticks for physical checks are what a member of staff told us they did.${has('evidence') ? ' A signed evidence file is available, which shows whether a record has been changed or removed.' : ''}</p>
+    <p class="fine cant"><b>What this can't tell you.</b> ${LIMITS}</p>
+    <footer>Made ${when(new Date().toISOString())} with ValeScan Enterprise from Vale Strategic. This record never says who swept or who didn't.${hidden ? ' Place names have been left out. The company holds the full version.' : ''}</footer></div>`;
+}
+async function openPack(from, to, hidden) {
+  const r = await api('auditPack', { from, to, hideNames: hidden }), paper = packHtml(r, { from, to, hidden });
+  $('siteBody').innerHTML = `<div class="dhead"><div><h2 class="t">Pack for an auditor or insurer</h2><p class="muted">${hidden ? 'Place names left out' : 'With place names'}</p></div>${closeBtn}</div>
+    <div class="row"><button id="apPrint">Print or save as PDF</button><button class="ghost" id="apCsv">Download the places as a spreadsheet</button></div><div class="paper">${paper}</div>`;
+  if (!$('siteDialog').open) $('siteDialog').showModal();
+  $('apPrint').onclick = () => printDoc(paper);
+  $('apCsv').onclick = () => { const cell = v => { let x = String(v ?? ''); if (/^[=+\-@\t\r]/.test(x)) x = `'${x}`; return /[",\r\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x; };
+    const rows = [['Place', 'Kind', 'Sweep every (days)', 'Due', 'On time', 'Late', 'Missed', 'Overdue now', 'Sweeps', 'Only partly ran', 'Last sweep', 'Last professional sweep', 'Known devices agreed', 'Logbook signed', 'Open cases'],
+      ...r.pack.places.map(p => [p.name, KIND[p.kind], p.interval, p.due, p.onTime, p.late, p.missed, p.waiting, p.sweeps, p.partial, p.lastSweep?.slice(0, 10), p.lastProfessional, p.agreedAt?.slice(0, 10), p.reviewedAt?.slice(0, 10), p.openCases])];
+    saveCsv(rows.map(x => x.map(cell).join(',')).join('\r\n') + '\r\n', `places-${from}-to-${to}`); };
+}
+
 // ---------------------------------------------------------------- the sweep logbook, one place at a time
 let logPeriod = { key: '90' };
 const LOGKIND = { professional: 'Professional sweep', action: 'To do', note: 'Note', review: 'Review' };
-const SWEPT = { boardroom: 'Boardroom sweep', seal: 'Seal check', hotel: 'Hotel room sweep', vehicle: 'Vehicle sweep', office: 'Office sweep', quick: 'Quick sweep' };
+const SWEPT = { boardroom: 'Boardroom sweep', seal: 'Meeting check', hotel: 'Hotel room sweep', vehicle: 'Vehicle sweep', office: 'Office sweep', quick: 'Quick sweep' };
 const caseLine = k => `${esc(k.title)}: ${k.status === 'closed' ? esc((OUTCOME[k.outcome] ?? 'closed').toLowerCase()) : 'case still open'}`;
+const PROFOUND = { nothing: 'Nothing found', found: 'Something was found', partly: "Some of it couldn't be checked" };
+/** A visit by a sweep team. It can cover several places, and goes on each one's logbook. */
+function recordVisit(picked, after) {
+  $('siteBody').innerHTML = `<div class="dhead"><div><h2 class="t">Record a professional sweep</h2><p class="muted">It goes on the logbook of every place you tick, and can't be edited afterwards.</p></div>${closeBtn}</div>
+    <div class="grid"><div><label for="pvBy">Who did it</label><input id="pvBy" maxlength="80" placeholder="Company name"></div><div><label for="pvDay">When</label><input type="date" id="pvDay" max="${isoDay(new Date())}" value="${isoDay(new Date())}"></div>
+      <div><label for="pvFound">What they found</label><select id="pvFound"><option value="">Choose</option>${Object.entries(PROFOUND).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></div></div>
+    <label for="pvFind">Which places</label>${sites.length > 8 ? '<input type="search" id="pvFind" placeholder="Find a place" autocomplete="off">' : ''}<div class="ticks">${sites.map(x => `<label class="keep" data-n="${esc(siteName(x).toLowerCase())}"><input type="checkbox" value="${esc(x.id)}" ${picked.includes(x.id) ? 'checked' : ''}><span>${esc(siteName(x))}</span></label>`).join('')}</div>
+    <div class="grid"><div><label for="pvRef">Their report number (optional)</label><input id="pvRef" maxlength="60"></div><div><label for="pvNext">Next one due (optional)</label><input type="date" id="pvNext"></div></div>
+    <label for="pvNote">Anything to add? (optional)</label><textarea id="pvNote" maxlength="250" placeholder="Report kept by the Head of Security."></textarea>
+    <p class="muted small" style="margin-top:8px">If they found something, keep the details in their report, not here. Auditors may read this.</p>
+    <div class="row" style="margin-top:16px"><button id="pvSave">Record it</button></div><p class="msg" id="sMsg" style="margin-top:14px"></p>`;
+  if (!$('siteDialog').open) $('siteDialog').showModal();
+  const boxes = () => [...$('siteBody').querySelectorAll('.ticks input')];
+  if ($('pvFind')) $('pvFind').oninput = () => { const q = $('pvFind').value.trim().toLowerCase(); for (const b of boxes()) b.closest('label').classList.toggle('hidden', !b.checked && !b.closest('label').dataset.n.includes(q)); };
+  $('pvSave').onclick = () => guarded($('pvSave'), async () => {
+    const { places } = await api('addProfessional', { siteIds: boxes().filter(b => b.checked).map(b => b.value), by: $('pvBy').value, happenedOn: $('pvDay').value, found: $('pvFound').value, ref: $('pvRef').value, nextDue: $('pvNext').value || null, note: $('pvNote').value });
+    $('siteDialog').close(); await after(); show(`Recorded for ${plural(places, 'place')}.`, true);
+  }, $('sMsg'));
+}
 /** The logbook on paper: due, what happened, result. A manager's own entries sit among the sweeps, by date. */
 function logbookHtml({ site, planned, keptSince, figures: f, rows, known, professional, actions, openCases, review, brand }, { from, to }) {
   const theDay = d => dueDay(`${d}T12:00:00Z`), ticks = t => t ? `. ${t.ticked === t.total ? `All ${n(t.total)} physical checks ticked` : `${n(t.ticked)} of ${n(t.total)} physical checks ticked`}` : '';
@@ -1482,8 +1599,8 @@ async function openLogbook(s) {
       <div class="row" style="margin-top:12px"><button id="lgPrint">Print or save as PDF</button></div><p class="msg" id="lgMsg"></p>
       <div class="paper">${paper}</div>
       ${canAct() ? `<details class="more"><summary>Add something to this logbook</summary><p class="muted small">It can't be edited once it's added, so an auditor can trust it. Say what happened, not who.</p>
-        <div class="grid"><div><label for="lgKind">What is it?</label><select id="lgKind"><option value="professional">A professional sweep</option><option value="action">Something to put right</option><option value="note">A note</option></select></div><div><label for="lgDay">When did it happen?</label><input type="date" id="lgDay" max="${isoDay(new Date())}" value="${isoDay(new Date())}"></div></div>
-        <label for="lgText">What happened</label><textarea id="lgText" maxlength="500" placeholder="Full sweep by our contractor. Nothing found. Report kept by the Head of Security."></textarea><div class="row" style="margin-top:12px"><button id="lgAdd">Add to the logbook</button></div></details>
+        <div class="grid"><div><label for="lgKind">What is it?</label><select id="lgKind"><option value="action">Something to put right</option><option value="note">A note</option></select></div><div><label for="lgDay">When did it happen?</label><input type="date" id="lgDay" max="${isoDay(new Date())}" value="${isoDay(new Date())}"></div></div>
+        <label for="lgText">What happened</label><textarea id="lgText" maxlength="500" placeholder="Fit a lock on the comms cupboard."></textarea><div class="row" style="margin-top:12px"><button id="lgAdd">Add to the logbook</button><button class="ghost" id="lgPro">Record a professional sweep instead</button></div></details>
       ${mine.length ? `<details class="more"><summary>Entries added by hand (${n(mine.length)})</summary>${mine.map(e => `<div class="caserow"><div><b>${LOGKIND[e.kind]}</b><small>${esc(e.kind === 'review' ? `${e.added_name}, ${day(e.created_at)}` : e.body)}</small></div>${e.kind === 'action' && !e.done_at ? `<button class="small" data-ldone="${esc(e.id)}">Mark as done</button>` : ''}<button class="ghost small" data-lout="${esc(e.id)}">Added by mistake</button></div>`).join('')}</details>` : ''}
       <details class="more"><summary>Sign to say you've reviewed it</summary><p class="muted small">Read it through first. Your name, today's date and these figures go on the logbook. If the figures change later, it says so.</p>
         <div class="grid"><div><label for="lgName">Your name or job title</label><input id="lgName" maxlength="80" value="${esc(me.me.name ?? '')}" placeholder="Head of Security"></div><div><label for="lgNote">Anything to add? (optional)</label><input id="lgNote" maxlength="500"></div></div><div class="row" style="margin-top:12px"><button id="lgReview">I've reviewed this</button></div></details>` : ''}`;
@@ -1494,6 +1611,7 @@ async function openLogbook(s) {
     $('lgPrint').onclick = () => printDoc(paper);
     if (!canAct()) return;
     $('lgAdd').onclick = () => act($('lgAdd'), async () => { await api('addLogEntry', { siteId: s.id, kind: $('lgKind').value, happenedOn: $('lgDay').value, text: $('lgText').value }); await draw(); show('Added to the logbook.', true); });
+    $('lgPro').onclick = () => recordVisit([s.id], () => openLogbook(s));
     $('lgReview').onclick = () => act($('lgReview'), async () => { await api('reviewLog', { siteId: s.id, from, to, name: $('lgName').value, text: $('lgNote').value }); await draw(); show('Your review is on the logbook.', true); });
     on('[data-ldone]', 'click', b => act(b, async () => { const a = await ask({ title: 'Mark as done', input: 'What was done? (optional)', actions: [['ok', 'Mark as done']] }); if (a) { await api('actLogEntry', { entryId: b.dataset.ldone, op: 'done', note: a.value }); await draw(); } }), $('siteBody'));
     on('[data-lout]', 'click', b => act(b, async () => { const a = await ask({ title: 'Withdraw this entry?', body: 'It stays on the logbook, crossed out, with your reason.', input: 'Why?', actions: [['ok', 'Withdraw it']] }); if (a) { await api('actLogEntry', { entryId: b.dataset.lout, op: 'withdraw', note: a.value }); await draw(); } }), $('siteBody'));
@@ -1667,7 +1785,9 @@ async function people() {
       <div><label for="pDepts">Departments (optional)</label><input id="pDepts" placeholder="Logistics"></div>` : ''}</div>
       <p class="muted small" style="margin:12px 0">${has('routing') ? 'Leave regions and departments empty for the whole organisation. Cases go to the most specific manager for each place.' : 'All cases go to the owners. Sending cases to regional managers comes with the Enterprise tier.'}</p>
       <button id="pInvite">Send invite</button></div>` : ''}
-      <div class="card"><h2>What each role can do</h2><p><b>Owners</b> <span class="muted">run everything, including people and settings.</span></p><p style="margin-top:8px"><b>Managers</b> <span class="muted">handle cases, places, known devices and what belongs in each room${has('routing') ? ' for their area' : ''}.</span></p><p style="margin-top:8px"><b>Viewers</b> <span class="muted">can look but not change anything.</span></p></div></div>`;
+      <div class="card"><h2>What each role can do</h2><p><b>Owners</b> <span class="muted">run everything, including people and settings.</span></p><p style="margin-top:8px"><b>Managers</b> <span class="muted">handle cases, places, known devices and what belongs in each room${has('routing') ? ' for their area' : ''}.</span></p><p style="margin-top:8px"><b>Viewers</b> <span class="muted">can look but not change anything.</span></p></div></div>
+    ${isOwner() ? '<div class="card" id="phoneCard"></div>' : ''}`;
+  if (isOwner()) await phones();
   if ($('pInvite')) $('pInvite').onclick = () => guarded($('pInvite'), async () => {
     if (!await areasOk($('pRegions')?.value, $('pDepts')?.value)) return;
     const { sent } = await api('inviteMember', { email: $('pEmail').value, name: $('pName').value, role: $('pRole').value, regions: $('pRegions')?.value, departments: $('pDepts')?.value });
@@ -1680,6 +1800,26 @@ async function people() {
     if (b.dataset.to === 'disabled' && !await ask({ title: 'Remove their access?', body: "They won't be able to sign in here. You can give access back later.", actions: [['ok', 'Remove access', 'danger']] })) return;
     await api('updateMember', { memberId: b.dataset.toggle, status: b.dataset.to }); await people();
   }), $('tab-people'));
+}
+/** Phones set up with ValeScan, so an owner can switch off a lost one without waiting for Vale Strategic. */
+async function phones(search = '') {
+  const r = await api('companyPhones', { search }), box = $('phoneCard'); if (!box) return;
+  if (!$('phFind')) {
+    box.innerHTML = `<h2>Phones</h2><p class="muted small" style="max-width:80ch">Every phone set up with ValeScan. Switch one off if it's lost, stolen or someone has left. We don't show when a phone was last used or who did which sweep.</p>
+      <div class="bar2" style="margin:14px 0"><input id="phFind" type="search" placeholder="Find a phone by name, email or model" aria-label="Find a phone" autocomplete="off"></div><div id="phList" class="scroll"></div>`;
+    let wait; $('phFind').oninput = () => { clearTimeout(wait); wait = setTimeout(() => guarded(null, () => phones($('phFind').value)), 250); };
+  } else if ($('phFind').value !== search) return; // they've typed more since
+  $('phList').innerHTML = !r.total ? '<p class="muted">No phones are set up yet.</p>' : !r.found ? '<p class="muted">No phone matches that.</p>'
+    : `<table><thead><tr><th>Phone</th><th>Model</th><th>Set up</th><th></th></tr></thead><tbody>${r.phones.map(p => `<tr><td><b>${esc(p.label ?? 'No name')}</b></td><td>${esc(p.device_label ?? 'Not known')}</td><td>${day(p.activated_at)}</td>
+      <td><div class="row" style="justify-content:flex-end"><button class="ghost small" data-off="${esc(p.id)}">Switch off</button></div></td></tr>`).join('')}</tbody></table>${r.found > r.phones.length ? `<p class="muted small" style="margin-top:12px">Showing ${n(r.phones.length)} of ${n(r.found)}. Search to find the others.</p>` : ''}`;
+  nameCells($('phoneCard'));
+  on('[data-off]', 'click', b => { const p = r.phones.find(x => x.id === b.dataset.off); guarded(null, async () => {
+    const why = await ask({ title: `Switch off ${p.label ?? 'this phone'}?`, body: "It stops working the next time it goes online, and can't send you anything from now on. With no signal, it can still do sweeps for up to 30 days, but they stay on the phone. This can't be undone: to use ValeScan again, the phone needs a new code.",
+      actions: [['lost', 'It was lost', 'danger'], ['stolen', 'It was stolen', 'danger'], ['left', 'They left', 'danger'], ['other', 'Another reason', 'danger']] });
+    if (!why) return;
+    await api('switchOffPhone', { phoneId: p.id, why: why.action }); await phones($('phFind').value);
+    show("Switched off. That frees a licence, so they can use your join link again for a new phone, or ask Vale Strategic for a code.", true);
+  }); }, box);
 }
 /** A region or department no place uses would leave someone looking after nothing, without anyone noticing. Ask first. */
 async function areasOk(regions, departments) {
@@ -1784,6 +1924,40 @@ async function alerts() {
   if ($('saSave')) { $('saSave').onclick = () => saveSite(false); $('saOff').onclick = () => saveSite(true); }
 }
 
+// ---------------------------------------------------------------- Teams or Slack, and the Excel and Power BI feed (in Settings)
+const CHAT = { teams: 'Microsoft Teams', slack: 'Slack' };
+async function connections() {
+  const { chat, keys } = await api('connections'); if (!$('chatCard')) return;
+  $('chatCard').innerHTML = `<h2>Messages in Teams or Slack</h2>
+    <p class="muted small">Posts to one channel when a sweep flags something urgent, when nobody has picked a case up, and when a monthly report is ready to sign. It never says which room, what was found or who found it. Emails still go as before.</p>
+    ${chat ? `<p style="margin-top:12px">${chat.failed_at ? `${pill('check', 'Not getting through')} The last message on ${day(chat.failed_at)} didn't go. Paste a new address below.` : `${pill('ok', 'Connected')} ${CHAT[chat.kind]}, last message ${day(chat.ok_at)}.`}</p>` : ''}
+    <details class="more" ${chat ? '' : 'open'}><summary>${chat ? 'Change the channel' : 'How to connect'}</summary>
+      <ol class="small" style="margin:10px 0 0 18px;line-height:1.7"><li>In Teams, open the menu beside the channel and choose <b>Workflows</b>.</li><li>Pick the one that posts to a channel when a webhook request is received, and follow the steps.</li><li>Copy the address it gives you and paste it here. We send a test straight away.</li></ol>
+      <p class="muted small" style="margin-top:8px">For Slack, make an incoming webhook and paste its address instead. If the test doesn't arrive, ask your IT team whether workflows are allowed.</p>
+      <label for="chUrl">Address</label><input id="chUrl" type="password" autocomplete="off" maxlength="2000" placeholder="https://"><p class="muted small">Treat it like a password: anyone with it can post in that channel. We keep it but never show it again.</p>
+      <div class="row" style="margin-top:12px"><button id="chSave">Connect and send a test</button></div></details>
+    ${chat ? '<div class="row" style="margin-top:12px"><button class="ghost" id="chOff">Disconnect</button></div>' : ''}`;
+  $('chSave').onclick = () => guarded($('chSave'), async () => { const r = await api('saveChat', { url: $('chUrl').value }); show(`Connected. Look for the test message in ${CHAT[r.kind]}.`, true); await connections(); });
+  if ($('chOff')) $('chOff').onclick = () => guarded($('chOff'), async () => { await api('removeChat'); show('Disconnected. Emails still go as before.', true); await connections(); });
+  const address = t => `${SUPABASE_URL}/functions/v1/enterprise-feed?table=${t}`;
+  $('feedCard').innerHTML = `<h2>Excel and Power BI</h2>
+    <p class="muted small">Your own figures in your own reports, brought up to date each time they refresh. It can only be read. It covers every place, with no phones, no people and none of your team's notes. Case names are included.</p>
+    ${keys.length ? `<table style="margin-top:12px"><tbody>${keys.map(k => `<tr><td><b>${esc(k.name)}</b><div class="muted small">Made ${day(k.created_at)}, ${k.used_at ? `last used ${day(k.used_at)}` : 'not used yet'}</div></td><td class="right"><button class="ghost" data-stopkey="${esc(k.id)}">Stop</button></td></tr>`).join('')}</tbody></table>` : ''}
+    <div class="row" style="margin-top:14px"><button id="fdNew">Make a key</button></div><div id="fdKey"></div>
+    <details class="more" style="margin-top:14px"><summary>How to set it up</summary>
+      <ol class="small" style="margin:10px 0 0 18px;line-height:1.7"><li>In Excel choose <b>Data</b>, then <b>From Web</b>. In Power BI choose <b>Get data</b>, then <b>Web</b>.</li><li>Paste one of the addresses below.</li><li>When it asks how to sign in, choose <b>Basic</b>. Put <b>valescan</b> as the user name and your key as the password.</li></ol>
+      ${[['Sweeps and cases by month and place', 'months'], ['Places, last sweep and what is overdue', 'places'], ['Cases', 'cases']].map(([what, t]) => `<label for="fd-${t}">${what}</label><input id="fd-${t}" readonly value="${esc(address(t))}">`).join('')}</details>`;
+  on('#feedCard input[readonly]', 'focus', x => x.select());
+  $('fdNew').onclick = () => guarded($('fdNew'), async () => {
+    const a = await ask({ title: 'Make a key', body: 'Use one key for each report or person, so you can stop one without breaking the others.', input: 'What is it for?', actions: [['make', 'Make the key']] }); if (!a) return;
+    const { key } = await api('newFeedKey', { name: a.value }); await connections();
+    $('fdKey').innerHTML = `<label for="fdShown">Copy this key now</label><input id="fdShown" class="mono" readonly value="${esc(key)}"><p class="muted small">We don't keep a copy, so it won't be shown again. If you lose it, stop it and make another.</p>`;
+    $('fdShown').onfocus = () => $('fdShown').select(); $('fdShown').focus(); });
+  on('[data-stopkey]', 'click', x => guarded(x, async () => {
+    const a = await ask({ title: 'Stop this key?', body: 'Any report using it will stop updating straight away. You can always make a new one.', actions: [['stop', 'Stop the key']] }); if (!a) return;
+    await api('stopFeedKey', { keyId: x.dataset.stopkey }); show('Key stopped.', true); await connections(); }));
+}
+
 // ---------------------------------------------------------------- settings
 async function settings() {
   const { settings: s } = await api('getSettings');
@@ -1813,8 +1987,14 @@ async function settings() {
       <div class="card"><h2>Teams, for usage figures only</h2><p class="muted small">Optional. Staff pick their team in the app, and the Overview shows how many phones in each team are in use. Teams under 5 phones are grouped so no one person can be picked out.</p>
         ${isOwner() ? `<label for="tmList">One team per line, up to 50</label><textarea id="tmList" rows="7" placeholder="Security&#10;Facilities&#10;Executive office">${esc((s.teams ?? []).join('\n'))}</textarea><div class="row" style="margin-top:14px"><button id="tmSave">Save teams</button></div>`
           : `<p style="margin-top:10px">${(s.teams ?? []).map(esc).join(', ') || '<span class="muted">None set.</span>'}</p>`}</div></div>
-    <div class="card"><h2>Privacy</h2><p style="max-width:90ch">ValeScan Enterprise protects your people; it doesn't track them. The app sends nothing until someone chooses to send it: a sweep (what was checked, what was flagged, and the site or town they chose), or a tracker warning they want help with. Sweeps never include GPS. Someone flagging a tracker can choose to add where they are, once. Never background location, their route, contacts or messages. A sweep of an office also lists the Wi-Fi networks around it. Site Alerts (if switched on) share only an event type, time and signal, plus a drone's own broadcast position; the phone checks it's on site itself. This portal doesn't show who did a sweep. Someone who asks for help with a tracker is named, so you can ring them. Cases, the logbook and signed reports are kept until your contract ends. Sweeps of someone's home or personal car stay on their phone unless they choose to share them. Before anything is sent, the person sees exactly what will go.</p>
+    ${isOwner() && has('digests') ? '<div class="two"><div class="card" id="chatCard"></div><div class="card" id="feedCard"></div></div>' : ''}
+    ${isOwner() ? '<div class="card" id="supportCard"></div>' : ''}
+    <div class="card"><h2>Privacy</h2><p style="max-width:90ch">ValeScan Enterprise protects your people; it doesn't track them. The app sends nothing until someone chooses to send it: a sweep (what was checked, what was flagged, any photos they took of what they found, and the site or town they chose), or a tracker warning they want help with. Sweeps never include GPS. Someone flagging a tracker can choose to add where they are, once. Never background location, their route, contacts or messages. A sweep of an office also lists the Wi-Fi networks around it. Site Alerts (if switched on) share only an event type, time and signal, plus a drone's own broadcast position; the phone checks it's on site itself. This portal doesn't show who did a sweep. Someone who asks for help with a tracker is named, so you can ring them. Cases, the logbook and signed reports are kept until your contract ends. Sweeps of someone's home or personal car stay on their phone unless they choose to share them. Before anything is sent, the person sees exactly what will go.</p>
     <p class="small muted" style="margin-top:10px">A DPIA starter and data processing terms are available from Vale Strategic.</p></div>`;
+  if (isOwner()) guarded(null, async () => { const { days } = await api('supportViews'); if ($('supportCard')) $('supportCard').innerHTML = `<h2>When Vale Strategic looked at your portal</h2>
+    <p class="muted small" style="max-width:80ch">Our support team can look, to help you, but can't change anything or see a position someone shared. Every day we look is listed here.</p>
+    ${days.length ? `<ul class="steps">${days.slice(0, 30).map(d => `<li><b>${day(d.day)}</b><span>${esc(d.opened.join(', ') || 'Signed in only')}${d.people > 1 ? ` <span class="muted">(${plural(d.people, 'person', 'people')})</span>` : ''}</span></li>`).join('')}</ul>` : '<p style="margin-top:12px">Nobody at Vale Strategic has looked since we began keeping this list.</p>'}`; });
+  if (isOwner() && has('digests')) guarded(null, connections);
   $('stTech').onchange = () => { const y = $('stTech').checked; document.body.classList.toggle('techy', y); try { if (y) localStorage.setItem('vs.techy', '1'); else localStorage.removeItem('vs.techy'); } catch { /* storage blocked */ } };
   if ($('stSave')) $('stSave').onclick = () => guarded($('stSave'), async () => {
     await api('saveSettings', { slaHours: $('stSla').value, digest: has('digests') ? $('stDigest').value : undefined, urgentEmail: $('stUrgent').checked,
