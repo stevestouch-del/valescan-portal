@@ -33,7 +33,8 @@
 // ---- Settings: filled in by build-portal.mjs. ----
 const SUPABASE_URL = 'https://upqssloazcfcixwpaapn.supabase.co';
 // --------------------------------------------------
-const WORKFLOW = { boardroom: 'Boardroom sweep', seal: 'Seal check', hotel: 'Hotel room sweep', vehicle: 'Vehicle sweep', office: 'Room / office sweep', quick: 'Quick sweep' };
+const WORKFLOW = { boardroom: 'Boardroom sweep', seal: 'Meeting check', hotel: 'Hotel room sweep', vehicle: 'Vehicle sweep', office: 'Room / office sweep', quick: 'Quick sweep' };
+const PARTIAL = 'Only partly ran, so not recorded as nothing flagged';
 const VERDICT = { clear: 'Nothing flagged by these checks at this time', look: 'Worth a look: something to check', check: 'Check needed: possible surveillance device flagged' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const when = iso => new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
@@ -73,12 +74,14 @@ async function check(link) {
       <tr><td>Organisation</td><td>${esc(p.org)}</td></tr>
       <tr><td>Place</td><td>${esc(p.place ?? 'Not given')}</td></tr>
       <tr><td>Sweep</td><td>${esc(WORKFLOW[p.workflow] ?? p.workflow)}</td></tr>
-      <tr><td>Result</td><td>${esc(VERDICT[p.verdict] ?? p.verdict)}</td></tr>
+      <tr><td>Result</td><td>${esc(p.partial && !p.flagged && p.verdict !== 'check' ? PARTIAL : VERDICT[p.verdict] ?? p.verdict)}</td></tr>
       <tr><td>Swept</td><td>${p.startedAt ? `${esc(when(p.startedAt))} to ${esc(new Date(p.finishedAt).toLocaleTimeString('en-GB', { timeStyle: 'short' }))}` : ''}</td></tr>
       <tr><td>Received by ValeScan</td><td>${p.receivedAt ? esc(when(p.receivedAt)) : ''}</td></tr>
-      <tr><td>Checked</td><td>${[p.checked?.bluetooth && 'Bluetooth', p.checked?.wifi && 'Wi-Fi'].filter(Boolean).join(' and ') || 'Physical checks only'} · ${p.platform === 'ios' ? 'iPhone' : 'Android'}</td></tr>
+      <tr><td>Checked by the phone</td><td>${[p.checked?.bluetooth && 'Bluetooth', p.checked?.wifi && 'Wi-Fi'].filter(Boolean).join(' and ') || 'Nothing'} · ${p.platform === 'ios' ? 'iPhone' : 'Android'}${p.partial && (p.flagged || p.verdict === 'check') ? '. Part of the scan did not run' : ''}</td></tr>
+      <tr><td>Looked at by eye and hand</td><td>${p.physical === undefined ? 'Not recorded on this certificate' : p.physical ? `${esc(p.physical.ticked)} of ${esc(p.physical.total)} things to look at were ticked` : 'None in this type of sweep'}</td></tr>
       <tr><td>Devices heard</td><td>${esc(p.devices)}${p.newSinceBaseline !== null && p.newSinceBaseline !== undefined ? ` · ${esc(p.newSinceBaseline)} new since this place's approved baseline` : ''}</td></tr>
       <tr><td>Flagged / cases opened</td><td>${esc(p.flagged)} / ${esc(p.casesOpened)}</td></tr>
+      ${p.movedAt ? `<tr><td>Place corrected</td><td>Saved against another place by mistake, and put right on ${esc(when(p.movedAt))}</td></tr>` : ''}
       <tr><td>Certificate ID</td><td class="fp">${esc(p.id)}</td></tr>
       <tr><td>Evidence hash</td><td class="fp">${esc(p.reportHash)}</td></tr>
       <tr><td>Phone key / ValeScan key</td><td class="fp">${esc(p.phone)} / ${esc(keyHex.slice(0, 16))}</td></tr>

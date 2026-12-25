@@ -42,41 +42,53 @@
   <table>
     <tr><th>When</th><th>What</th></tr>
     <tr><td>Activation</td><td>The activation code, the phone's public key, a signature and the phone model.</td></tr>
-    <tr><td>Licence check-in (every few hours)</td><td>Licence ID, public key and a signature. Nothing about sweeps.</td></tr>
-    <tr><td>A sweep of a company place, when the person taps Send</td><td>Sweep type, the place they chose, what the phone could check, start and finish time, device counts, anything flagged, the devices seen (to build the place's known-good baseline) and their note.</td></tr>
+    <tr><td>Licence check-in (every few hours)</td><td>Licence ID, public key, a signature, and the team they picked if you use teams. We note when each phone last checked in. Nothing about sweeps.</td></tr>
+    <tr><td>A sweep of a company place, when the person taps Send</td><td>Sweep type, the place they chose, what the phone could check, start and finish time, device counts, anything flagged, the steps they ticked, their note, and the devices seen, to build the list of what belongs there. That list can include people's own phones and watches that were nearby. In an office or meeting room, an Android phone also sends the Wi-Fi networks around it.</td></tr>
     <tr><td>A hotel-room sweep, when sent</td><td>As above, without the list of devices seen.</td></tr>
     <tr><td>A sweep of their home or own car</td><td>Nothing, unless they choose to share it.</td></tr>
     <tr><td>A tracker warning while travelling, when the person taps Send</td><td>The device, when it was first noticed and how many places it stayed near them (a number, not the places), a company vehicle and note if they add them. Where they are, only if they choose to add it: one position, not live, which they can remove again. It goes 30 days after the case closes.</td></tr>
+    <tr><td>Site Alerts, only if you switch them on and the person joins</td><td>That a possible drone was picked up, when, the site and the signal strength, plus a drone's own broadcast position. The phone checks for itself that it's on site.</td></tr>
     <tr><td>Background location, routes, contacts, messages, photos</td><td>Never.</td></tr>
   </table>
 
   <h2>Who can see it</h2>
   <table>
     <tr><td>Staff</td><td>Their own sweeps, and the status of any case they raised.</td></tr>
-    <tr><td>Managers</td><td>Cases, sweeps and places in their area (region, department or chosen places). Viewers can look but not change anything.</td></tr>
+    <tr><td>Managers</td><td>Cases, sweeps and places in their area (region, department or chosen places). Viewers can look but not change anything. The dashboard doesn't show who did a sweep. It does name someone who asks for help with a tracker, and lists the phones that join Site Alerts.</td></tr>
     <tr><td>Owners</td><td>Everything for their organisation, plus people and settings.</td></tr>
-    <tr><td>Vale Strategic</td><td>Licence administration, read-only support access to help you, and (Executive, only if you switch it on) cases nobody acknowledged in time.</td></tr>
+    <tr><td>Vale Strategic</td><td>Licence administration (each licence's label, which is the person's work email if they used a join link, the phone model and when it last checked in), read-only support access to help you, and (Executive, only if you switch it on) cases nobody acknowledged in time.</td></tr>
   </table>
 
   <h2>How it's protected</h2>
   <ul>
     <li>Encrypted in transit (TLS, HTTPS only with HSTS) and encrypted at rest by the hosting provider.</li>
     <li>The database can't be reached with public keys at all: every request goes through server code that checks who you are, your organisation and your area.</li>
-    <li>Dashboard sign-in by one-time email code. Accounts are by invitation only: nobody can sign themselves up.</li>
-    <li>Activation codes are stored only as keyed hashes. Each code is bound to one phone's hardware-backed key.</li>
+    <li>Dashboard sign-in by one-time email code, or your Microsoft or Google accounts if you ask for that. Accounts are by invitation only: nobody can sign themselves up.</li>
+    <li>Activation codes are stored only as keyed hashes. Each code is tied to a key made on one phone and kept in its secure storage.</li>
     <li>Every case action (acknowledged, assigned, closed, notes) is recorded with who and when.</li>
     <li>Executive tier: sweep records are hash-chained and evidence packs are signed, so edits or deletions show.</li>
     <li>The dashboard sets strict browser security headers and a content security policy.</li>
   </ul>
 
   <h2>Keeping and deleting</h2>
-  <p>Sweep records are kept for the period you choose (30 days to 7 years, default 1 year), except those linked to an open case, which are kept until it closes. At the end of a contract, your data is deleted on request.</p>
+  <p>Sweep records are kept for the period you choose (30 days to 7 years, default 1 year), except those linked to an open case, which are kept until it closes.</p>
+  <ul>
+    <li><b>Until your contract ends:</b> cases and their history, the sweep logbook, monthly totals, signed reports, site alerts, licences and your team's accounts.</li>
+    <li><b>Site Alert events from phones:</b> the period you choose, 30 days by default.</li>
+    <li><b>Other Wi-Fi networks seen around your offices:</b> 90 days after they were last seen.</li>
+    <li><b>A position someone shared:</b> 30 days after the case closes, and 90 days at most.</li>
+    <li><b>Internet addresses:</b> kept as a scrambled code for about two days, to stop people guessing activation codes.</li>
+  </ul>
+  <p>At the end of a contract, your data is deleted on request.</p>
 
   <h2>Sub-processors</h2>
   <table>
     <tr><th>Who</th><th>What for</th><th>Where</th></tr>
     <tr><td>Supabase (on Amazon Web Services)</td><td>Database, sign-in and server code</td><td>London, UK</td></tr>
     <tr><td>Cloudflare</td><td>Serves the dashboard web pages (no customer data stored)</td><td>Global edge network</td></tr>
+    <tr><td>jsDelivr</td><td>Serves two open-source code libraries to the dashboard (sees the browser's internet address, no customer data)</td><td>Global edge network</td></tr>
+    <tr><td>Google</td><td>Checks the app is genuine, if you ask for that</td><td>See Google's data processing terms</td></tr>
+    <tr><td>Stripe</td><td>Card payments, if you pay by card</td><td>See Stripe's data processing terms</td></tr>
     <tr><td>Resend</td><td>Sends sign-in codes, urgent case alerts and summaries</td><td>See Resend's data processing terms</td></tr>
   </table>
 

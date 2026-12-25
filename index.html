@@ -37,7 +37,7 @@
   #top .org { display:flex; align-items:center; gap:12px; font-weight:600; } #top .org span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   #orgPick { width:auto; max-width:280px; font-weight:600; background-color:transparent; border-color:transparent; } #orgPick:hover { border-color:var(--line2); }
   #find { margin-left:auto; display:flex; align-items:center; gap:9px; width:280px; background:var(--well); border:1px solid var(--line); color:var(--muted); font-weight:400; text-align:left; } #find kbd { margin-left:auto; font:12px/1 inherit; border:1px solid var(--line); border-radius:5px; padding:3px 6px; }
-  .iconbtn { display:grid; place-items:center; width:40px; height:40px; padding:0; background:none; border:1px solid transparent; color:var(--muted); } .iconbtn:hover { color:var(--fg); background:#ffffff0a; }
+  .iconbtn { display:grid; place-items:center; flex:none; width:40px; height:40px; padding:0; background:none; border:1px solid transparent; color:var(--muted); } .iconbtn:hover { color:var(--fg); background:#ffffff0a; }
   #tabs { display:none; } #homeTip { display:none; }
   .wrap { max-width:1440px; margin:0 auto; padding:34px 36px 72px; }
   .phead { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:24px; } .phead h1 { font:400 38px/1.1 var(--serif); letter-spacing:-.015em; } .phead p { color:var(--muted); max-width:72ch; margin-top:7px; }
@@ -79,7 +79,7 @@
   .chart { position:relative; height:220px; margin:8px 0 26px 30px; } .chart .g { position:absolute; left:0; right:0; border-top:1px solid var(--line); } .chart .g span { position:absolute; right:100%; margin-right:8px; transform:translateY(-50%); font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; }
   .cols { position:absolute; inset:0; display:flex; } .col { flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:2px; position:relative; border-radius:6px; } .col:hover, .col:focus-visible { background:#ffffff08; } .col i { display:block; width:min(18px,56%); min-height:2px; } .col i:first-child { border-radius:4px 4px 0 0; } .col > span { position:absolute; top:100%; margin-top:6px; font-size:12px; color:var(--muted); white-space:nowrap; }
   .half .col:nth-child(even) > span { display:none; }
-  .c-clear { background:#1f9e89; } .c-look { background:#d4a843; } .c-check { background:#e0605a; } .c-one { background:#5b8fb9; } .legend { display:flex; gap:14px; font-size:13px; color:var(--muted); flex-wrap:wrap; } .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; }
+  .c-clear { background:#1f9e89; } .c-look { background:#d4a843; } .c-check { background:#e0605a; } .c-one { background:#5b8fb9; } .c-part { background:#71859a; } .legend { display:flex; gap:14px; font-size:13px; color:var(--muted); flex-wrap:wrap; } .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; }
   details.tv { font-size:13px; } details.tv summary, details summary { cursor:pointer; color:var(--muted); } details.tv td, details.tv th { padding:5px 8px; }
   #tip { position:fixed; z-index:60; pointer-events:none; background:#f4efe3; color:#151006; border-radius:9px; padding:9px 12px; font-size:13px; box-shadow:0 8px 24px #0009; white-space:pre-line; max-width:260px; } #tip:empty { display:none; }
   .hb { display:grid; grid-template-columns:minmax(90px,38%) minmax(0,1fr) 44px; gap:10px; align-items:center; padding:7px 0; font-size:14px; } .hb > span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .hb > div { display:flex; gap:2px; height:12px; } .hb i { display:block; height:100%; } .hb i:last-child { border-radius:0 4px 4px 0; } .hb > span:last-child { text-align:right; font-variant-numeric:tabular-nums; }
@@ -159,16 +159,21 @@
   #printReport { display:none; }
   @media print { body.report > *:not(#printReport) { display:none !important; } body.report #printReport { display:block; } }
   .rpt { font:13px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:#0b1b2b; background:#fff; max-width:780px; margin:0 auto; }
-  .rpt .rhead { padding:0 0 12px; border-bottom:3px solid #d4a843; display:flex; justify-content:space-between; align-items:center; }
-  .rpt .rhead img { height:48px; max-width:200px; object-fit:contain; }
-  .rpt h1 { font-size:22px; margin:0; color:#081726; } .rpt h2 { color:#081726; font-size:12px; margin:18px 0 6px; border-bottom:1px solid #d9dee5; padding-bottom:4px; }
-  .rpt .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; }
-  .rpt .kpis div { border:1px solid #d9dee5; border-radius:8px; padding:8px 10px; } .rpt .kpis b { display:block; font-size:22px; color:#081726; } .rpt .kpis span { font-size:11px; color:#556; }
-  .rpt th, .rpt td { border-bottom:1px solid #e5e9ef; color:#0b1b2b; } .rpt th { color:#556; }
-  .rpt .badge { font-size:11px; letter-spacing:1px; color:#081726; border:1px solid #d4a843; border-radius:99px; padding:2px 10px; background:#d4a84322; }
-  .rpt footer { margin-top:22px; padding-top:8px; border-top:1px solid #d9dee5; font-size:11px; color:#556; }
-  .rpt table { font-size:13px; } .rpt th, .rpt td { padding:3px 6px; } .rpt p, .rpt footer { font-size:11.5px; line-height:1.4; } .rpt h2 { margin:13px 0 4px; } .rpt .two { display:block; } .rpt .bars td:nth-child(2) { width:45%; } .rpt .bars i { display:block; height:9px; background:#d4a843; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
-  @media print { #side, #top, #tabs, .noprint, #toast, #tip { display:none !important; } #shell { display:block; } body { background:#fff; color:#000; } .card { border:0; background:none; } body.qronly .wrap > *:not(#qrArea) { display:none !important; } body.qronly #qrArea { display:block; } .qrsheet { grid-template-columns:repeat(3,1fr); } .qrsigns .qr { border:0; break-after:page; padding-top:30mm; } .qrsigns .qr:last-child { break-after:auto; } .qrsigns img { width:120mm; height:120mm; } .qrsigns b { font-size:34pt; line-height:1.15; margin-top:10mm; } .qrsigns small { font-size:15pt; margin-top:5mm; } }
+  .rpt .rhead { padding:0 0 10px; border-bottom:3px solid #d4a843; display:flex; justify-content:space-between; align-items:flex-end; gap:16px; } .rpt .rhead img { display:block; height:40px; max-width:200px; object-fit:contain; margin-bottom:6px; }
+  .rpt h1 { font-size:21px; margin:0; color:#081726; } .rpt h2 { break-after:avoid; color:#081726; font-size:13.5px; font-weight:600; margin:15px 0 4px; } .rpt .soft { color:#51616f; } .rpt .right { text-align:right; flex:none; font-size:12px; }
+  .rpt .answer { font:400 21px/1.3 var(--serif); margin-top:14px; text-wrap:pretty; } .rpt .lede { margin-top:7px; } .rpt .fine { font-size:11.5px; line-height:1.4; color:#51616f; margin-top:6px; }
+  .rpt .decide { background:#fbf5e6; padding:10px 14px; border-radius:6px; margin-top:14px; } .rpt .decide h2 { margin:0 0 4px; } .rpt .decide ol { margin:0; padding-left:20px; } .rpt .decide li + li { margin-top:4px; }
+  .rpt table { font-size:13px; } .rpt th, .rpt td { border-bottom:1px solid #dfe4ea; color:#0b1b2b; padding:4px 8px 4px 0; vertical-align:top; } .rpt th { color:#51616f; font-size:12px; } .rpt .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; } .rpt .did { width:36%; }
+  .rpt .pair { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 28px; } .rpt .key2 { display:flex; flex-wrap:wrap; gap:2px 16px; font-size:12px; color:#51616f; } .rpt .key2 i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; }
+  .rpt .bar { display:flex; gap:2px; height:7px; margin-top:3px; max-width:340px; } .rpt .bar i { border-radius:2px; min-width:3px; } .rpt i { print-color-adjust:exact; -webkit-print-color-adjust:exact; } .rpt .decide { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .b-ok { background:#0a8a70; } .b-late { background:#d4a843; } .b-miss { background:#c0392b; } .b-wait { background:#fff; box-shadow:inset 0 0 0 1.5px #c0392b; }
+  .rpt .cant { margin-top:14px; } .rpt .cant b { color:#0b1b2b; } .rpt .sign { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:28px; margin-top:16px; } .rpt .sign i { display:block; border-bottom:1px solid #0b1b2b; height:20px; } .rpt footer { margin-top:9px; padding:0; border:0; font-size:11px; color:#51616f; } .rpt tr, .rpt .decide, .rpt .sign { break-inside:avoid; }
+  .rpt.casefile td:first-child { width:10.5em; } .rpt.casefile .fine { margin-top:1px; } .rpt.casefile .tech { overflow-wrap:anywhere; background:none; color:inherit; padding:0; } .rpt a { color:#0b1b2b; }
+  .rpt.logbook td:first-child { white-space:nowrap; } .rpt.logbook td:nth-child(3) { width:30%; } .rpt.logbook thead { display:table-header-group; } @media (max-width:560px) { .rpt.logbook td:first-child { white-space:normal; } }
+  .paper { background:#fff; border-radius:6px; padding:clamp(18px,4vw,40px); margin-top:20px; overflow-x:auto; } @media (max-width:560px) { .paper .pair { grid-template-columns:minmax(0,1fr); } .paper .rhead { display:block; } .paper .right { text-align:left; } }
+  .steps { list-style:none; padding:0; margin:6px 0 0; } .steps li { display:flex; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); } .steps b { flex:none; width:7.2em; font-weight:600; } .steps .no { color:var(--gold); } .steps .yes { color:var(--green-text); }
+  @media print { #side, #top, #tabs, .noprint, #toast, #tip { display:none !important; } #shell { display:block; } body { background:#fff; color:#000; } .card { border:0; background:none; } body.qronly .wrap > *:not(#qrArea) { display:none !important; } body.qronly #qrArea { display:block; } .qrsheet { grid-template-columns:repeat(3,1fr); } .qrsigns .qr { border:0; break-after:page; padding-top:30mm; } .qrsigns .qr:last-child { break-after:auto; } .qrsigns img { width:120mm; height:120mm; } .qrsigns b { font-size:34pt; line-height:1.15; margin-top:10mm; } .qrsigns small { font-size:15pt; margin-top:5mm; }
+    .door { break-after:page; padding:14mm 8mm 0; color:#081726; } .door:last-child { break-after:auto; } .door p { font-size:18pt; line-height:1.4; margin:0 0 6mm; } .door h1 { font-size:52pt; line-height:1.05; margin:0 0 10mm; } .door h2 { font-size:21pt; line-height:1.3; margin:0 0 5mm; } .door ul { font-size:25pt; line-height:1.6; margin:0 0 10mm; padding-left:10mm; } .door div { display:flex; gap:8mm; align-items:center; border-top:1px solid #9ab; padding-top:8mm; } .door img { width:42mm; height:42mm; image-rendering:pixelated; } .door small { font-size:13pt; line-height:1.4; } }
 </style>
 </head>
 <body>
@@ -240,24 +245,34 @@ const signInStore = {
 try { if (localStorage.getItem('vs.keep') && !kept()) for (const k of Object.keys(localStorage)) if (k === 'vs.keep' || k.startsWith('sb-')) localStorage.removeItem(k); } catch { /* storage blocked */ }
 // An alert email opens one case. Remember which while they sign in: the emailed link and company sign-in both come back without it.
 try { const m = location.hash.match(/^#case=([0-9a-f-]{36})$/); if (m) localStorage.setItem('vs.open', `${m[1]}|${Date.now()}`); } catch { /* storage blocked */ }
+// The monthly email opens that month's report, the same way.
+try { const m = location.hash.match(/^#report=(\d{4}-\d{2})$/); if (m) localStorage.setItem('vs.month', `${m[1]}|${Date.now()}`); } catch { /* storage blocked */ }
+const waitingMonth = () => { try { const [month, at] = (localStorage.getItem('vs.month') ?? '').split('|'); localStorage.removeItem('vs.month'); return /^\d{4}-(0[1-9]|1[0-2])$/.test(month) && Date.now() - Number(at) < 3600000 ? month : null; } catch { return null; } };
 const waitingCase = () => { try { const [id, at] = (localStorage.getItem('vs.open') ?? '').split('|'); localStorage.removeItem('vs.open'); return id && Date.now() - Number(at) < 3600000 ? id : null; } catch { return null; } };
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, storage: signInStore, detectSessionInUrl: true } });
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const day = iso => iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '–';
+/** A due date is the end of a day in UTC, which is already tomorrow by the clock here in summer. */
+const dueDay = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const when = iso => iso ? new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '–';
 const ago = iso => { if (!iso) return 'never'; const m = Math.round((Date.now() - Date.parse(iso)) / 60000); return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : m < 2160 ? 'yesterday' : `${Math.round(m / 1440)} days ago`; };
 const n = v => Number(v ?? 0).toLocaleString('en-GB');
 const KIND = { boardroom: 'Boardroom / meeting room', office: 'Office', building: 'Whole building', hotel: 'Hotel', vehicle: 'Vehicle', other: 'Other' };
-const WORKFLOW = { boardroom: 'Boardroom sweep', seal: 'Seal check', hotel: 'Hotel room', vehicle: 'Vehicle', office: 'Room / office', quick: 'Quick sweep' };
+const WORKFLOW = { boardroom: 'Boardroom sweep', seal: 'Meeting check', hotel: 'Hotel room', vehicle: 'Vehicle', office: 'Room / office', quick: 'Quick sweep' };
 const CATEGORY = { 'tracker-near': 'Possible tracker close by', tool: 'Hacking tool', camera: 'Camera', microphone: 'Microphone / smart speaker', 'ble-sensing': 'Bluetooth camera or recorder', 'tracker-far': 'Tracker further away', physical: 'Found by eye', 'tracker-travel': 'Flagged by someone travelling', 'wifi-copy': 'Possible copy of your Wi-Fi', 'wifi-open': 'Wi-Fi with weak or no password', 'wifi-shared': "Wi-Fi that's easy to join", 'wifi-new': 'New Wi-Fi network', 'wifi-hotspot': 'Phone hotspot in a secure area' };
+// With no name of its own, one of these looks the same to us as every other: any AirTag, any pair of the same glasses.
+const looksAlike = fp => /^ble:sig:.*\|n-$/.test(fp ?? '');
+const flaggedNote = d => d.flagged ? `<br><small><b>${esc(d.flagged)}.</b> ${looksAlike(d.fp) ? "Others like it look the same to us, so ticking this stops us flagging any of them here." : 'Only tick it if you know what it is.'}</small>` : '';
 const OUTCOME = { 'found-removed': 'Found and removed', 'company-kit': "Company kit (it's ours)", 'personal-device': "Someone's personal device", 'not-found': 'Not found', 'false-alarm': 'False alarm', other: 'Other' };
-const VERDICT = { clear: 'Nothing flagged', look: 'Worth a look', check: 'Check now' };
+const VERDICT = { clear: 'Nothing flagged', look: 'Worth a look', check: 'Check now', partial: 'Only partly ran' };
 const STATUS = { open: 'New', acknowledged: 'Being dealt with', investigating: 'Being dealt with', closed: 'Closed', overdue: 'Nobody on it yet' };
 const STATE = { ok: 'On schedule', soon: 'Due soon', overdue: 'Overdue', never: 'Never swept' };
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 const pill = (k, l) => `<span class="pill ${esc(k)}">${esc(l ?? cap(k))}</span>`;
 const vpill = v => pill(v, VERDICT[v] ?? v);
+/** A sweep's result. One that only partly ran is never shown as nothing flagged, or as something flagged. */
+const rpill = r => vpill(r.result === 'partial' ? 'partial' : r.verdict);
 const spill = k => pill(k.overdue ? 'overdue' : k.status, STATUS[k.overdue ? 'overdue' : k.status]);
 const plural = (c, one, many = `${one}s`) => `${n(c)} ${c === 1 ? one : many}`;
 const PATH = { overview: 'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z', cases: 'M12 9v4M12 17h.01M10.3 4 2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0z', watch: 'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
@@ -326,10 +341,10 @@ function show(text, ok = false, el = $('msg')) {
   if (ok) setTimeout(() => { if (el.textContent === text) el.style.display = 'none'; }, 5000);
 }
 /** An in-page question. Resolves to null if they back out, else { action, value }. */
-function ask({ title, body = '', input = null, actions = [['ok', 'OK']] }) {
+function ask({ title, body = '', input = null, value = '', actions = [['ok', 'OK']] }) {
   return new Promise(done => {
     const d = $('askDialog');
-    $('askBody').innerHTML = `<h2 class="t">${esc(title)}</h2>${body ? `<p class="muted" style="margin-top:6px">${esc(body)}</p>` : ''}${input === null ? '' : `<label for="askInput">${esc(input)}</label><input id="askInput" maxlength="200">`}
+    $('askBody').innerHTML = `<h2 class="t">${esc(title)}</h2>${body ? `<p class="muted" style="margin-top:6px">${esc(body)}</p>` : ''}${input === null ? '' : `<label for="askInput">${esc(input)}</label><input id="askInput" maxlength="200" value="${esc(value)}">`}
       <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="ghost" value="" formnovalidate type="button" id="askNo">Cancel</button>${actions.map(([v, l, c]) => `<button value="${esc(v)}" class="${c ?? ''}">${esc(l)}</button>`).join('')}</div>`;
     d.returnValue = '';
     $('askNo').onclick = () => d.close('');
@@ -355,7 +370,7 @@ function hbars(rows) {
     return `<div class="hb" tabindex="0" data-tip="${esc(r.tip ?? `${r.label}\n${n(sum)}`)}"><span>${esc(r.label)}</span><div>${r.parts.filter(([, v]) => v).map(([c, v]) => `<i class="${c}" style="width:${100 * v / max}%"></i>`).join('')}</div><span>${n(sum)}</span></div>`; }).join('');
 }
 const spark = vals => { const top = Math.max(1, ...vals); return `<div class="spark" aria-hidden="true">${vals.map(v => `<i style="height:${Math.round(100 * v / top)}%"></i>`).join('')}</div>`; };
-const RESULT_LEGEND = '<div class="legend"><span><i class="c-clear"></i>Nothing flagged</span><span><i class="c-look"></i>Worth a look</span><span><i class="c-check"></i>Check now</span></div>';
+const RESULT_LEGEND = '<div class="legend"><span><i class="c-clear"></i>Nothing flagged</span><span><i class="c-look"></i>Worth a look</span><span><i class="c-check"></i>Check now</span><span><i class="c-part"></i>Only partly ran</span></div>';
 const wk = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 function tip(e) {
   const el = e.target.closest?.('[data-tip]'); const t = $('tip');
@@ -367,14 +382,23 @@ function tip(e) {
 for (const ev of ['pointermove', 'focusin']) document.addEventListener(ev, tip);
 document.addEventListener('focusout', () => { $('tip').textContent = ''; });
 
+/** The sign-in ran out while they were working: put the sign-in page back, rather than an error with nowhere to go. */
+function signedOut() {
+  const text = "You've been signed out. Sign in again to carry on.";
+  document.querySelectorAll('dialog[open]').forEach(d => d.close()); document.body.classList.remove('menu');
+  me = null; orgId = null; $('pages').innerHTML = ''; for (const id of ['shell', 'tabs']) $(id).classList.add('hidden'); $('signin').classList.remove('hidden');
+  show(text, false, $('signinMsg'));
+  return new Error(text);
+}
 async function api(action, payload = {}) {
   const { data: { session } } = await sb.auth.getSession();
-  if (!session) throw new Error('Signed out. Sign in again.');
+  if (!session) throw signedOut();
   const res = await fetch(`${SUPABASE_URL}/functions/v1/enterprise-dashboard`, {
     method: 'POST', headers: { authorization: `Bearer ${session.access_token}`, apikey: SUPABASE_ANON_KEY, 'content-type': 'application/json' },
     body: JSON.stringify({ action, orgId, ...payload }),
   });
   const body = await res.json().catch(() => ({}));
+  if (res.status === 401) throw signedOut();
   if (!res.ok) throw new Error(body.message || `Request failed (${res.status})`);
   return body;
 }
@@ -387,8 +411,10 @@ $('keep').checked = kept();
 $('keep').onchange = () => { try { if ($('keep').checked) localStorage.setItem('vs.keep', String(Date.now() + 30 * 86400000)); else localStorage.removeItem('vs.keep'); } catch { $('keep').checked = false; } };
 $('sendCode').onclick = () => guarded($('sendCode'), async () => {
   const { error } = await sb.auth.signInWithOtp({ email: $('email').value.trim().toLowerCase(), options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
-  if (error) throw new Error("We couldn't send a code to that address. Check it's the email you were invited with.");
-  $('codeStep').classList.remove('hidden'); show(`Code sent. Check your inbox (and junk folder).${homeApp ? ' Type it in here: the link in the email opens your browser instead.' : ' You can also just tap the link in the email.'}`, true, $('signinMsg')); $('otp').focus();
+  if (error) throw new Error(error.status === 429 ? 'Too many codes have been asked for. Wait a few minutes, then try again.'
+    : error.status >= 500 || /not authorized/i.test(error.message) || !error.status ? "We couldn't send your code just now. Try again in a few minutes. If it keeps happening, email enquiries@valestrategic.com."
+    : "We couldn't send a code to that address. Check it's the email you were invited with.");
+  $('codeStep').classList.remove('hidden'); show('Code sent. Check your inbox and junk folder, then type it in here.', true, $('signinMsg')); $('otp').focus();
 }, $('signinMsg'));
 $('verify').onclick = () => guarded($('verify'), async () => {
   const { error } = await sb.auth.verifyOtp({ email: $('email').value.trim().toLowerCase(), token: $('otp').value.trim(), type: 'email' });
@@ -407,7 +433,8 @@ if (SSO_PROVIDERS.length) {
 { // Coming back from company sign-in with an error (for example an account nobody invited).
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.get('error')) {
-    show(/signup|not allowed|not found/i.test(h.get('error_description') ?? '') ? "That account hasn't been invited to a ValeScan dashboard. Ask your organisation's ValeScan owner to invite your work email."
+    show(h.get('error_code') === 'otp_expired' || /link is invalid|has expired/i.test(h.get('error_description') ?? '') ? 'That link has run out or was already used. Enter your work email below and we\'ll send you a new code.'
+      : /signup|not allowed|not found/i.test(h.get('error_description') ?? '') ? "That account hasn't been invited to a ValeScan dashboard. Ask your organisation's ValeScan owner to invite your work email."
       : "Company sign-in didn't work. Try again, or use an email code.", false, $('signinMsg'));
     history.replaceState(null, '', location.pathname);
   }
@@ -453,7 +480,7 @@ const MENU = [
   ['More', [['schedule', 'Schedule', "What's due a sweep, and the sweeps you've asked staff to do.", () => has('compliance') || has('tasks')],
     ['sweeps', 'Sweeps', 'Every sweep staff chose to send. Home and personal-car sweeps stay on their phones unless they share them.'],
     ['watch', 'Tracker Watch', 'Devices that keep turning up around your people or places. It might be nothing, but each one is worth a check.', () => has('correlation')],
-    ['alerts', 'Site Alerts', 'Drones and GPS jamming picked up by phones at your sites. Staff opt in per site and can pause at any time.', () => has('siteAlerts')],
+    ['alerts', 'Site Alerts', 'Drones picked up by phones at your sites, while someone is listening or sweeping. Staff opt in per site and can pause at any time.', () => has('siteAlerts')],
     ['secure', 'Secure areas', 'Rooms where no unapproved smart device should be. This page shows types and counts, never whose device it was.', () => has('secureAreas')]]],
   ['Manage', [['people', 'People', "Who can sign in here. Staff who only use the app don't need a login."], ['settings', 'Settings', 'Alerts, emails, how long records are kept, and your branding.']]],
 ];
@@ -470,7 +497,7 @@ async function start() {
     if (!orgs.length) throw new Error("This email isn't set up for a ValeScan dashboard. Ask your organisation's ValeScan owner to invite you.");
     orgId = orgs[0].id;
     if (orgs.length > 1) { $('orgPick').innerHTML = orgs.map(o => `<option value="${esc(o.id)}">${esc(o.name)}</option>`).join(''); $('orgPick').classList.remove('hidden'); $('orgName').classList.add('hidden');
-      $('orgPick').onchange = () => { orgId = $('orgPick').value; $('pages').innerHTML = ''; guarded(null, load); }; }
+      $('orgPick').onchange = () => { orgId = $('orgPick').value; $('pages').innerHTML = ''; boardText = ''; boardSigner = null; guarded(null, load); }; }
     await load();
   } catch (e) { $('signin').classList.remove('hidden'); $('shell').classList.add('hidden'); $('tabs').classList.add('hidden'); show(e.message, false, $('signinMsg')); }
 }
@@ -484,7 +511,8 @@ async function load() {
   const [a, b] = await Promise.all([api('listSites'), api('listMembers'), refreshCases()]);
   sites = a.sites; team = b.members;
   const waiting = waitingCase(), deep = location.hash.match(/case=([0-9a-f-]{36})/)?.[1] ?? waiting;
-  await go(deep ? 'cases' : location.hash.slice(1) || current, false);
+  const month = waitingMonth(); if (month) period = { key: 'custom', from: `${month}-01`, to: new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5)), 0)).toISOString().slice(0, 10) };
+  await go(deep ? 'cases' : month ? 'reports' : location.hash.slice(1) || current, false);
   if (deep) await openCase(deep);
 }
 async function refreshCases() { ({ cases: openCases } = await api('listCases', { status: 'open' })); drawMenu(); }
@@ -552,7 +580,7 @@ async function overview() {
   const steps = ob.hidden ? [] : ob.steps, left = steps.filter(x => !x.done);
   // The server reports results by week; an older one only has totals.
   const trend = o.resultTrend ?? (o.usageTrend ?? []).map(w => ({ week: w.week, clear: w.sweeps, look: 0, check: 0 }));
-  const total = w => w.clear + w.look + w.check;
+  const total = w => w.clear + w.look + w.check + (w.partial ?? 0);
   const started = trend.some(total) || sites.some(s => s.last_swept_at);
   const drafts = sites.filter(s => s.baseline === 'draft').length;
   // What to do now, in order: answers that came back, things nobody has picked up, then routine jobs.
@@ -583,7 +611,7 @@ async function overview() {
         <p class="muted" style="margin-top:6px">${doneCount} of ${steps.length} steps done. Next: ${esc(left[0].label.toLowerCase())}. ${esc(left[0].hint)}</p><div class="meter"><i style="width:${100 * doneCount / steps.length}%"></i></div></div>
         <div style="grid-column:1/-1">${setupList}</div></div>`
     : `<div class="card hero ${urgent ? 'bad' : jobs.length ? 'warn' : 'good'}">${dial()}
-        <div><h2>${jobs.length ? `${jobs.length} thing${jobs.length === 1 ? ' needs' : 's need'} you` : o.openCases ? 'Everything is in hand' : 'All clear'}</h2>
+        <div><h2>${jobs.length ? `${jobs.length} thing${jobs.length === 1 ? ' needs' : 's need'} you` : o.openCases ? 'Everything is in hand' : 'Nothing needs you right now'}</h2>
           <p class="muted" style="margin-top:6px">${o.sweeps30d ? `${plural(o.sweeps30d, 'sweep')} in the last 30 days, ${o.clearPct30d}% with nothing flagged.` : 'No sweeps in the last 30 days.'}${waitingOn ? ` Waiting for a reply on ${plural(waitingOn, 'case')}.` : ''}</p><p class="muted small key">Each dot is a place. Past the gold ring, its sweep is overdue.</p></div>
         <div class="todo">${jobs.length ? jobs.slice(0, more ? 3 : 4).map(j => `<button ${j.run ? `data-case="${esc(j.run)}"` : `data-to="${j.to}"`}>${icon(j.ic, j.c)}<span><b>${esc(j.l)}</b><small>${esc(j.sub)}</small></span>${chevron}</button>`).join('') + (more ? `<button data-to="cases"><span class="muted">See ${n(more)} more</span>${chevron}</button>` : '')
           : `<button data-to="${o.openCases ? 'cases' : 'reports'}">${icon('tick', 'tick')}<span>${o.openCases ? `${plural(o.openCases, 'open case')}, all being dealt with` : 'Nothing is waiting. See the reports'}</span>${chevron}</button>`}</div></div>`;
@@ -604,11 +632,11 @@ async function overview() {
     </div>
     ${started ? `<div class="wide">
       <div class="card"><div class="chead"><h2>Sweeps and results by week</h2>${o.resultTrend ? RESULT_LEGEND : ''}</div>
-        ${columns(trend.map(w => ({ label: wk(w.week), parts: [['c-clear', w.clear], ['c-look', w.look], ['c-check', w.check]],
-          tip: `${plural(total(w), 'sweep')}, week of ${wk(w.week)}${o.resultTrend ? `\nNothing flagged ${w.clear}\nWorth a look ${w.look}\nCheck now ${w.check}` : ''}` })))}
-        ${o.resultTrend ? `<details class="tv"><summary>Show as a table</summary><table><thead><tr><th>Week of</th><th class="num">Nothing flagged</th><th class="num">Worth a look</th><th class="num">Check now</th></tr></thead><tbody>${trend.map(w => `<tr><td>${wk(w.week)}</td><td class="num">${w.clear}</td><td class="num">${w.look}</td><td class="num">${w.check}</td></tr>`).join('')}</tbody></table></details>` : ''}</div>
+        ${columns(trend.map(w => ({ label: wk(w.week), parts: [['c-clear', w.clear], ['c-look', w.look], ['c-check', w.check], ['c-part', w.partial]],
+          tip: `${plural(total(w), 'sweep')}, week of ${wk(w.week)}${o.resultTrend ? `\nNothing flagged ${w.clear}\nWorth a look ${w.look}\nCheck now ${w.check}\nOnly partly ran ${w.partial}` : ''}` })))}
+        ${o.resultTrend ? `<details class="tv"><summary>Show as a table</summary><div class="scroll"><table><thead><tr><th>Week of</th><th class="num">Nothing flagged</th><th class="num">Worth a look</th><th class="num">Check now</th><th class="num">Only partly ran</th></tr></thead><tbody>${trend.map(w => `<tr><td>${wk(w.week)}</td><td class="num">${w.clear}</td><td class="num">${w.look}</td><td class="num">${w.check}</td><td class="num">${n(w.partial ?? 0)}</td></tr>`).join('')}</tbody></table></div></details>` : ''}</div>
       <div class="card"><div class="chead"><h2>Latest open cases</h2><button class="link" data-to="cases">See all</button></div>
-        ${o.recentCases.length ? o.recentCases.slice(0, 5).map(k => `<button class="caserow" data-case="${esc(k.id)}"><div><b>${esc(k.title)}</b><small>${esc(sites.find(s => s.id === k.site_id)?.name ?? placeName(k))}, ${ago(k.opened_at)}</small></div>${k.severity === 'high' ? pill('high', 'Urgent') : ''}${spill(k)}</button>`).join('') : empty('tick', 'No open cases', 'Clean sweeps never create work.')}</div></div>` : ''}
+        ${o.recentCases.length ? o.recentCases.slice(0, 5).map(k => `<button class="caserow" data-case="${esc(k.id)}"><div><b>${esc(k.title)}</b><small>${esc(placeName(k))}, ${ago(k.opened_at)}</small></div>${k.severity === 'high' ? pill('high', 'Urgent') : ''}${spill(k)}</button>`).join('') : empty('tick', 'No open cases', 'Sweeps with nothing flagged never create work.')}</div></div>` : ''}
     ${started ? limits() : ''}
     <div class="card"><div class="chead"><h2>Your places at a glance</h2><div class="legend"><span><i class="dot ok"></i>Swept</span><span><i class="dot soon"></i>Due soon</span><span><i class="dot overdue"></i>Overdue or never swept</span></div></div>
       ${board.length ? `<div class="tiles">${board.slice(0, 36).map(s => { const st = siteState(s); return `<button class="tile ${st}" data-place="${esc(s.id)}"><b>${esc(siteName(s))}</b><span><i class="dot ${st}"></i>${st === 'ok' ? `Swept ${ago(s.last_swept_at)}` : st === 'soon' ? 'Due soon' : st === 'overdue' ? `Overdue, ${ago(s.last_swept_at)}` : 'Never swept'}</span></button>`; }).join('')}</div>${board.length > 36 ? `<p class="muted small" style="margin-top:10px">Showing the 36 that need attention first, of ${n(board.length)}. <button class="link" data-to="places">See them all</button></p>` : ''}`
@@ -616,8 +644,8 @@ async function overview() {
     ${started ? `<div class="two">
       <div class="card"><div class="chead"><h2>Is it being used?</h2></div><p class="muted small">Phones that sent at least one sweep each week, out of ${n(o.phonesActive)}. Counted in phones, never people.</p>
         ${columns(usage.map(w => ({ label: wk(w.week), parts: [['c-one', w.pct ?? 0]], tip: `${w.pct ?? 0}% of phones, week of ${wk(w.week)}\n${plural(w.phones, 'phone')}, ${plural(w.sweeps, 'sweep')}` })), '%')}</div>
-      <div class="card"><div class="chead"><h2>Where sweeps happen, last 30 days</h2><div class="legend"><span><i class="c-clear"></i>Nothing flagged</span><span><i class="c-look"></i>Flagged</span></div></div>
-        ${o.places.length ? hbars(o.places.slice(0, 10).map(p => ({ label: p.place, parts: [['c-clear', p.sweeps - p.flagged], ['c-look', p.flagged]], tip: `${p.place}\n${plural(p.sweeps, 'sweep')}, ${n(p.flagged)} flagged` }))) : empty('sweeps', 'No sweeps in 30 days', '')}
+      <div class="card"><div class="chead"><h2>Where sweeps happen, last 30 days</h2><div class="legend"><span><i class="c-clear"></i>Nothing flagged</span><span><i class="c-look"></i>Flagged</span><span><i class="c-part"></i>Only partly ran</span></div></div>
+        ${o.places.length ? hbars(o.places.slice(0, 10).map(p => ({ label: p.place, parts: [['c-clear', p.clear], ['c-look', p.flagged], ['c-part', p.partial]], tip: `${p.place}\n${plural(p.sweeps, 'sweep')}, ${n(p.flagged)} flagged${p.partial ? `, ${n(p.partial)} only partly ran` : ''}` }))) : empty('sweeps', 'No sweeps in 30 days', '')}
         <p class="muted small" style="margin-top:12px">${n(o.platforms30d.android)} Android and ${n(o.platforms30d.ios)} iPhone sweeps. iPhones check Bluetooth only. Places are by site or town, never GPS.</p>
         ${teams?.teams.length ? `<h3 style="margin-top:20px">Phones in use by team, last 30 days</h3>${teams.teams.map(x => `<div class="hb" tabindex="0" data-tip="${esc(`${x.team}\n${n(x.inUse)} of ${n(x.phones)} phones`)}"><span>${esc(x.team)}</span><div><i class="c-one" style="width:${x.pct}%"></i></div><span>${x.pct}%</span></div>`).join('')}
         <p class="muted small">Teams with fewer than 5 phones are grouped${teams.hiddenPhones ? ` or left out (${plural(teams.hiddenPhones, 'phone')})` : ''}, so no one person can be picked out.</p>` : ''}</div></div>` : ''}
@@ -637,10 +665,11 @@ async function openPlace(siteId) {
   try { await (isVehicle(s) ? vehicleDetail(siteId) : placeDetail(s)); } catch (e) { show(e.message); }
 }
 const placeActions = s => `<div class="row noprint" style="margin:14px 0">
-  <button class="ghost small" data-pa="baseline">What belongs here${s.baseline === 'draft' ? ': please confirm' : ''}</button>
+  <button class="ghost small" data-pa="log">Sweep logbook</button><button class="ghost small" data-pa="baseline">What belongs here${s.baseline === 'draft' ? ': please confirm' : ''}</button>
   ${canAct() && has('tasks') ? '<button class="ghost small" data-pa="task">Ask for a sweep</button>' : ''}${canAct() ? '<button class="ghost small" data-pa="edit">Edit</button>' : ''}${s.qr_token ? '<button class="ghost small" data-pa="qr">QR code</button>' : ''}${WIFI_KINDS.includes(s.kind) ? '<button class="ghost small" data-pa="wifi">Office Wi-Fi</button>' : ''}</div>`;
 function bindPlaceActions(s) {
   on('[data-pa]', 'click', b => guarded(b, async () => {
+    if (b.dataset.pa === 'log') return openLogbook(s);
     if (b.dataset.pa === 'baseline') return openBaseline(s.id);
     if (b.dataset.pa === 'edit') return editSite(s);
     if (b.dataset.pa === 'qr') return openQr([s]);
@@ -665,7 +694,7 @@ async function placeDetail(s) {
   $('placeBody').innerHTML = `<div class="dhead"><div><h2 class="t">${esc(s.name)}</h2><p class="muted">${esc(KIND[s.kind])}</p></div>${closeBtn}</div>
     <div class="row">${pill(siteState(s), stateLabel(s))}${s.secure_mode && s.secure_mode !== 'off' ? pill('', 'Secure area') : ''}</div>${placeActions(s)}${placeFacts(s)}
     <h3>Open cases here</h3>${open.length ? open.map(k => `<button class="caserow" data-case="${esc(k.id)}"><div><b>${esc(k.title)}</b><small>${ago(k.opened_at)}</small></div>${spill(k)}</button>`).join('') : `<p class="muted">None.${found.length ? ` ${plural(found.length, 'case')} closed before.` : ''}</p>`}
-    <h3>Recent sweeps</h3>${list.length ? `<div class="scroll"><table><tbody>${list.slice(0, 12).map(r => `<tr><td>${when(r.finished_at)}</td><td>${esc(WORKFLOW[r.workflow] ?? r.workflow)}</td><td>${vpill(r.verdict)}</td><td class="small">${r.new_count ? `${n(r.new_count)} new` : ''}</td><td>${r.certificate_url ? `<a href="${esc(r.certificate_url)}" target="_blank" rel="noopener">Certificate</a>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Not swept yet. Staff can pick this place in the app or scan its QR code.</p>'}`;
+    <h3>Recent sweeps</h3>${list.length ? `<div class="scroll"><table><tbody>${list.slice(0, 12).map(r => `<tr><td>${when(r.finished_at)}</td><td>${esc(WORKFLOW[r.workflow] ?? r.workflow)}</td><td>${rpill(r)}</td><td class="small">${r.new_count ? `${n(r.new_count)} new` : ''}</td><td>${r.certificate_url ? `<a href="${esc(r.certificate_url)}" target="_blank" rel="noopener">Certificate</a>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Not swept yet. Staff can pick this place in the app or scan its QR code.</p>'}`;
   bindPlaceActions(s); if (!$('placeDialog').open) $('placeDialog').showModal();
 }
 
@@ -688,6 +717,7 @@ async function vehicles() {
     $('vRows').innerHTML = rows.slice(0, 300).map(v => `<button class="car" data-veh="${esc(v.id)}"><div class="row" style="justify-content:space-between">${plate(v.reg) || `<b>${esc(v.name)}</b>`}${pill(state(v), state(v) === 'ok' && !v.interval ? 'Swept' : STATE[state(v)])}</div>
       <dl><dt>${esc(v.name)}</dt><dd class="muted">${esc(VTYPE[v.type] ?? '')}</dd><dt>Last swept</dt><dd>${ago(v.lastSweptAt)}</dd><dt>Result</dt><dd>${v.lastVerdict ? vpill(v.lastVerdict) : '–'}</dd>
       <dt>Not on its list</dt><dd>${v.approved === null ? 'No list yet' : v.lastNew ? pill('high', n(v.lastNew)) : 'None'}</dd><dt>Open cases</dt><dd>${v.openCases ? pill('high', n(v.openCases)) : 'None'}</dd></dl></button>`).join('') || '<p class="muted">No vehicles match.</p>';
+    if (rows.length > 300) $('vRows').insertAdjacentHTML('beforeend', `<p class="muted small" style="grid-column:1/-1">Showing the first 300 of ${n(rows.length)}. Search or pick a group to narrow it down.</p>`);
     on('[data-veh]', 'click', r => openPlace(r.dataset.veh), $('vRows'));
   };
   if (list.length) { $('vFind').oninput = draw; on('[data-g]', 'click', b => { carFilter = b.dataset.g; draw(); }, $('tab-vehicles')); draw(); }
@@ -753,11 +783,11 @@ async function cases() {
     const q = $('caseFind').value.trim().toLowerCase();
     const list = all.filter(groups[caseFilter][1]).filter(k => !q || `${k.title} ${k.site_name ?? ''} ${k.assignee ?? ''}`.toLowerCase().includes(q));
     $('tab-cases').querySelectorAll('[data-g]').forEach(b => b.classList.toggle('on', b.dataset.g === caseFilter));
-    $('caseRows').innerHTML = list.length ? `<div class="scroll"><table><thead><tr><th>What was found</th><th>Where</th><th>How urgent</th><th>Status</th><th>Next step</th></tr></thead><tbody>${list.map(k => `<tr class="click" tabindex="0" data-case="${esc(k.id)}">
+    $('caseRows').innerHTML = list.length ? `<div class="scroll"><table><thead><tr><th>What was found</th><th>Where</th><th>How urgent</th><th>Status</th><th>Next step</th></tr></thead><tbody>${list.slice(0, 300).map(k => `<tr class="click" tabindex="0" data-case="${esc(k.id)}">
       <td><b>${esc(k.title)}</b><br><small class="muted">Found ${ago(k.opened_at)}</small>${k.correlation ? `<br>${pill('high', follow(k.correlation, k.correlation_likelihood))}` : ''}</td>
       <td>${esc(placeName(k))}</td><td>${k.status === 'closed' ? '–' : urgency(k.severity)}</td><td>${spill(k)}${k.status !== 'closed' && k.assignee ? `<br><small class="muted">${esc(k.assignee)}</small>` : ''}</td>
-      <td>${k.status === 'closed' ? esc(OUTCOME[k.outcome] ?? 'Closed') : k.ask?.answer ? `<b>${esc(nextStep(k))}</b>` : esc(nextStep(k))}</td></tr>`).join('')}</tbody></table></div>`
-      : empty('tick', caseFilter === 'closed' ? 'No closed cases' : 'Nothing here', 'Clean sweeps never create work.');
+      <td>${k.status === 'closed' ? esc(OUTCOME[k.outcome] ?? 'Closed') : k.ask?.answer ? `<b>${esc(nextStep(k))}</b>` : esc(nextStep(k))}</td></tr>`).join('')}</tbody></table></div>${list.length > 300 ? `<p class="muted small" style="margin-top:10px">Showing the first 300 of ${n(list.length)}. Search or pick a group to narrow it down.</p>` : ''}`
+      : empty('tick', caseFilter === 'closed' ? 'No closed cases' : 'Nothing here', 'Sweeps with nothing flagged never create work.');
     on('[data-case]', 'click', r => openCase(r.dataset.case), $('caseRows')); on('[data-case]', 'keydown', (r, e) => { if (e.key === 'Enter') openCase(r.dataset.case); }, $('caseRows'));
   };
   $('caseFind').oninput = draw; on('[data-g]', 'click', b => { caseFilter = b.dataset.g; draw(); }, $('tab-cases')); draw();
@@ -767,13 +797,13 @@ async function openCase(caseId) {
   const k = d.case, asks = d.asks ?? [], g = guideFor(k);
   const act = canAct() && k.status !== 'closed';
   const note = t => esc((t ?? '').replace(/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/g, x => d.team.find(m => m.id === x)?.name ?? 'someone').replace(/^[a-z-]+(?=:|$)/, x => OUTCOME[x] ?? x));
-  const DID = { opened: 'Found', acknowledge: 'Took it on', acknowledged: 'Took it on', investigate: 'Started looking into it', investigating: 'Started looking into it', assign: 'Handed over', assigned: 'Handed over', close: 'Closed', closed: 'Closed', reopen: 'Reopened', note: 'Note', asked: 'Asked for help', answered: 'Answered', escalated: 'Reminder sent', correlated: 'Seen in more than one place', vale_sweep_requested: 'Asked Vale Strategic', sweep_requested: 'Asked Vale Strategic', flagged_again: 'Flagged again by the same person', location_removed: 'They removed where they were' };
+  const DID = { opened: 'Found', acknowledge: 'Took it on', acknowledged: 'Took it on', investigate: 'Started looking into it', investigating: 'Started looking into it', assign: 'Handed over', assigned: 'Handed over', close: 'Closed', closed: 'Closed', reopen: 'Reopened', note: 'Note', asked: 'Asked for help', answered: 'Answered', escalated: 'Reminder sent', correlated: 'Seen in more than one place', vale_sweep_requested: 'Asked Vale Strategic', sweep_requested: 'Asked Vale Strategic', flagged_again: 'Flagged again by the same person', location_removed: 'They removed where they were', handled: 'Device handled', file_details: 'Case file details', file_made: 'Case file printed' };
   const reply = asks.find(a => a.answered_at), waiting = asks.find(a => !a.answered_at && Date.parse(a.expires_at) > Date.now() && (!reply || a.created_at > reply.answered_at));
   const other = reply?.who === 'it' ? 'security' : 'it';
   const askBtn = (who, main) => `<button class="${main ? '' : 'ghost'}" data-ask="${who}">Ask ${who === 'it' ? 'IT' : 'local security'}</button>`;
   const vale = has('valeSweep') ? '<button class="ghost" data-vale>Ask Vale Strategic</button>' : '';
-  const AFTER = { fixed: ['If you\'re happy it\'s done, close it.', '<button data-pick="other">Close it</button>'], ours: ['If that sounds right, close it as yours and it won\'t be flagged again.', '<button data-pick="company-kit">Close it as ours</button>'],
-    found: ['Keep it safe and take a photo. If it isn\'t yours, report it to the police on 101.', '<button data-pick="found-removed">It\'s been removed, close it</button>' + vale],
+  const AFTER = { fixed: ['If you\'re happy it\'s done, close it.', '<button data-pick="other">Close it</button>'], ours: ['If that sounds right, close it as yours.' + (looksAlike(k.fingerprint) ? '' : ' It won\'t be flagged again.'), '<button data-pick="company-kit">Close it as ours</button>'],
+    found: [k.category?.startsWith('tracker') ? 'Keep it safe and take a photo. If it isn\'t yours, report it to the police on 101.' : 'If it\'s still in place, leave it there, take a photo and don\'t talk near it. If it isn\'t yours, call the police on 101 before anyone moves it.', '<button data-pick="found-removed">It\'s been removed, close it</button>' + vale],
     'not-ours': [`Next, ask ${other === 'it' ? 'IT' : 'local security'} to check too.`, askBtn(other, true) + vale], 'not-found': [has('valeSweep') ? 'A professional sweep can find what a walk-round misses.' : `Next, ask ${other === 'it' ? 'IT' : 'local security'} to check too.`, (has('valeSweep') ? '<button data-vale>Ask Vale Strategic</button>' : '') + askBtn(other, !has('valeSweep'))],
     unsure: [`Next, ask ${other === 'it' ? 'IT' : 'local security'} to check too.`, askBtn(other, true) + vale] };
   const where = d.site ? `${d.site.name}${d.site.town ? `, ${d.site.town}` : ''}` : isTravel(k) ? 'While travelling' : 'Away from your listed places';
@@ -796,21 +826,24 @@ async function openCase(caseId) {
     ${(isTravel(k) ? d.site || flags.some(f => f.spot) : k.category?.startsWith('tracker') || k.correlation) ? `<button class="link" id="caseMap" style="margin-top:12px">See ${isTravel(k) ? 'it' : 'where it was found'} on the map</button>` : ''}
     <p class="msg" id="caseMsg" style="margin-top:14px"></p>
     ${act ? `<h3 class="big" id="closeHead">Know what it was?</h3><p class="muted">Pick one and close it.</p><div class="choices" id="choices">${Object.entries(OUTCOME).map(([v, l]) => `<label><input type="radio" name="outcome" value="${v}">${esc(l)}</label>`).join('')}</div>
-      <div id="closeBox" class="hidden"><div id="kitBox"><label><input type="checkbox" id="kitAllow" checked> Remember it, so it isn't flagged again</label><label><input type="checkbox" id="kitEverywhere"> At all your places, not just this one</label></div>
+      <div id="closeBox" class="hidden"><div id="kitBox"><label><input type="checkbox" id="kitAllow" ${looksAlike(k.fingerprint) ? '' : 'checked'}> Remember it, so it isn't flagged again</label>${looksAlike(k.fingerprint) ? '<p class="muted small">Others like it look the same to us. If you remember this one, we stop flagging all of them here, even one somebody has hidden.</p>' : ''}<label><input type="checkbox" id="kitEverywhere"> At all your places, not just this one</label></div>
       <label for="closeNote">Note (optional)</label><textarea id="closeNote"></textarea><button data-op="close" style="margin-top:12px">Close it</button></div>
       <details class="more"><summary>Hand it to someone else, or add a note</summary><label for="assignTo">Hand it to</label><select id="assignTo"><option value="">Choose someone</option>${d.team.map(m => `<option value="${esc(m.id)}" ${m.id === k.assignee_id ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select>
         <label for="justNote">Note</label><textarea id="justNote"></textarea><button class="ghost small" id="noteBtn" style="margin-top:8px">Add the note</button></details>` : ''}
-    <details class="more"><summary>What's happened so far</summary><div class="timeline">${d.events.map(e => `<div><b>${esc(DID[e.kind] ?? cap(e.kind.replace(/_/g, ' ')))}</b>${e.note ? `, ${note(e.note)}` : ''}<br><small class="muted">${esc(e.actor === 'system' ? 'ValeScan' : cap(e.actor))}, ${when(e.at)}</small></div>`).join('') || '<div class="muted">Nothing yet.</div>'}</div></details>
+    <h3 class="big">Need to hand this to someone?</h3><p class="muted">For police, your insurer, HR or a solicitor: everything on this case in one document.</p><button class="ghost" id="caseFile" style="margin-top:10px">Case file</button>
+    <details class="more"><summary>What's happened so far</summary><div class="timeline">${d.events.map(e => `<div><b>${esc(DID[e.kind] ?? cap(e.kind.replace(/_/g, ' ')))}</b>${e.note ? `, ${note(e.note)}` : ''}<br><small class="muted">${esc(e.actor === 'system' ? 'ValeScan' : cap(e.actor))}, ${when(e.happened_at ?? e.at)}</small></div>`).join('') || '<div class="muted">Nothing yet.</div>'}</div></details>
     <details class="more"><summary>Technical detail for IT</summary><ul class="small">${[CATEGORY[k.category] ?? k.category, ...(k.detail ?? [])].map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="small">Device ID <span class="tech">${esc(k.fingerprint)}</span></p>
-      <div class="timeline">${d.sightings.map(s => `<div>${when(s.at)}<br><small class="muted">${esc(s.by)}${s.rssi !== null ? `, signal ${s.rssi} dBm` : ''}</small></div>`).join('')}</div></details>
+      <div class="timeline">${d.sightings.map(s => `<div>${when(s.at)}<br><small class="muted">${s.rssi !== null ? `Signal ${s.rssi} dBm` : 'Picked up on a sweep'}</small></div>`).join('')}</div></details>
     ${act ? `<div class="casebar">${k.status === 'open' ? '<button data-op="acknowledge">I\'m on it</button>' : '<button id="toAsk">Ask someone</button>'}<button class="ghost" id="toClose">Close it</button></div>` : ''}`;
   const body = $('caseBody');
   if ($('toAsk')) $('toAsk').onclick = () => $('asks').scrollIntoView({ block: 'center', behavior: 'smooth' });
   if ($('toClose')) $('toClose').onclick = () => $('closeHead').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  $('caseFile').onclick = () => guarded($('caseFile'), () => openCaseFile(caseId, refresh), $('caseMsg'));
   if ($('caseMap')) $('caseMap').onclick = () => { $('caseDialog').close(); $('placeDialog').close(); mapMode = 'trackers'; mapPick = { caseId }; go('map'); };
   on('[data-spot]', 'click', async b => { try { await navigator.clipboard.writeText(b.dataset.spot); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren(b.previousElementSibling); } }, body);
   if (!$('caseDialog').open) $('caseDialog').showModal();
   const refresh = async () => { await openCase(caseId); await refreshCases(); if (['cases', 'overview', 'watch', 'map'].includes(current)) await go(current, false); };
+  if ($('kitEverywhere') && (me.me.scoped || !k.site_id)) $('kitEverywhere').closest('label').remove(); // only for people who look after everywhere, and a case with a place
   const chosen = () => body.querySelector('[name=outcome]:checked')?.value;
   const picked = () => { $('closeBox').classList.toggle('hidden', !chosen()); $('kitBox').classList.toggle('hidden', chosen() !== 'company-kit' || k.category === 'physical'); };
   on('[name=outcome]', 'change', picked, body);
@@ -825,9 +858,56 @@ async function openCase(caseId) {
   on('[data-vale]', 'click', b => guarded(b, async () => {
     const r = await ask({ title: 'Ask Vale Strategic', body: "They'll get the details of this case and contact you about a professional sweep.", input: 'Anything they should know? (optional)', actions: [['standard', 'No rush', 'ghost'], ['urgent', "It's urgent"]] });
     if (!r) return;
-    await api('requestSweep', { caseId, urgency: r.action, note: r.value });
-    await refresh(); show('Vale Strategic has your request and will get in touch.', true, $('caseMsg'));
+    const { sent, contact } = await api('requestSweep', { caseId, urgency: r.action, note: r.value });
+    await refresh(); if (sent === false) show(`Your request is on the case, but the email to Vale Strategic didn't go. Please email them at ${contact}.`, false, $('caseMsg')); else show('Vale Strategic has your request and will get in touch.', true, $('caseMsg'));
   }, $('caseMsg')), body);
+}
+const DIDFILE = { opened: 'Found, and a case was opened', acknowledge: 'Took the case on', acknowledged: 'Took the case on', investigate: 'Started looking into it', investigating: 'Started looking into it', assign: 'Case handed over', assigned: 'Case handed over', close: 'Case closed', closed: 'Case closed', reopen: 'Case opened again',
+  note: 'Note', asked: 'Asked for help', answered: 'Answered', escalated: 'Reminder sent, as nobody had picked it up', correlated: 'Seen in more than one place', vale_sweep_requested: 'Professional sweep asked for', sweep_requested: 'Professional sweep asked for', flagged_again: 'Flagged again by the same person', location_removed: 'The person removed where they were', handled: 'Device handled' };
+/** The case on paper. Facts first, then the order of events, then what isn't known. */
+function caseFileHtml({ ref, case: k, site, brand, timeline, sweeps, moreSweeps, before, flags }, { names, personal }) {
+  const travel = isTravel(k), seen = k.category === 'physical', closed = k.status === 'closed', wifi = isWifi(k), ours = wifi || ['company-kit', 'personal-device', 'not-found', 'false-alarm'].includes(k.outcome);
+  const where = site ? `${siteName(site)}${site.town ? `, ${site.town}` : ''}` : travel ? 'while travelling' : 'away from the listed places';
+  const facts = `${travel ? 'A member of staff flagged this while travelling' : seen ? `A member of staff found this by eye at ${esc(where)}` : `A phone sweep picked this up ${site ? `at ${esc(where)}` : where}`} on ${day(k.opened_at)}. ${closed ? `The case was closed on ${day(k.closed_at)}: ${esc((OUTCOME[k.outcome] ?? 'closed').toLowerCase())}.` : 'The case is still open.'}`;
+  const by = e => e.by === 'system' ? 'ValeScan' : names ? cap(e.by) : /\(IT\)$/.test(e.by) ? 'IT' : /\(Local security\)$/.test(e.by) ? 'Local security' : 'A manager';
+  const said = e => !e.text || !names && ['assign', 'assigned'].includes(e.kind) ? '' : `: ${esc(['close', 'closed'].includes(e.kind) ? e.text.replace(/^[a-z-]+(?=:|$)/, x => OUTCOME[x] ?? x) : e.text)}`;
+  const none = '<span class="soft">Not recorded</span>', fact = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
+  const spot = f => `<p>${f.note ? `They wrote: “${esc(f.note)}” ` : ''}${f.first_seen_at ? `First noticed ${when(f.first_seen_at)}. ` : ''}${f.lat !== null ? `Where they were, once, at ${when(f.located_at)}: ${esc(`${f.lat}, ${f.lon}`)}${f.accuracy_m ? `, to within about ${n(f.accuracy_m)} m` : ''}.` : 'No location is held.'}</p>`;
+  return `<div class="rpt casefile"><div class="rhead"><div>${brand.logo ? `<img alt="" src="${esc(brand.logo)}">` : ''}<h1>${esc(k.title)}</h1><div class="soft">${esc(cap(where))}, ${day(k.opened_at)}</div></div><div class="soft right">Confidential<br>Case ${esc(ref)}</div></div>
+    ${k.file_summary ? `<p class="answer">${esc(k.file_summary)}</p><p class="lede">${facts}</p>` : `<p class="answer">${facts}</p>`}
+    <h2>The facts</h2><table><tbody>${fact('Company', esc(brand.displayName || me.org.name))}${fact('How it was found', travel ? 'Tracker Watch on a member of staff\'s phone, which they chose to report' : seen ? 'Seen by a member of staff' : wifi ? 'By a check of the Wi-Fi networks nearby' : 'By the radio signal it sent, picked up on a member of staff\'s phone')}
+      ${(k.detail ?? []).length ? fact('What was noted', k.detail.map(esc).join('<br>')) : ''}${seen ? '' : fact('Device ID', `<span class="tech">${esc(k.fingerprint)}</span>`)}
+      ${k.correlation ? fact('Seen elsewhere', esc(follow(k.correlation, k.correlation_likelihood))) : ''}${ours ? '' : fact('Where it is now', k.kept_at ? esc(k.kept_at) : none) + fact('Photos', k.photos ? esc(k.photos) : none) + fact('Police reference', k.police_ref ? esc(k.police_ref) : none)}${k.closing_note ? fact('Closing note', esc(k.closing_note)) : ''}</tbody></table>
+    ${personal && flags.length ? `<h2>From the person who flagged it</h2>${flags.map(spot).join('')}` : ''}
+    <h2>What happened, in order</h2><table class="tl"><tbody>${timeline.map(e => `<tr><td>${when(e.at)}</td><td><b>${esc(e.kind === 'opened' && !seen && !travel ? 'Picked up, and a case was opened' : DIDFILE[e.kind] ?? cap(e.kind.replace(/_/g, ' ')))}</b>${said(e)}<div class="fine">${esc(by(e))}${e.writtenAt ? `. Written down later, ${when(e.writtenAt)}` : ''}</div></td></tr>`).join('') || '<tr><td>Nothing recorded.</td></tr>'}</tbody></table>
+    ${sweeps.length ? `<h2>Sweeps that picked it up</h2><table class="tl"><tbody>${sweeps.map(s => `<tr><td>${when(s.at)}</td><td>${s.record ? `${SWEPT[s.workflow] ?? 'Sweep'}${s.place ? `, ${esc(s.place)}` : ''}<div class="fine">Record ${esc(s.record)}${s.certificateUrl ? `. <a href="${esc(s.certificateUrl)}">Signed certificate</a>` : ''}</div>` : 'The record of this sweep is no longer held'}</td></tr>`).join('')}</tbody></table>${moreSweeps ? `<p class="fine">And ${plural(moreSweeps, 'more sweep')}.</p>` : ''}` : ''}
+    <h2>What we don't know</h2><p>${wifi ? 'Whether anyone has used this to get in. ' : ours ? '' : 'Who put it there, how long it was there, or whether it recorded anything. '}${seen || wifi ? '' : 'A radio signal shows that a device was near the phone. It doesn\'t show exactly where it was or who it belongs to. '}${before ? `The last full sweep of this place before it was found, on ${day(before.at)}, ${before.result === 'clear' ? "flagged nothing. That doesn't prove it wasn't there" : 'flagged something as well'}.` : site ? 'There is no earlier full sweep of this place on record to compare with.' : ''}</p>
+    <footer>Made ${when(new Date().toISOString())} with ValeScan Enterprise from Vale Strategic. ${(z => z === 'Europe/London' ? 'Times are UK time' : `Times are for ${esc(z.replace(/_/g, ' '))}`)(Intl.DateTimeFormat().resolvedOptions().timeZone)}. Entries can't be changed once written: later ones are added with their own time. The person who found it isn't named here. The company knows how to reach them.</footer></div>`;
+}
+const GAP = { summary: 'Say what happened in two or three sentences', photos: 'Say who holds the photos. Take them before anyone moves it, and keep the originals', handled: 'Write down who has touched or moved it, and when', kept: 'Say where it is now, if it has been found', police: 'Add the police reference, if you report it' };
+async function openCaseFile(caseId, refresh) {
+  const opts = { names: true, personal: false };
+  const local = t => new Date(t - new Date(t).getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  const draw = async () => {
+    const f = await api('caseFile', { caseId, personal: opts.personal }), k = f.case, ours = isWifi(k) || ['company-kit', 'personal-device', 'not-found', 'false-alarm'].includes(k.outcome), act = canAct();
+    $('siteBody').innerHTML = `<div class="dhead"><div><h2 class="t">Case file</h2><p class="muted">${esc(k.title)}</p></div>${closeBtn}</div>
+      ${act && f.gaps.length ? `<div class="card reply wait"><h2>Before you hand this over</h2><ul>${f.gaps.map(g => `<li>${GAP[g]}</li>`).join('')}</ul></div>` : ''}
+      ${act ? `<details class="more" ${f.gaps.length ? 'open' : ''}><summary>Fill in the details</summary><label for="cfSum">What happened, in your own words</label><textarea id="cfSum" maxlength="1000" placeholder="A small box with a wire was found under the table before a board meeting. It was left in place, and removed by professionals the next day.">${esc(k.file_summary ?? '')}</textarea>
+        <div class="grid ${ours ? 'hidden' : ''}"><div><label for="cfKept">Where is it now?</label><input id="cfKept" maxlength="200" value="${esc(k.kept_at ?? '')}" placeholder="Sealed bag in the security safe"></div><div><label for="cfPhotos">Who holds the photos?</label><input id="cfPhotos" maxlength="200" value="${esc(k.photos ?? '')}" placeholder="Head of Security, 4 photos taken in place"></div><div><label for="cfPolice">Police reference</label><input id="cfPolice" maxlength="80" value="${esc(k.police_ref ?? '')}"></div></div>
+        <div class="row" style="margin-top:12px"><button id="cfSave">Save the details</button></div></details>
+      ${ours ? '' : `<details class="more"><summary>Add who touched or moved it (${n(f.handled)})</summary><p class="muted small">One entry each time it is touched, moved or passed on. They can't be changed once they're added.</p><div class="grid"><div><label for="cfAt">When</label><input id="cfAt" type="datetime-local" max="${local(Date.now())}" value="${local(Date.now())}"></div></div><label for="cfWhat">What was done, and who did it</label><input id="cfWhat" maxlength="500" placeholder="Removed and sealed in a bag by our sweep contractor"><div class="row" style="margin-top:12px"><button id="cfAdd">Add it</button></div></details>`}` : ''}
+      <details class="more"><summary>What to include</summary><label><input type="checkbox" id="cfNames" ${opts.names ? 'checked' : ''}> Names of the people who dealt with the case</label>${f.hasPersonal ? `<label><input type="checkbox" id="cfPersonal" ${opts.personal ? 'checked' : ''}> What the traveller wrote, and where they were if we still hold it. Ask them first</label>` : ''}</details>
+      <div class="row" style="margin-top:14px"><button id="cfPrint">Print or save as PDF</button></div><p class="msg" id="cfMsg"></p><div class="paper" id="cfPaper">${caseFileHtml(f, opts)}</div>`;
+    if (!$('siteDialog').open) $('siteDialog').showModal();
+    const doing = (btn, fn) => guarded(btn, fn, $('cfMsg')), typed = () => act && ['cfSum', 'cfKept', 'cfPhotos', 'cfPolice'].some((x, i) => $(x).value.trim() !== (k[['file_summary', 'kept_at', 'photos', 'police_ref'][i]] ?? ''));
+    const save = () => api('caseFileDetails', { caseId, summary: $('cfSum').value, keptAt: $('cfKept').value, photos: $('cfPhotos').value, policeRef: $('cfPolice').value });
+    if (act) $('cfSave').onclick = () => doing($('cfSave'), async () => { await save(); await draw(); await refresh(); show('Saved.', true); });
+    if ($('cfAdd')) $('cfAdd').onclick = () => doing($('cfAdd'), async () => { if (!$('cfAt').value) throw new Error('Say when it happened.'); const at = new Date($('cfAt').value).toISOString(), what = $('cfWhat').value; if (typed()) await save(); await api('caseHandled', { caseId, at, what }); await draw(); await refresh(); show('Added to the case.', true); });
+    $('cfNames').onchange = () => { opts.names = $('cfNames').checked; $('cfPaper').innerHTML = caseFileHtml(f, opts); };
+    if ($('cfPersonal')) $('cfPersonal').onchange = () => doing($('cfPersonal'), async () => { opts.personal = $('cfPersonal').checked; if (typed()) await save(); await draw(); });
+    $('cfPrint').onclick = () => doing($('cfPrint'), async () => { if (typed()) { await save(); await draw(); } const html = $('cfPaper').innerHTML; if (act) await api('caseFileMade', { caseId, personal: opts.personal }); printDoc(html); });
+  };
+  await draw();
 }
 /** The message for IT or local security, ready to send whichever way they normally talk. */
 function sendAsk(k, where, who, { link, days }) {
@@ -860,10 +940,11 @@ async function places() {
     const f = $('siteFilter').value.trim().toLowerCase();
     const rows = mine.filter(groups[placeFilter][1]).filter(s => !f || [s.name, s.town, s.region, s.department].some(v => (v ?? '').toLowerCase().includes(f)));
     $('tab-places').querySelectorAll('[data-g]').forEach(b => b.classList.toggle('on', b.dataset.g === placeFilter));
-    $('siteRows').innerHTML = rows.length ? rows.slice(0, 1000).map(s => `<tr class="click" tabindex="0" data-place="${esc(s.id)}">
+    $('siteRows').innerHTML = rows.length ? rows.slice(0, 300).map(s => `<tr class="click" tabindex="0" data-place="${esc(s.id)}">
       <td><b>${esc(s.name)}</b><br><small class="muted">${esc(KIND[s.kind] ?? s.kind)}${s.secure_mode && s.secure_mode !== 'off' ? ', secure area' : ''}</small></td><td>${pill(siteState(s), stateLabel(s))}</td>
       <td>${cap(ago(s.last_swept_at))}<br><small class="muted">${n(s.sweeps_90d)} in 90 days</small></td><td>${pill(s.baseline, { approved: 'Agreed', draft: 'Please confirm', none: 'Not set yet' }[s.baseline])}</td>
       <td class="small">${esc(area(s))}</td>${has('compliance') ? `<td>${s.sweep_interval_days ? plural(s.sweep_interval_days, 'day') : '–'}</td>` : ''}</tr>`).join('') : '<tr><td colspan="6" class="muted">Nothing matches.</td></tr>';
+    if (rows.length > 300) $('siteRows').insertAdjacentHTML('beforeend', `<tr><td colspan="6" class="muted small">Showing the first 300 of ${n(rows.length)}. Search or pick a group to narrow it down.</td></tr>`);
     on('[data-place]', 'click', r => openPlace(r.dataset.place), $('siteRows')); on('[data-place]', 'keydown', (r, e) => { if (e.key === 'Enter') openPlace(r.dataset.place); }, $('siteRows'));
   };
   if (mine.length) { $('siteFilter').oninput = draw; on('[data-g]', 'click', b => { placeFilter = b.dataset.g; draw(); }, $('tab-places')); draw(); }
@@ -901,6 +982,12 @@ function editSite(s, kind = 'boardroom') {
 }
 function qrImg(text, cell = 6) { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createDataURL(cell, 2); }
 const qrLink = s => `valescan-enterprise://site/${s.qr_token}`;
+const isMeetingRoom = s => s.kind === 'boardroom' || s.kind === 'office';
+/** For the people coming in, most of whom don't have ValeScan. The code is for whoever runs the check. */
+const doorSign = s => `<div class="door"><p>${esc(s.name)}</p><h1>Private meeting</h1><h2>Before you come in, please leave these outside or switch them off:</h2>
+  <ul><li>Glasses that can record</li><li>Voice recorders</li><li>AI note-takers, on any device</li></ul>
+  <p>Need smart glasses or a recording aid for your sight, hearing or health? Tell the host and they'll sort it out with you.</p>
+  <div><img alt="" src="${qrImg(qrLink(s), 8)}"><small>Running the meeting? Scan this with ValeScan, then choose the quick check before a meeting.<br><br>This room may be checked for recording devices using Bluetooth and Wi-Fi. Ask the host if you'd like to know more.</small></div></div>`;
 /** Pick places, pick a size, print. Every place has its own code from the moment it's added. */
 function openQr(picked) {
   const all = sites.filter(s => s.qr_token), on1 = new Set(picked.filter(s => s.qr_token).map(s => s.id)), one = picked.length === 1;
@@ -909,16 +996,17 @@ function openQr(picked) {
     <div class="qrpeek"><div class="qr"><img alt="QR code" id="qrPeek"><b id="qrName"></b><small>Scan with ValeScan</small></div></div>
     ${one ? '' : `<div class="row" style="margin:16px 0 6px"><b id="qrCount"></b><span style="margin-left:auto"></span><button class="link" id="qrAll">Tick all</button><button class="link" id="qrNone">Untick all</button></div>
     <div class="qrlist">${groups.map(([l, list]) => `<h3>${esc(l)}</h3>${list.map(s => `<label><input type="checkbox" class="qrOne" value="${esc(s.id)}" ${on1.has(s.id) ? 'checked' : ''}> ${esc(siteName(s))}</label>`).join('')}`).join('')}</div>`}
-    <h3 class="big">What size?</h3><div class="choices"><label><input type="radio" name="qrSize" value="stickers" ${one ? '' : 'checked'}><span>Stickers<br><small class="muted">Several to a page, for doors and dashboards</small></span></label><label><input type="radio" name="qrSize" value="sign" ${one ? 'checked' : ''}><span>Full-page sign<br><small class="muted">One to a page, for entrances and reception</small></span></label></div>
+    <h3 class="big">What size?</h3><div class="choices"><label><input type="radio" name="qrSize" value="stickers" ${one ? '' : 'checked'}><span>Stickers<br><small class="muted">Several to a page, for doors and dashboards</small></span></label><label><input type="radio" name="qrSize" value="sign" ${one ? 'checked' : ''}><span>Full-page sign<br><small class="muted">One to a page, for entrances and reception</small></span></label>${all.some(s => isMeetingRoom(s) && (!one || on1.has(s.id))) ? `<label><input type="radio" name="qrSize" value="door"><span>Meeting door sign<br><small class="muted">Asks people to leave recording glasses and recorders outside. Meeting rooms and offices only</small></span></label>` : ''}</div>
     <div class="row" style="margin-top:16px"><button id="qrPrint">Print</button></div><p class="msg" id="qrMsg" style="margin-top:12px"></p>`;
-  const chosen = () => one ? all.filter(s => on1.has(s.id)) : all.filter(s => $('siteBody').querySelector(`.qrOne[value="${s.id}"]`).checked);
+  const size = () => $('siteBody').querySelector('[name=qrSize]:checked').value;
+  const chosen = () => (one ? all.filter(s => on1.has(s.id)) : all.filter(s => $('siteBody').querySelector(`.qrOne[value="${s.id}"]`).checked)).filter(s => size() !== 'door' || isMeetingRoom(s));
   const draw = () => { const c = chosen(), s = c[0] ?? all[0]; if (!s) return; $('qrPeek').src = qrImg(qrLink(s)); $('qrName').textContent = siteName(s); if ($('qrCount')) $('qrCount').textContent = `${plural(c.length, 'place')} ticked`; $('qrPrint').disabled = !c.length; };
-  on('.qrOne', 'change', draw, $('siteBody'));
+  on('.qrOne', 'change', draw, $('siteBody')); on('[name=qrSize]', 'change', draw, $('siteBody'));
   const tick = v => { $('siteBody').querySelectorAll('.qrOne').forEach(x => { x.checked = v; }); draw(); };
   if ($('qrAll')) { $('qrAll').onclick = () => tick(true); $('qrNone').onclick = () => tick(false); }
   $('qrPrint').onclick = () => {
-    const sign = $('siteBody').querySelector('[name=qrSize]:checked').value === 'sign';
-    $('qrArea').innerHTML = `<div class="${sign ? 'qrsigns' : 'qrsheet'}">${chosen().map(s => `<div class="qr"><img alt="" src="${qrImg(qrLink(s), sign ? 14 : 6)}"><b>${esc(s.name)}</b>${s.vehicle_reg ? `<small>${esc(s.vehicle_reg)}</small>` : ''}<small>Open ValeScan and scan this before you use ${isVehicle(s) ? 'the vehicle' : s.kind === 'building' ? 'the building' : 'the room'}</small></div>`).join('')}</div>`;
+    const sign = size() === 'sign';
+    $('qrArea').innerHTML = size() === 'door' ? `<div class="doorsigns">${chosen().map(doorSign).join('')}</div>` : `<div class="${sign ? 'qrsigns' : 'qrsheet'}">${chosen().map(s => `<div class="qr"><img alt="" src="${qrImg(qrLink(s), sign ? 14 : 6)}"><b>${esc(s.name)}</b>${s.vehicle_reg ? `<small>${esc(s.vehicle_reg)}</small>` : ''}<small>Open ValeScan and scan this before you use ${isVehicle(s) ? 'the vehicle' : s.kind === 'building' ? 'the building' : 'the room'}</small></div>`).join('')}</div>`;
     if (canAct()) api('qrPrinted').catch(() => {});
     $('siteDialog').close(); if ($('placeDialog').open) $('placeDialog').close();
     document.body.classList.add('qronly'); addEventListener('afterprint', () => { document.body.classList.remove('qronly'); $('qrArea').innerHTML = ''; }, { once: true }); print();
@@ -968,11 +1056,11 @@ async function openWifi(s, editing = null) {
 async function openBaseline(siteId) {
   const d = await api('getBaseline', { siteId });
   const draft = d.draft?.devices ?? [], approved = d.approved?.devices ?? [];
-  $('baselineBody').innerHTML = `<div class="row" style="justify-content:space-between"><h2 class="t">What belongs in ${esc(d.site.name)}</h2>${closeBtn}</div>
+  $('baselineBody').innerHTML = `<div class="dhead"><h2 class="t">What belongs in ${esc(d.site.name)}</h2>${closeBtn}</div>
     <p class="muted">Tell us what is meant to be here, and we'll only flag what's new. Staff see the names when they scan this place's QR code, but can't change them. In a secure area they only see how many.</p>
     ${d.refreshDue ? '<p class="pill medium">This list is over 90 days old. Sweep the place, then confirm the new list.</p>' : ''}
-    ${draft.length ? `<div class="card"><h2>Found in the latest sweep (${n(draft.length)} devices)</h2><p class="small">Untick anything you don't recognise, then confirm. Not sure? Ask IT.</p>
-      <div style="max-height:260px;overflow:auto">${draft.map(x => `<label style="color:var(--fg)"><input type="checkbox" class="blk" value="${esc(x.fp)}" checked> ${esc(x.label)} <span class="fp">${esc(x.fp)}</span></label>`).join('')}</div>
+    ${draft.length ? `<div class="card"><h2>Found in a sweep here (${n(draft.length)} devices)</h2><p class="small">Untick anything you don't recognise, then confirm. Not sure? Ask IT.${draft.some(x => x.flagged) ? ' Anything flagged or not yet approved is at the top and left unticked.' : ''}</p>
+      <div style="max-height:260px;overflow:auto">${draft.map(x => `<label style="color:var(--fg)"><input type="checkbox" class="blk" value="${esc(x.fp)}" ${x.flagged ? '' : 'checked'}> ${esc(x.label)} <span class="fp">${esc(x.fp)}</span>${flaggedNote(x)}</label>`).join('')}</div>
       ${canAct() ? '<button id="blApprove" style="margin-top:8px">Yes, these belong here</button>' : ''}</div>` : ''}
     ${d.suggestions.length ? `<div class="card"><h2>Keeps turning up (${n(d.suggestions.length)})</h2><p class="small">Seen in several recent sweeps here and never part of a case. Probably yours: add them?</p>
       ${d.suggestions.slice(0, 50).map(x => `<label style="color:var(--fg)"><input type="checkbox" class="sug" value="${esc(x.fp)}" data-label="${esc(x.label)}" checked> ${esc(x.label)} <span class="fp">${esc(x.fp)}</span></label>`).join('')}
@@ -1001,7 +1089,7 @@ async function openBaseline(siteId) {
 let deviceView = 'found', deviceFilter = 'all', deviceRows = 60;
 const DSTATUS = { suspicious: ['Suspicious', 'high'], bad: ['Bad', 'high'], unknown: ['Unknown', 'medium'], trusted: ['Trusted', 'clear'] };
 async function devices() {
-  const views = { found: 'Everything found', known: 'Known good list', rooms: 'Room baselines' };
+  const views = { found: 'Everything found', known: 'Known good list', rooms: 'Room lists' };
   $('tab-devices').innerHTML = `<div class="bar2"><div class="chips" role="group" aria-label="View">${Object.entries(views).map(([k, l]) => `<button data-v="${k}" class="${k === deviceView ? 'on' : ''}">${l}</button>`).join('')}</div></div><div id="tab-allow"><div class="loading"></div></div>`;
   on('[data-v]', 'click', b => { deviceView = b.dataset.v; guarded(null, devices); }, $('tab-devices'));
   actions('devices', '');
@@ -1062,7 +1150,7 @@ function deviceRooms(d) {
   $('tab-allow').innerHTML = `<div class="card">${rows.length ? `<div class="scroll"><table><thead><tr><th>Place</th><th>Status</th><th>Should have</th><th>Latest sweep</th><th>Agreed</th></tr></thead><tbody>${rows.map(r => { const s = siteById(r.siteId); return `<tr class="click" tabindex="0" data-bl="${esc(r.siteId)}"><td><b>${esc(siteName(s))}</b><br><small class="muted">${esc(KIND[s.kind] ?? '')}</small></td>
       <td>${r.draft !== null ? pill('draft', 'Please confirm') : r.approved === null ? pill('', 'Not set yet') : r.refreshDue ? pill('soon', 'Due a refresh') : pill('approved', 'Agreed')}</td><td>${r.approved === null ? r.draft === null ? '–' : `${plural(r.draft, 'device')} to confirm` : plural(r.approved, 'device')}</td>
       <td>${r.drift === null ? '–' : r.drift ? pill('medium', `${n(r.drift)} not on its list`) : 'Matches'}</td><td class="small">${r.at ? `${day(r.at)}<br><span class="muted">${esc(r.by ?? '')}</span>` : '–'}</td></tr>`; }).join('')}</tbody></table></div>` : empty('places', 'No places yet', 'Add a room or vehicle first.', '<button data-to="places">Add places</button>')}
-    <p class="muted small" style="margin-top:12px">A room's baseline is the list of what should be in it. The first sweep makes the list, you confirm it, and after that we only flag what's new. People's own phones and earbuds aren't counted as a mismatch.</p></div>`;
+    <p class="muted small" style="margin-top:12px">Each room has a list of what should be in it. The first full sweep makes the list, you confirm it, and after that we only flag what's new. People's own phones and earbuds aren't counted as a mismatch.</p></div>`;
   const root = $('tab-allow'), open = b => guarded(null, () => openBaseline(b.dataset.bl));
   on('[data-bl]', 'click', open, root); on('[data-bl]', 'keydown', (b, e) => { if (e.key === 'Enter') open(b); }, root); on('[data-to]', 'click', b => go(b.dataset.to), root);
 }
@@ -1070,7 +1158,7 @@ async function allow() {
   const { entries } = await api('listAllow');
   actions('devices', `<button class="ghost" id="aExport">Download the list</button>`);
   $('tab-allow').innerHTML = `${canAct() ? `<details class="card"><summary><b style="color:var(--fg)">Add devices by hand</b></summary>
-      <p class="muted small" style="margin-top:8px">Easier ways: close a case as "Company kit", or open a clean sweep under Sweeps, choose Devices and tick what's yours.</p>
+      <p class="muted small" style="margin-top:8px">Easier ways: close a case as "Company kit", or open a sweep with nothing flagged under Sweeps, choose Devices and tick what's yours.</p>
       <div class="grid"><div><label for="aFp">Device ID (from a case or sweep)</label><input id="aFp" placeholder="ble:addr:… or net:mac:…"></div><div><label for="aLabel">Name</label><input id="aLabel" placeholder="Teletrac box, Teams Room"></div>
       <div><label for="aSite">Applies to</label><select id="aSite"><option value="">Everywhere</option>${sites.map(s => `<option value="${esc(s.id)}">${esc(siteName(s))}</option>`).join('')}</select></div></div>
       <div class="row" style="margin-top:12px"><button id="aAdd">Add</button></div>
@@ -1103,9 +1191,12 @@ async function schedule() {
   $('tab-schedule').innerHTML = `${c ? `<div class="wide">
       <div class="card"><h2>Overdue a sweep</h2>${c.overdue.length ? c.overdue.map(o => `<div class="caserow"><div><b>${esc(o.site ? siteName(o.site) : '')}</b><small>${esc(KIND[o.site?.kind] ?? '')}, ${o.never ? 'never swept' : `${plural(o.daysOver, 'day')} overdue`}</small></div>
         <button class="ghost small" data-place="${esc(o.siteId)}">Open</button>${has('tasks') && canAct() ? `<button class="small" data-task="${esc(o.siteId)}">Ask for a sweep</button>` : ''}</div>`).join('')
-        : c.scheduled ? empty('tick', 'Nothing overdue', 'Every scheduled place has been swept on time.') : empty('schedule', 'No schedule set', 'Edit a place and fill in "Sweep every" to track it here.')}</div>
+        : c.scheduled ? empty('tick', 'Nothing overdue', 'Every place with a schedule has been swept recently enough.') : empty('schedule', 'No schedule set', 'Edit a place and fill in "Sweep every" to track it here.')}</div>
       <div class="card"><h2>On schedule</h2><p style="font:400 54px/1.1 var(--serif);letter-spacing:-.02em">${pct === null ? '–' : `${pct}%`}</p><p class="muted">${n(c.onSchedule)} of ${plural(c.scheduled, 'scheduled place')}</p><div class="meter"><i style="width:${pct ?? 0}%"></i></div>
         <h3 style="margin-bottom:6px">Swept in the last 90 days</h3>${c.byKind.filter(k => k.places).map(k => `<div class="hb" style="grid-template-columns:minmax(90px,42%) minmax(0,1fr) 64px"><span>${esc(KIND[k.kind])}</span><div><i class="c-one" style="width:${100 * k.swept90d / k.places}%"></i></div><span>${n(k.swept90d)} of ${n(k.places)}</span></div>`).join('')}</div></div>` : ''}
+    ${c?.history.due ? `<div class="card"><h2>What was due, last 90 days</h2><p class="muted">${n(c.history.onTime)} of ${plural(c.history.due, 'planned sweep')} done on time, ${n(c.history.late)} late, ${n(c.history.missed)} missed${c.history.waiting ? `, ${n(c.history.waiting)} overdue now` : ''}. Each is due by the end of its day, and written down as it passes.</p>
+      ${c.history.notDone.length ? `<div class="scroll" style="margin-top:8px"><table><thead><tr><th>Place</th><th>Was due</th><th>What happened</th><th>Why</th></tr></thead><tbody>${c.history.notDone.slice(0, 25).map(d => `<tr><td><b>${esc(d.name)}</b></td><td>${dueDay(d.due_at)}</td><td>${d.status === 'late' ? `${pill('look', 'Late')} <span class="small muted">swept ${day(d.swept_at)}</span>` : pill('high', d.status === 'missed' ? 'Missed' : 'Overdue now')}</td>
+        <td class="small">${esc(d.reason ?? '')} ${canAct() ? `<button class="link" data-why="${esc(d.id)}">${d.reason ? 'Change' : 'Add a reason'}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>` : ''}
     ${has('tasks') ? `<div class="card"><h2>Sweeps you've asked for</h2>
       ${canAct() ? `<div class="grid"><div><label for="tSite">Place</label><select id="tSite"><option value="">Any</option>${sites.map(s => `<option value="${esc(s.id)}">${esc(siteName(s))}</option>`).join('')}</select></div>
         <div><label for="tTitle">What to do</label><input id="tTitle" placeholder="Sweep before the 10:00 board meeting"></div><div><label for="tDue">Due</label><input id="tDue" type="datetime-local"></div>
@@ -1114,6 +1205,9 @@ async function schedule() {
       ${t.tasks.length ? `<div class="scroll"><table><thead><tr><th>Task</th><th>Place</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>${[...open, ...past].map(x => `<tr><td>${esc(x.title)}</td><td>${esc(x.site_name ?? 'Any')}</td><td class="small">${x.due_at ? when(x.due_at) : 'Any time'}</td>
         <td>${pill(x.overdue ? 'overdue' : x.status === 'open' ? 'medium' : x.status, x.overdue ? 'Overdue' : x.status === 'open' ? 'Waiting' : cap(x.status))}</td><td>${canAct() && x.status === 'open' ? `<button class="ghost small" data-cancel="${esc(x.id)}">Cancel</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted" style="margin-top:10px">Nothing asked for yet.</p>'}</div>` : ''}`;
   const root = $('tab-schedule');
+  on('[data-why]', 'click', b => guarded(b, async () => { const d = c.history.notDone.find(x => x.id === b.dataset.why);
+    const a = await ask({ title: `Why wasn't ${d.name} swept on time?`, body: 'It goes on the board report. Say what got in the way, not who. For example: room closed for a refit.', input: 'Reason', value: d.reason ?? '', actions: [['ok', 'Save']] });
+    if (a) { await api('dueReason', { dueId: d.id, reason: a.value }); await schedule(); show('Saved.', true); } }), root);
   on('[data-place]', 'click', b => openPlace(b.dataset.place), root);
   on('[data-task]', 'click', b => guarded(b, async () => { if (await requestSweepOf(sites.find(x => x.id === b.dataset.task))) await schedule(); }), root);
   if ($('tAdd')) $('tAdd').onclick = () => guarded($('tAdd'), async () => {
@@ -1127,7 +1221,7 @@ const isoDay = t => { const d = new Date(t); return `${d.getFullYear()}-${String
 let sweepFilter = 'all', sweepRows = 40;
 async function sweeps() {
   const { reports: all } = await api('listReports');
-  const groups = { all: ['All', () => true], clear: ['Nothing flagged', r => r.verdict === 'clear'], look: ['Worth a look', r => r.verdict === 'look'], check: ['Check now', r => r.verdict === 'check'] };
+  const groups = { all: ['All', () => true], clear: ['Nothing flagged', r => r.verdict === 'clear'], look: ['Worth a look', r => r.verdict === 'look' && r.result !== 'partial'], check: ['Check now', r => r.verdict === 'check'], partial: ['Only partly ran', r => r.result === 'partial'] };
   $('tab-sweeps').innerHTML = all.length ? `<div class="bar2"><input type="search" id="swFind" placeholder="Find a place or registration" aria-label="Find a sweep"><div class="chips">${Object.entries(groups).map(([k, [l, f]]) => `<button data-g="${k}">${l}<small>${n(all.filter(f).length)}</small></button>`).join('')}</div>
       <select id="swType" aria-label="Type of sweep"><option value="">Every type</option>${Object.entries(WORKFLOW).filter(([k]) => all.some(r => r.workflow === k)).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select>
       <div class="end"><button class="ghost small" id="swCsv">Download last 90 days</button></div></div>
@@ -1140,12 +1234,13 @@ async function sweeps() {
     const reg = id => sites.find(s => s.id === id)?.vehicle_reg ?? '';
     const list = all.filter(groups[sweepFilter][1]).filter(r => (!type || r.workflow === type) && (!q || `${r.site_name ?? r.place_label ?? ''} ${reg(r.site_id)}`.toLowerCase().includes(q)));
     $('tab-sweeps').querySelectorAll('[data-g]').forEach(b => b.classList.toggle('on', b.dataset.g === sweepFilter));
-    $('swRows').innerHTML = list.slice(0, sweepRows).map(r => `<tr><td><b>${esc(r.site_name ?? r.place_label ?? 'Not a listed place')}</b><br><small class="muted">${esc(WORKFLOW[r.workflow] ?? r.workflow)}</small></td><td>${when(r.finished_at)}</td><td>${vpill(r.verdict)}</td>
-      <td class="small">${[r.checked_ble && 'Bluetooth', r.checked_wifi && 'Wi-Fi'].filter(Boolean).join(' and ')}<br><span class="muted">${r.platform === 'ios' ? 'iPhone' : 'Android'}</span></td><td class="num">${n(r.new_count)}</td><td class="num">${n(r.cases_opened)}</td>
-      <td><div class="row" style="flex-wrap:nowrap">${r.site_id && r.workflow !== 'hotel' ? `<button class="ghost small" data-devs="${esc(r.id)}">Devices</button>` : ''}${r.certificate_url ? `<a class="small" href="${esc(r.certificate_url)}" target="_blank" rel="noopener">Certificate</a>` : ''}</div></td></tr>`).join('') || '<tr><td colspan="7" class="muted">Nothing matches.</td></tr>';
+    $('swRows').innerHTML = list.slice(0, sweepRows).map(r => `<tr><td><b>${esc(r.site_name ?? r.place_label ?? 'Not a listed place')}</b><br><small class="muted">${esc(WORKFLOW[r.workflow] ?? r.workflow)}</small></td><td>${when(r.finished_at)}</td><td>${rpill(r)}</td>
+      <td class="small">${[r.checked_ble && 'Bluetooth', r.checked_wifi && 'Wi-Fi'].filter(Boolean).join(' and ') || 'Nothing by radio'}<br><span class="muted">${r.ticks ? `${n(r.ticks.ticked)} of ${n(r.ticks.total)} steps ticked` : 'Ticks not recorded'}</span></td><td class="num">${n(r.new_count)}</td><td class="num">${n(r.cases_opened)}</td>
+      <td><div class="row" style="flex-wrap:nowrap"><button class="ghost small" data-sweep="${esc(r.id)}">Details</button>${r.site_id && r.workflow !== 'hotel' ? `<button class="ghost small" data-devs="${esc(r.id)}">Devices</button>` : ''}${r.certificate_url ? `<a class="small" href="${esc(r.certificate_url)}" target="_blank" rel="noopener">Certificate</a>` : ''}</div></td></tr>`).join('') || '<tr><td colspan="7" class="muted">Nothing matches.</td></tr>';
     $('swNote').innerHTML = `${plural(list.length, 'sweep')}${list.length > sweepRows ? `, showing the latest ${sweepRows}. <button class="link" id="swMore">Show more</button>` : all.length === 300 ? '. Older ones are in the download.' : ''}`;
     if ($('swMore')) $('swMore').onclick = () => { sweepRows += 100; draw(); };
     on('[data-devs]', 'click', b => guarded(b, () => sweepDevices(b.dataset.devs)), $('swRows'));
+    on('[data-sweep]', 'click', b => guarded(b, () => sweepDetail(b.dataset.sweep, sweeps)), $('swRows'));
   };
   $('swFind').oninput = draw; $('swType').onchange = draw; on('[data-g]', 'click', b => { sweepFilter = b.dataset.g; draw(); }, $('tab-sweeps')); draw();
   $('swCsv').onclick = () => guarded($('swCsv'), async () => { const to = isoDay(Date.now()), from = isoDay(Date.now() - 90 * 86400000); const r = await api('exportSweeps', { from, to }); saveCsv(r.csv, `sweeps-${from}-to-${to}`); show(`${plural(r.rows, 'sweep')} downloaded.`, true); });
@@ -1155,17 +1250,47 @@ function saveFile(content, name, type) {
   a.href = URL.createObjectURL(new Blob([content], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 const saveCsv = (csv, name) => saveFile('\ufeff' + csv, `${name}.csv`, 'text/csv;charset=utf-8');
+/** One sweep in full: what was ticked, what ran, and putting it right if it was saved against the wrong place. */
+async function sweepDetail(reportId, after) {
+  const { sweep: r } = await api('sweepDetail', { reportId }), place = sites.find(x => x.id === r.site_id), name = place ? siteName(place) : r.site_name ?? r.place_label ?? 'Not a listed place';
+  const mark = (ok, word, text) => `<li><b class="${ok ? 'yes' : 'no'}">${word}</b><span>${text}</span></li>`, iphone = r.platform === 'ios';
+  const others = sites.filter(x => x.id !== r.site_id && (x.kind === 'vehicle') === (r.workflow === 'vehicle'));
+  $('siteBody').innerHTML = `<div class="dhead"><div><h2 class="t">${esc(name)}</h2><p class="muted">${esc(WORKFLOW[r.workflow] ?? r.workflow)}, ${when(r.started_at)} to ${new Date(r.finished_at).toLocaleTimeString('en-GB', { timeStyle: 'short' })}</p></div>${closeBtn}</div>
+    <div class="row">${rpill(r)}${r.flagged ? `<span>${plural(r.flagged, 'thing')} flagged</span>` : ''}${r.certificate_url ? `<a href="${esc(r.certificate_url)}" target="_blank" rel="noopener">Certificate</a>` : ''}</div>
+    ${r.moved_at ? `<p class="muted" style="margin-top:10px">Moved here from ${esc(r.moved_from)} on ${day(r.moved_at)}. ${esc(r.move_reason ?? '')}</p>` : ''}
+    ${r.cases?.length ? `<h3>Cases from this sweep</h3>${r.cases.map(k => `<button class="caserow" data-swcase="${esc(k.id)}"><div><b>${esc(k.title)}</b><small>${k.status === 'closed' ? `Closed: ${esc((OUTCOME[k.outcome] ?? 'closed').toLowerCase())}` : 'Still open'}</small></div>${icon('next', 'muted')}</button>`).join('')}` : ''}
+    <h3>Looked at by eye and hand</h3>${r.steps ? `<p class="muted small">What the person told the app they looked at.</p><ul class="steps">${r.steps.map(s => { const got = s.checks.filter(k => k.ticked), not = s.checks.filter(k => !k.ticked);
+      return s.optional && !got.length ? mark(false, 'Not used', `${esc(s.title)}. Optional`) : mark(!not.length, !not.length ? 'Ticked' : got.length ? 'Part ticked' : 'Not ticked', `${esc(s.title)}${got.length && not.length ? `<br><small class="muted">Not ticked: ${not.map(k => esc(k.label)).join('; ')}</small>` : ''}`); }).join('')}</ul>`
+      : `<p class="muted">${r.workflow === 'quick' ? "A quick sweep has no steps to tick: it's the radio check only." : "Not recorded. This sweep came from a version of the app that didn't send the ticks."}</p>`}
+    ${r.byEye.map(f => `<p style="margin-top:8px"><b>${esc(f.title)}</b>${f.detail ? `: ${esc(f.detail)}` : ''}</p>`).join('')}
+    <h3>Checked by the phone</h3><ul class="steps">${mark(r.checked_ble, r.checked_ble ? 'Ran' : "Didn't run", `Bluetooth${r.checked_ble ? `, ${plural(r.ble_count, 'device')} heard` : ''}`)}
+      ${mark(r.checked_classic, r.checked_classic ? 'Ran' : r.checked_classic === false ? "Didn't run" : iphone ? 'Not possible' : 'Not recorded', `Older-style Bluetooth in pairing mode${r.checked_classic ? `, ${n(r.classic_count)} heard` : iphone ? ". iPhones can't hear it" : ''}`)}
+      ${mark(r.checked_wifi, r.checked_wifi ? 'Ran' : r.partial && !iphone ? "Didn't run" : 'Not checked', `Devices on the Wi-Fi${r.checked_wifi ? `, ${n(r.network_count)} answered` : iphone ? ". iPhones can't check this" : r.partial ? '' : ". The phone wasn't on Wi-Fi"}`)}
+      ${r.wifi_summary ? mark(true, 'Ran', `Wi-Fi networks nearby, ${n(r.wifi_summary.networks)} noted`) : ''}${mark(false, 'Not possible', 'Anything switched off, wired in, only recording or using mobile signal alone')}</ul>
+    ${canAct() && others.length ? `<details class="more"><summary>Saved against the wrong place?</summary><p class="muted small">Move it and the figures, due dates and certificate are put right. The place it was first given stays in the signed record, so nobody can say it was hidden.</p>
+      <div class="grid"><div><label for="mvTo">It was really at</label><select id="mvTo"><option value="">Choose the place</option>${others.map(x => `<option value="${esc(x.id)}">${esc(siteName(x))}</option>`).join('')}</select></div><div><label for="mvWhy">What happened (no names, please)</label><input id="mvWhy" maxlength="200" placeholder="Picked the wrong room in the app"></div></div>
+      <div class="row" style="margin-top:12px"><button id="mvGo">Move this sweep</button></div><p class="msg" id="mvMsg"></p></details>` : ''}`;
+  if (!$('siteDialog').open) $('siteDialog').showModal();
+  on('[data-swcase]', 'click', b => { $('siteDialog').close(); openCase(b.dataset.swcase); }, $('siteBody'));
+  if ($('mvGo')) $('mvGo').onclick = () => guarded($('mvGo'), async () => {
+    if (!$('mvTo').value) throw new Error('Choose the place it was really at.');
+    if (!$('mvWhy').value.trim()) throw new Error('Say briefly what happened. It stays with the record.');
+    const m = await api('moveSweep', { reportId, siteId: $('mvTo').value, reason: $('mvWhy').value });
+    $('siteDialog').close(); ({ sites } = await api('listSites')); if (after) await after();
+    show(`Moved to ${m.to}.${m.cases ? ` ${plural(m.cases, 'case')} moved with it.` : ''}${m.stayed ? ` ${plural(m.stayed, 'case')} stayed where ${m.stayed === 1 ? 'it was' : 'they were'}, because other sweeps saw the same thing there.` : ''}${r.certificate_url ? ' There is a new certificate: ask for the old one back if anyone has it.' : ''}`, true);
+  }, $('mvMsg'));
+}
 async function sweepDevices(reportId) {
   const r = await api('sweepDevices', { reportId });
   const place = sites.find(x => x.id === r.siteId);
   $('siteBody').innerHTML = `<div class="dhead"><h2 class="t">Devices seen at ${esc(place?.name ?? 'this place')}</h2>${closeBtn}</div><p class="muted small">${when(r.at)}. Tick the ones that are yours to add them to the known-device list.</p>
     <div class="row"><button class="ghost small" id="dAll">Tick all</button><button class="ghost small" id="dNone">Untick all</button></div>
-    <div style="max-height:50vh;overflow:auto;margin-top:8px"><table><tbody>${r.devices.map(d => `<tr><td><input type="checkbox" class="dPick" value="${esc(d.fp)}" aria-label="${esc(d.label)}"></td><td><b>${esc(d.label)}</b><br><span class="fp">${esc(d.fp)}</span></td><td class="small">${esc(TYPE_LABEL[d.type] ?? 'Other')}</td></tr>`).join('') || '<tr><td class="muted">No device list on this sweep.</td></tr>'}</tbody></table></div>
+    <div style="max-height:50vh;overflow:auto;margin-top:8px"><table><tbody>${r.devices.map(d => `<tr><td><input type="checkbox" class="dPick" value="${esc(d.fp)}" ${d.flagged ? 'data-flagged' : ''} aria-label="${esc(d.label)}"></td><td><b>${esc(d.label)}</b><br><span class="fp">${esc(d.fp)}</span>${flaggedNote(d)}</td><td class="small">${esc(TYPE_LABEL[d.type] ?? 'Other')}</td></tr>`).join('') || '<tr><td class="muted">No device list on this sweep.</td></tr>'}</tbody></table></div>
     ${canAct() ? `<div class="grid" style="margin-top:10px"><div><label>Add to</label><select id="dWhere"><option value="here">${esc(place?.name ?? 'This place')} only</option>${me.me.scoped ? '' : '<option value="all">Everywhere</option>'}</select></div></div>
     <div class="row" style="margin-top:10px"><button id="dAdd">Add ticked</button><button class="ghost" id="dCancel">Close</button></div>` : '<div class="row" style="margin-top:10px"><button class="ghost" id="dCancel">Close</button></div>'}<p class="msg" id="dMsg"></p>`;
   $('siteDialog').showModal();
   $('dCancel').onclick = () => $('siteDialog').close();
-  if ($('dAll')) { $('dAll').onclick = () => document.querySelectorAll('.dPick').forEach(c => { c.checked = true; }); $('dNone').onclick = () => document.querySelectorAll('.dPick').forEach(c => { c.checked = false; }); }
+  if ($('dAll')) { $('dAll').onclick = () => document.querySelectorAll('.dPick:not([data-flagged])').forEach(c => { c.checked = true; }); $('dNone').onclick = () => document.querySelectorAll('.dPick').forEach(c => { c.checked = false; }); }
   if ($('dAdd')) $('dAdd').onclick = () => guarded($('dAdd'), async () => {
     const fps = [...document.querySelectorAll('.dPick:checked')].map(c => c.value);
     if (!fps.length) throw new Error('Tick at least one device.');
@@ -1175,9 +1300,8 @@ async function sweepDevices(reportId) {
 }
 
 // ---------------------------------------------------------------- reports
-const SECTIONS = [['kinds', 'Sweeps by type'], ['places', 'Most-swept places'], ['cases', 'How cases were closed'], ['notes', 'What was checked']];
 const mins = m => m === null ? '–' : m < 60 ? `${m} min` : m < 2880 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} days`;
-let period = { key: '30' };
+let period = { key: '30' }, boardText = '', boardSigner = null;
 function periodDates(key) {
   const now = new Date(), y = now.getFullYear(), m = now.getMonth(), q = Math.floor(m / 3) * 3;
   if (key === 'month') return [new Date(y, m, 1), now];
@@ -1189,48 +1313,69 @@ async function reports() {
   if (!period.from || period.key !== 'custom') { const [a, b] = periodDates(period.key); period = { key: period.key, from: isoDay(a), to: isoDay(b) }; }
   const { from, to } = period;
   const days = Math.round((Date.parse(to) - Date.parse(from)) / 86400000) + 1;
-  const before = { from: new Date(Date.parse(from) - days * 86400000).toISOString().slice(0, 10), to: new Date(Date.parse(from) - 86400000).toISOString().slice(0, 10) };
+  // A whole month is compared with the month before it.
+  const y = Number(from.slice(0, 4)), mo = Number(from.slice(5, 7)), whole = from.endsWith('-01') && to === new Date(Date.UTC(y, mo, 0)).toISOString().slice(0, 10);
+  const before = whole ? { from: new Date(Date.UTC(y, mo - 2, 1)).toISOString().slice(0, 10), to: new Date(Date.UTC(y, mo - 1, 0)).toISOString().slice(0, 10) } : { from: new Date(Date.parse(from) - days * 86400000).toISOString().slice(0, 10), to: new Date(Date.parse(from) - 86400000).toISOString().slice(0, 10) };
   const root = $('tab-reports');
-  const [now, prev] = await Promise.all([api('summary', { from, to }), api('summary', before).catch(() => null)]);
-  const s = now.summary, p = prev?.summary.sweeps || prev?.summary.casesOpened ? prev.summary : null;
-  const change = (a, b, unit = '', good = 1) => { if (!p || a === null || b === null) return ['Nothing before to compare', '']; const d = a - b; return d ? [`${d > 0 ? 'Up' : 'Down'} ${n(Math.abs(d))}${unit} on the period before`, good * d > 0 ? 'up' : good * d < 0 ? 'hot' : ''] : ['Same as the period before', '']; };
+  const [now, prev, shelf] = await Promise.all([api('summary', { from, to }), api('summary', before).catch(() => null), api('reportShelf').catch(() => ({ months: [], signed: [] }))]);
+  const lastYear = whole ? shelf.months.find(x => x.month === `${y - 1}-${from.slice(5, 7)}`) ?? null : null;
+  // Sweeps deleted for their age would make the period before look quieter than it was.
+  const s = now.summary, p = !prev?.deleted && !now.deleted && (prev?.summary.sweeps || prev?.summary.casesOpened) ? prev.summary : null;
+  const change = (a, b, unit = '', good = 1) => { if (!p || a === null || b === null) return ['Nothing before to compare', '']; const d = a - b; return d ? [`It was ${n(b)}${unit} in the period before`, good * d > 0 ? 'up' : good * d < 0 ? 'hot' : ''] : ['Same as the period before', '']; };
   const kpi = (l, v, [sub, cls] = ['', '']) => `<div class="kpi"><span>${l}</span><b>${v}</b><small class="${cls}">${sub}</small></div>`;
   const presets = [['7', '7 days'], ['30', '30 days'], ['90', '90 days'], ['month', 'This month'], ['lastmonth', 'Last month'], ['quarter', 'Last quarter'], ['365', '12 months'], ['custom', 'Choose dates']];
   root.innerHTML = `<div class="bar2"><div class="chips">${presets.map(([k, l]) => `<button data-p="${k}" class="${k === period.key ? 'on' : ''}">${l}</button>`).join('')}</div>
       <div class="row ${period.key === 'custom' ? '' : 'hidden'}" id="rDates"><input type="date" id="rFrom" value="${from}" aria-label="From" style="width:auto"><span class="muted">to</span><input type="date" id="rTo" value="${to}" aria-label="To" style="width:auto"><button class="small" id="rApply">Show</button></div>
       <span class="muted small">${day(from)} to ${day(to)}${now.scoped ? ', your area only' : ''}</span></div>
-    <div class="kpis">${kpi('Sweeps', n(s.sweeps), change(s.sweeps, p?.sweeps ?? null))}${kpi('Nothing flagged', s.clearPct === null ? '–' : `${s.clearPct}%`, change(s.clearPct, p?.clearPct ?? null, ' points'))}
-      ${kpi('Places swept', `${n(s.placesSwept)} of ${n(s.placesTotal)}`, change(s.placesSwept, p?.placesSwept ?? null))}${kpi('Cases opened', n(s.casesOpened), [`${n(s.casesHigh)} urgent, ${n(s.casesClosed)} closed`, ''])}
+    <div class="kpis">${s.dues?.due ? kpi('Planned sweeps done on time', `${n(s.dues.onTime)} of ${n(s.dues.due)}`, (([t, c]) => [`That's ${s.dues.onTimePct}%. ${t}`, c])(change(s.dues.onTimePct, p?.dues?.onTimePct ?? null, '%'))) : ''}${kpi('Sweeps', n(s.sweeps), change(s.sweeps, p?.sweeps ?? null))}${kpi('Nothing flagged', s.clearPct === null ? '–' : `${s.clearPct}%`, change(s.clearPct, p?.clearPct ?? null, '%', 0))}
+      ${s.dues?.due ? '' : kpi('Places swept', `${n(s.placesSwept)} of ${n(s.placesTotal)}`, change(s.placesSwept, p?.placesSwept ?? null))}${kpi('Cases opened', n(s.casesOpened), [`${n(s.casesHigh)} urgent, ${n(s.casesClosed)} closed`, ''])}
       ${kpi('Typical time to pick up a case', mins(s.medianAckMinutes), [`${plural(s.openNow, 'case')} still open at the end`, ''])}</div>
-    <div class="two"><div class="card"><div class="chead"><h2>Most-swept places</h2><div class="legend"><span><i class="c-clear"></i>Nothing flagged</span><span><i class="c-look"></i>Flagged</span></div></div>
-        ${s.topPlaces.length ? hbars(s.topPlaces.map(x => ({ label: x.name, parts: [['c-clear', x.sweeps - x.flagged], ['c-look', x.flagged]], tip: `${x.name}\n${plural(x.sweeps, 'sweep')}, ${n(x.flagged)} flagged` }))) : empty('sweeps', 'No sweeps in this period', 'Try a longer one.')}</div>
+    <div class="two"><div class="card"><div class="chead"><h2>Most-swept places</h2><div class="legend"><span><i class="c-clear"></i>Nothing flagged</span><span><i class="c-look"></i>Flagged</span><span><i class="c-part"></i>Only partly ran</span></div></div>
+        ${s.topPlaces.length ? hbars(s.topPlaces.map(x => ({ label: x.name, parts: [['c-clear', x.clear], ['c-look', x.flagged], ['c-part', x.partial]], tip: `${x.name}\n${plural(x.sweeps, 'sweep')}, ${n(x.flagged)} flagged${x.partial ? `, ${n(x.partial)} only partly ran` : ''}` }))) : empty('sweeps', 'No sweeps in this period', 'Try a longer one.')}</div>
       <div class="card"><h2>Sweeps by type</h2>${s.byWorkflow.length ? hbars(s.byWorkflow.map(w => ({ label: WORKFLOW[w.workflow] ?? w.workflow, parts: [['c-one', w.sweeps]] }))) : '<p class="muted">None.</p>'}
         <h2 style="margin:20px 0 8px">How cases were closed</h2>${s.outcomes.length ? hbars(s.outcomes.map(x => ({ label: OUTCOME[x.outcome] ?? x.outcome, parts: [['c-one', x.count]] }))) : '<p class="muted">No cases closed in this period.</p>'}</div></div>
     ${limits()}
-    <h2 style="margin:26px 0 12px">Take it away</h2>
-    <div class="two"><div class="card"><h2>Report for the board</h2><p class="muted small">One page with your logo and the headline figures. Print it, or choose "Save as PDF" in the print window.</p>
-        <label>Include</label>${SECTIONS.map(([k, l]) => `<label style="margin:6px 0;color:var(--fg)"><input type="checkbox" class="rSec" value="${k}" checked> ${l}</label>`).join('')}
-        <button id="rGo" style="margin-top:12px">Make the report</button></div>
-      <div class="card"><h2>Spreadsheet of sweeps</h2><p class="muted small">Every sweep in this period with its place, result and certificate link. No names and no phone details.</p>
+    <h2 style="margin:26px 0 12px">Reports to share</h2>
+    <div class="card"><div class="chead" style="margin:0"><div><h2>Report for the board</h2><p class="muted small" style="margin-top:6px">One page. Read it through, add what you need decided, then print it or choose "Save as PDF".${canAct() && !now.scoped ? ' Signing keeps a copy here that nobody can change.' : ''}</p></div><div class="row">${canAct() && !now.scoped ? '<button id="rKeep">Sign and keep a copy</button>' : ''}<button class="${canAct() && !now.scoped ? 'ghost' : ''}" id="rGo">Print or save as PDF</button></div></div>
+      <div class="grid"><div style="grid-column:span 2;min-width:0"><label for="rAsk">What do you need the board to decide? One per line, or leave it empty.</label><textarea id="rAsk" maxlength="800" placeholder="Name someone in Manchester to look after the boardroom sweep">${esc(boardText)}</textarea></div>
+        <div><label for="rSign">Who will sign it</label><input id="rSign" maxlength="80" value="${esc(boardSigner ?? me.me.name ?? '')}" placeholder="Head of Security"></div></div>
+      <div class="paper" id="rPaper"></div></div>
+    ${shelf.signed.length ? `<div class="card"><h2>Signed reports</h2><p class="muted small">Each one is kept as it was when it was signed.</p><div class="scroll" style="margin-top:8px"><table><thead><tr><th>Report</th><th>Signed by</th><th>Signed</th><th></th></tr></thead><tbody>${shelf.signed.map((x, i) => `<tr><td><b>${esc(spanName(x.period_from, x.period_to))}</b>${shelf.signed.slice(0, i).some(z => z.period_from === x.period_from && z.period_to === x.period_to) ? '<br><small class="muted">Replaced by a later one</small>' : ''}</td><td>${esc(x.signer)}</td><td>${day(x.signed_at)}</td><td><button class="ghost small" data-signed="${esc(x.id)}">Open</button></td></tr>`).join('')}</tbody></table></div></div>` : ''}
+    ${shelf.months.length > 1 ? `<div class="card"><h2>Month by month</h2><p class="muted small">Totals for the whole company. They're kept after the sweeps themselves are deleted, so you can compare one year with the next.</p><div class="scroll" style="margin-top:8px"><table><thead><tr><th>Month</th><th>Planned sweeps on time</th><th>Sweeps</th><th>Cases opened</th><th>Found and removed</th></tr></thead><tbody>${shelf.months.slice(0, 24).map(x => `<tr><td><b>${esc(spanName(`${x.month}-01`))}</b></td><td>${x.due ? `${Math.round(100 * x.onTime / x.due)}% <span class="small muted">(${n(x.onTime)} of ${n(x.due)})</span>` : '–'}</td><td>${n(x.sweeps)}</td><td>${n(x.casesOpened)}</td><td>${n(x.removed)}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
+    ${sites.length ? `<div class="card"><h2>Sweep logbook for one place</h2><p class="muted small">For an auditor, or anyone who asks what was done in a room or a car. Every sweep that was due, what happened, and what is still to do, with the gaps left in.</p>
+      <div class="grid"><div><label for="lgSite">Place or vehicle</label><select id="lgSite">${sites.map(x => `<option value="${esc(x.id)}">${esc(siteName(x))}</option>`).join('')}</select></div></div><button class="ghost" id="lgOpen" style="margin-top:12px">Open the logbook</button></div>` : ''}
+    <div class="two"><div class="card"><h2>Spreadsheet of sweeps</h2><p class="muted small">Every sweep in this period with its place, result and certificate link. No names and no phone details.</p>
         <div class="grid"><div><label for="xKind">Kind of place</label><select id="xKind"><option value="">All</option>${Object.entries(KIND).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></div>
-        <div><label for="xVerdict">Result</label><select id="xVerdict"><option value="">All</option><option value="clear">Nothing flagged</option><option value="flagged">Anything flagged</option></select></div>
+        <div><label for="xVerdict">Result</label><select id="xVerdict"><option value="">All</option><option value="clear">Nothing flagged</option><option value="flagged">Anything flagged</option><option value="partial">Only partly ran</option></select></div>
         <div><label for="xSite">Place or vehicle</label><select id="xSite"><option value="">All</option>${sites.map(x => `<option value="${esc(x.id)}">${esc(siteName(x))}</option>`).join('')}</select></div></div>
-        <button id="xGo" style="margin-top:12px">Download</button></div></div>
-    ${has('evidence') ? `<div class="card"><h2>Signed evidence for this period</h2><p class="muted small">Each sweep's record is locked to the one before, so an edited, removed or reordered record shows up. ValeScan signs the pack, so anyone can check it hasn't been changed.</p>
-      <div class="row" style="margin-top:12px"><button class="ghost" id="eGo">Build and download</button><span id="eOut"></span></div></div>` : ''}`;
+        <button id="xGo" style="margin-top:12px">Download</button></div>
+    ${has('evidence') ? `<div class="card"><h2>Signed evidence for this period</h2><p class="muted small">A file for an auditor, an insurer or a court. It lists every sweep in this period and shows if a record has been changed or removed since. Old records deleted because of the age you set in Settings are counted, so they don't look like a gap. It never says which phone sent a sweep.</p>
+      <div class="row" style="margin-top:12px"><button class="ghost" id="eGo">Build and download</button><span id="eOut"></span></div></div>` : ''}</div>`;
   on('[data-p]', 'click', b => { if (b.dataset.p === 'custom') { period = { ...period, key: 'custom' }; $('rDates').classList.remove('hidden'); root.querySelectorAll('[data-p]').forEach(x => x.classList.toggle('on', x === b)); $('rFrom').focus(); return; }
     period = { key: b.dataset.p }; guarded(b, reports); }, root);
   $('rApply').onclick = () => guarded($('rApply'), async () => { const was = period; period = { key: 'custom', from: $('rFrom').value, to: $('rTo').value };
     if (!period.from || !period.to || period.from > period.to) { period = was; throw new Error('Pick a start date and a later end date.'); } try { await reports(); } catch (e) { period = was; throw e; } });
-  $('rGo').onclick = () => printReport(now, new Set([...root.querySelectorAll('.rSec:checked')].map(c => c.value)));
+  const board = () => boardHtml(now, prev?.summary, { decisions: boardText.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 5), signer: (boardSigner ?? me.me.name ?? '').trim(), lastYear });
+  const paper = () => { boardText = $('rAsk').value; boardSigner = $('rSign').value; $('rPaper').innerHTML = board(); };
+  $('rAsk').oninput = paper; $('rSign').oninput = paper; $('rPaper').innerHTML = board();
+  $('rGo').onclick = () => printDoc(board());
+  if ($('rKeep')) $('rKeep').onclick = () => guarded($('rKeep'), async () => {
+    const signer = $('rSign').value.trim(); if (!signer) { $('rSign').focus(); throw new Error('Say who is signing it.'); }
+    const a = await ask({ title: `Sign as ${signer}?`, body: `${spanName(from, to)}. You're saying you've read it. The signed copy can't be changed, but you can sign a new one if something needs putting right.`, actions: [['ok', 'Sign it']] });
+    if (!a) return;
+    const { id } = await api('signReport', { from, to, signer, decisions: boardText.split('\n') });
+    await reports(); await openSigned(id); show('Signed. A copy is kept under Signed reports.', true);
+  });
+  on('[data-signed]', 'click', b => guarded(b, () => openSigned(b.dataset.signed)), root);
+  if ($('lgOpen')) $('lgOpen').onclick = () => guarded($('lgOpen'), async () => { logPeriod = { key: 'custom', from, to }; await openLogbook(sites.find(x => x.id === $('lgSite').value)); });
   $('xGo').onclick = () => guarded($('xGo'), async () => {
     const v = $('xVerdict').value;
-    const r = await api('exportSweeps', { from, to, kinds: $('xKind').value ? [$('xKind').value] : [], siteIds: $('xSite').value ? [$('xSite').value] : [], verdicts: v === 'clear' ? ['clear'] : v === 'flagged' ? ['look', 'check'] : [] });
+    const r = await api('exportSweeps', { from, to, kinds: $('xKind').value ? [$('xKind').value] : [], siteIds: $('xSite').value ? [$('xSite').value] : [], results: v ? [v] : [] });
     saveCsv(r.csv, `sweeps-${from}-to-${to}`); show(`${plural(r.rows, 'sweep')} downloaded.`, true);
   });
   if ($('eGo')) $('eGo').onclick = () => guarded($('eGo'), async () => {
     const r = await api('evidence', { from, to });
-    $('eOut').innerHTML = `${plural(r.pack.chain.reports, 'sweep')}, ${r.pack.chain.ok ? pill('clear', 'records intact') : pill('high', `broken at record ${r.pack.chain.brokenAt + 1}`)}`;
+    $('eOut').innerHTML = `${plural(r.pack.chain.reports, 'sweep')}, ${r.pack.chain.ok ? pill('clear', 'records intact') : pill('high', 'a record is missing or has been changed')}${r.pack.chain.deletedForAge ? ` ${plural(r.pack.chain.deletedForAge, 'older record')} deleted because of age.` : ''}`;
     saveFile(JSON.stringify(r, null, 2), `valescan-evidence-${me.org.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-${from}-to-${to}.json`, 'application/json');
   });
 }
@@ -1240,28 +1385,121 @@ function printDoc(html) {
   addEventListener('afterprint', () => document.body.classList.remove('report'), { once: true });
   print();
 }
-function printReport({ summary: s, brand, scoped }, include) {
-  const name = brand?.displayName || me.org.name;
-  const last = new Date(Date.parse(s.to) - 86400000).toISOString();
-  const pct = (a, b) => b ? `${Math.round(100 * a / b)}%` : '–';
-  const part = (k, html) => include.has(k) ? html : '';
-  const bar = (v, max) => `<td><i style="width:${100 * v / Math.max(1, max)}%"></i></td>`;
-  const topType = s.byWorkflow[0]?.sweeps, topPlace = s.topPlaces[0]?.sweeps;
-  printDoc(`<div class="rpt">
-    <div class="rhead"><div>${brand?.logo ? `<img alt="" src="${esc(brand.logo)}">` : ''}<h1>${esc(name)}</h1><div style="color:#556">Staff sweep report, ${day(s.from)} to ${day(last)}${scoped ? ', your area' : ''}</div></div>
-      <span class="badge">VALESCAN ENTERPRISE</span></div>
-    <div class="kpis"><div><b>${n(s.sweeps)}</b><span>Sweeps</span></div><div><b>${s.clearPct === null ? '–' : `${s.clearPct}%`}</b><span>Nothing flagged</span></div>
-      <div><b>${n(s.sweeps - s.clear)}</b><span>Sweeps with something flagged</span></div><div><b>${n(s.placesSwept)} / ${n(s.placesTotal)}</b><span>Places swept</span></div>
-      <div><b>${n(s.casesOpened)}</b><span>Cases opened${s.casesHigh ? ` (${n(s.casesHigh)} urgent)` : ''}</span></div><div><b>${n(s.casesClosed)}</b><span>Cases closed</span></div>
-      <div><b>${mins(s.medianAckMinutes)}</b><span>Typical time to pick up a case</span></div><div><b>${n(s.openNow)}</b><span>Still open at period end</span></div></div>
-    ${part('kinds', `<h2>Sweeps by type</h2><table class="bars"><tbody>${s.byWorkflow.length ? s.byWorkflow.map(w => `<tr><td>${esc(WORKFLOW[w.workflow] ?? w.workflow)}</td>${bar(w.sweeps, topType)}<td style="text-align:right">${n(w.sweeps)}</td><td style="text-align:right">${pct(w.sweeps, s.sweeps)}</td></tr>`).join('') : '<tr><td>No sweeps in this period.</td></tr>'}</tbody></table>`)}
-    ${part('places', `<h2>Most-swept places</h2><table class="bars"><thead><tr><th>Place</th><th></th><th style="text-align:right">Sweeps</th><th style="text-align:right">Flagged</th></tr></thead><tbody>${s.topPlaces.length ? s.topPlaces.map(p => `<tr><td>${esc(p.name)}</td>${bar(p.sweeps, topPlace)}<td style="text-align:right">${n(p.sweeps)}</td><td style="text-align:right">${n(p.flagged)}</td></tr>`).join('') : '<tr><td colspan="4">No sweeps at listed places.</td></tr>'}</tbody></table>`)}
-    ${part('cases', `<h2>How cases were closed</h2><table><tbody>${s.outcomes.length ? s.outcomes.map(x => `<tr><td>${esc(OUTCOME[x.outcome] ?? x.outcome)}</td><td style="text-align:right">${n(x.count)}</td></tr>`).join('') : '<tr><td>No cases closed in this period.</td></tr>'}</tbody></table>`)}
-    ${part('notes', `<p style="margin-top:14px">Sweeps by ${n(s.android)} Android and ${n(s.ios)} iPhone checks. iPhone sweeps check Bluetooth only. Sweeps with nothing flagged create no work; only unknown devices that aren't on the known-device list or on a place's agreed list become cases.</p>`)}
-    <p style="margin-top:8px"><b>What these figures mean.</b> ${LIMITS}</p>
-    <footer>Made ${when(new Date().toISOString())} by ${esc(me.me.email)} with ValeScan Enterprise from Vale Strategic. Places are recorded by site or town only; ValeScan never tracks staff.</footer></div>`);
+/** "November 2026" for a whole month, otherwise the dates. */
+function spanName(from, to) {
+  const a = new Date(`${from}T00:00:00Z`), end = new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth() + 1, 0)).toISOString().slice(0, 10);
+  return from.endsWith('-01') && (!to || to === end) ? a.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : `${dueDay(from)} to ${dueDay(to)}`;
+}
+async function openSigned(reportId) {
+  const { report: r, signer, signed_at, logo } = await api('signedReport', { reportId });
+  const paper = boardHtml({ summary: r.summary, brand: { logo, displayName: r.name }, scoped: false, duesSince: r.duesSince, deleted: r.deleted }, r.before, { decisions: r.decisions, signer, lastYear: r.lastYear, signed: { at: signed_at, planned: r.planned, scheduled: r.scheduled } });
+  $('siteBody').innerHTML = `<div class="dhead"><div><h2 class="t">Signed report</h2><p class="muted">Signed by ${esc(signer)}, ${when(signed_at)}</p></div>${closeBtn}</div><button id="sgPrint">Print or save as PDF</button><div class="paper">${paper}</div>`;
+  if (!$('siteDialog').open) $('siteDialog').showModal();
+  $('sgPrint').onclick = () => printDoc(paper);
+}
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+const word = (c, one, many = `${one}s`) => `${WORDS[c] ?? n(c)} ${c === 1 ? one : many}`;
+/** The one-page report. It opens with the answer, shows what was missed, and says plainly what it can't tell you. */
+function boardHtml({ summary: s, brand, scoped, duesSince, deleted = 0 }, before, { decisions, signer, lastYear = null, signed = null }) {
+  const asOf = signed ? Date.parse(signed.at) : Date.now(), planning = signed ? signed.planned : has('compliance'), anyDue = signed ? signed.scheduled : sites.some(x => x.sweep_interval_days);
+  const d = s.dues, last = new Date(Date.parse(s.to) - 86400000), removed = s.outcomes.find(x => x.outcome === 'found-removed')?.count ?? 0;
+  const from = new Date(s.from), month = from.getUTCDate() === 1 && new Date(s.to).getUTCDate() === 1 && last.getUTCMonth() === from.getUTCMonth();
+  const range = month ? from.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : `${day(s.from)} to ${day(last.toISOString())}`;
+  const answer = [d?.due ? `${n(d.onTime)} of ${n(d.due)} planned sweeps ${d.onTime === 1 ? 'was' : 'were'} done on time.` : s.sweeps && s.sweeps === s.meetingChecks ? `No places were swept, though ${plural(s.sweeps, 'quick check')} ${s.sweeps === 1 ? 'was' : 'were'} done before a meeting.` : s.sweeps ? `${plural(s.sweeps, 'sweep')} ${s.sweeps === 1 ? 'was' : 'were'} done, at ${n(s.placesSwept)} of ${plural(s.placesTotal, 'place')}.` : 'No sweeps were done in this period.',
+    removed ? `${word(removed, 'device was', 'devices were')} found and removed.` : s.sweeps && !s.flagged && !s.casesOpened ? 'Nothing was flagged.' : '',
+    s.openNow ? `${word(s.openNow, 'case is', 'cases are')} still open.` : s.casesClosed ? 'No cases are still open.' : ''].filter(Boolean).join(' ');
+  const undone = d ? d.missed + d.waiting : 0, worst = d?.places[0];
+  const context = [d?.due && before?.dues?.due ? d.onTimePct === before.dues.onTimePct ? `On-time sweeps stayed at ${d.onTimePct}%, the same as the ${month ? 'month' : 'period'} before.` : `On-time sweeps ${d.onTimePct > before.dues.onTimePct ? 'rose' : 'fell'} from ${before.dues.onTimePct}% in the ${month ? 'month' : 'period'} before to ${d.onTimePct}%.` : '',
+    lastYear ? d?.due && lastYear.due ? `${before?.dues?.due ? '' : `That's ${d.onTimePct}%. `}In the same month last year it was ${Math.round(100 * lastYear.onTime / lastYear.due)}%.` : `There were ${plural(lastYear.sweeps, 'sweep')} in the same month last year.` : '',
+    undone ? worst.missed + worst.waiting === undone ? `${undone === 1 ? 'The one sweep not done was' : `All ${n(undone)} sweeps not done were`} at ${esc(worst.name)}.` : `${word(undone, 'sweep was', 'sweeps were')} not done.` : ''].filter(Boolean).join(' ');
+  const shown = d?.places.filter(p => p.late + p.missed + p.waiting).slice(0, 8) ?? [], others = d?.places.filter(p => !shown.includes(p)) ?? [];
+  const sum = (list, k) => list.reduce((a, p) => a + p[k], 0);
+  const cols = [['due', 'Due'], ['onTime', 'On time'], ['late', 'Late'], ['missed', 'Missed'], ...(d?.waiting ? [['waiting', 'Overdue now']] : [])];
+  const dueRow = (name, p) => `<tr><td>${esc(name)}<span class="bar">${[['onTime', 'b-ok'], ['late', 'b-late'], ['missed', 'b-miss'], ['waiting', 'b-wait']].filter(([k]) => p[k]).map(([k, c]) => `<i class="${c}" style="flex:${p[k]}"></i>`).join('')}</span></td>${cols.map(([k]) => `<td class="num">${n(p[k])}</td>`).join('')}</tr>`;
+  const planned = d?.due ? `<h2>Planned sweeps, by place</h2><div class="key2"><span><i class="b-ok"></i>On time</span><span><i class="b-late"></i>Late</span><span><i class="b-miss"></i>Missed</span>${d.waiting ? '<span><i class="b-wait"></i>Overdue now, not done yet</span>' : ''}</div>
+      <table><thead><tr><th>Place</th>${cols.map(([, l]) => `<th class="num">${l}</th>`).join('')}</tr></thead><tbody>${shown.map(p => dueRow(p.name, p)).join('')}${others.length ? dueRow(others.length === 1 ? others[0].name : shown.length ? `${n(others.length)} other places` : `All ${n(others.length)} places`, Object.fromEntries(cols.map(([k]) => [k, sum(others, k)]).concat([['waiting', sum(others, 'waiting')]]))) : ''}</tbody></table>
+      ${d.reasons.length ? `<p class="fine">Reasons given: ${d.reasons.slice(0, 4).map(r => `${esc(r.name)}, ${shortDay(r.dueAt)}: ${esc(r.reason)}`).join('. ')}.</p>` : ''}` : '';
+  const dueNote = !planning ? '' : !d?.due ? (anyDue ? 'No planned sweep fell due in this period, or due dates weren\'t being saved yet.' : 'No place has a sweep schedule, so this report can\'t say whether any were missed.')
+    : duesSince && Date.parse(duesSince) > Date.parse(s.from) + 86400000 ? `Due dates have been saved since ${day(duesSince)}, so anything before that isn't counted.` : '';
+  const row = (l, v) => `<tr><td>${l}</td><td class="num">${v}</td></tr>`;
+  const openFor = r => { const days = Math.max(0, Math.floor((Math.min(Date.parse(s.to), asOf) - Date.parse(r.openedAt)) / 86400000)); return days ? `Still open after ${plural(days, 'day')}` : 'Raised today, still open'; };
+  const closedBy = r => r.status === 'closed' && Date.parse(r.closedAt) < Date.parse(s.to), raised = s.raised.slice(0, 5), more = Math.max(0, s.casesOpened + s.raised.filter(r => r.openedAt < s.from).length - raised.length);
+  return `<div class="rpt">
+    <div class="rhead"><div>${brand?.logo ? `<img alt="" src="${esc(brand.logo)}">` : ''}<h1>${esc(brand?.displayName || me.org.name)}</h1><div class="soft">Staff sweep report, ${range}${scoped ? ', part of the company only' : ''}</div></div><div class="soft right">Confidential<br>Prepared for the board</div></div>
+    <p class="answer">${answer}</p>${context ? `<p class="lede">${context}</p>` : ''}
+    ${decisions.length ? `<div class="decide"><h2>For the board to decide</h2><ol>${decisions.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
+    ${deleted ? `<p class="fine"><b>Not every sweep is counted.</b> ${scoped ? 'Some' : plural(deleted, 'older sweep')} from these dates ${!scoped && deleted === 1 ? 'has' : 'have'} been deleted because of ${!scoped && deleted === 1 ? 'its' : 'their'} age.${d?.due ? ' Due dates are kept, so the planned sweeps are complete.' : ''}</p>` : ''}
+    ${planned}${dueNote ? `<p class="fine">${dueNote}</p>` : ''}
+    <div class="pair"><div><h2>What the ${plural(s.sweeps, 'sweep')} showed</h2><table><tbody>${row('Nothing flagged', n(s.clear))}${row('Something flagged', n(s.flagged))}${row('Only partly ran, so in neither of those', n(s.partial))}${s.meetingChecks ? row('Quick checks before a meeting, included above', n(s.meetingChecks)) : ''}</tbody></table></div>
+      <div><h2>How much was checked</h2><table><tbody>${row('Bluetooth and Wi-Fi both checked', n(s.coverage.full))}${row('Bluetooth only (iPhones, cars, or not on Wi-Fi)', n(s.coverage.bluetoothOnly))}${s.ticks ? row(`Looked at by eye and hand, as ticked by staff${s.ticks.sweeps < s.sweeps ? ` (${plural(s.ticks.sweeps, 'sweep')} recorded it)` : ''}`, `${s.ticks.pct}%`) : row('Looked at by eye and hand', 'Not recorded')}</tbody></table></div></div>
+    <h2>What was raised, and what happened</h2><table><tbody>${raised.length ? raised.map(r => `<tr><td>${esc(r.title)}${r.place ? `<span class="soft">, ${esc(r.place)}</span>` : ''}</td><td class="did">${closedBy(r) ? esc(OUTCOME[r.outcome] ?? 'Closed') : openFor(r)}</td></tr>`).join('') : '<tr><td>Nothing was raised in this period.</td></tr>'}</tbody></table>${more ? `<p class="fine">And ${plural(more, 'more case')}, in the portal.</p>` : ''}
+    <p class="fine cant"><b>What this can't tell you.</b> ${LIMITS}</p>
+    ${signed ? `<p class="lede"><b>Checked and signed by:</b> ${esc(signer)}, ${when(signed.at)}, in the ValeScan portal.</p>` : `<div class="sign"><span>Checked and signed by: ${signer ? esc(signer) : ''}<i></i></span><span>Date<i></i></span></div>`}
+    <footer>Made ${when(new Date(asOf).toISOString())} with ValeScan Enterprise from Vale Strategic. Sweeps were done by members of staff. This report never says who swept or who didn't.</footer></div>`;
 }
 
+// ---------------------------------------------------------------- the sweep logbook, one place at a time
+let logPeriod = { key: '90' };
+const LOGKIND = { professional: 'Professional sweep', action: 'To do', note: 'Note', review: 'Review' };
+const SWEPT = { boardroom: 'Boardroom sweep', seal: 'Seal check', hotel: 'Hotel room sweep', vehicle: 'Vehicle sweep', office: 'Office sweep', quick: 'Quick sweep' };
+const caseLine = k => `${esc(k.title)}: ${k.status === 'closed' ? esc((OUTCOME[k.outcome] ?? 'closed').toLowerCase()) : 'case still open'}`;
+/** The logbook on paper: due, what happened, result. A manager's own entries sit among the sweeps, by date. */
+function logbookHtml({ site, planned, keptSince, figures: f, rows, known, professional, actions, openCases, review, brand }, { from, to }) {
+  const theDay = d => dueDay(`${d}T12:00:00Z`), ticks = t => t ? `. ${t.ticked === t.total ? `All ${n(t.total)} physical checks ticked` : `${n(t.ticked)} of ${n(t.total)} physical checks ticked`}` : '';
+  const how = s => `${s.coverage === 'iphone' ? '. iPhone, so Bluetooth only' : s.coverage === 'bluetooth' && site.kind !== 'vehicle' ? '. Bluetooth only' : ''}${ticks(s.ticks)}${s.moved ? '. Moved here from another place' : ''}.${s.workflow === 'seal' ? " Too quick to count as sweeping the place." : ''}`;
+  const result = s => s.cases.length ? s.cases.map(caseLine).join('<br>') : s.result === 'partial' ? "Only partly ran, so it doesn't count" : s.result === 'clear' ? 'Nothing flagged' : `${plural(s.flagged || 1, 'thing')} flagged`;
+  const line = r => {
+    if (r.kind === 'due') return [`Due ${dueDay(r.at)}`, `${r.status === 'missed' ? '<b>Missed.</b>' : r.status === 'waiting' ? '<b>Overdue now.</b> Not done yet.' : `${r.status === 'late' ? '<b>Late.</b> ' : ''}${r.sweep ? `${SWEPT[r.sweep.workflow] ?? 'Sweep'} done` : 'Done'} ${day(r.sweptAt)}${r.sweep ? how(r.sweep) : '. The details have since been deleted because of their age.'}`}${r.reason ? ` Reason given: ${esc(r.reason)}` : r.status === 'missed' || r.status === 'waiting' ? ' No reason given.' : ''}`, r.sweep ? result(r.sweep) : '–'];
+    if (r.kind === 'sweep') return [day(r.at), `${SWEPT[r.sweep.workflow] ?? 'Sweep'}${f.due && r.sweep.workflow !== 'seal' ? ', extra to the plan' : ''}${how(r.sweep)}`, result(r.sweep)];
+    if (r.kind === 'case') return [day(r.at), 'Case raised', caseLine(r)];
+    const e = r.entry, by = `${r.addedLater ? ` <span class="soft">Written down ${day(e.created_at)}.</span>` : ''}`;
+    return [theDay(e.happened_on), e.withdrawn_at ? `<s>${LOGKIND[e.kind]}: ${esc(e.body)}</s><br>Withdrawn ${day(e.withdrawn_at)}: ${esc(e.withdrawn_reason)}` : `<b>${LOGKIND[e.kind]}.</b> ${esc(e.body)}${by}`, e.withdrawn_at ? '–' : e.kind === 'action' ? e.done_at ? `Done ${day(e.done_at)}${e.done_note ? `. ${esc(e.done_note)}` : ''}` : 'Not done yet' : '–'];
+  };
+  const swept = f.onTime + f.late;
+  const answer = f.due ? [`${word(f.due, 'sweep was', 'sweeps were')} due.`, swept === f.due ? f.late ? `All were done, ${(WORDS[f.late] ?? n(f.late)).toLowerCase()} of them late.` : f.due === 1 ? 'It was done on time.' : 'All were done on time.' : !swept ? 'None were done.' : `${word(swept, 'was', 'were')} done${f.late ? `, ${(WORDS[f.late] ?? n(f.late)).toLowerCase()} of them late` : ''}.`, f.missed ? `${word(f.missed, 'was', 'were')} missed.` : '', f.waiting ? `${word(f.waiting, 'is', 'are')} overdue now.` : ''].filter(Boolean).join(' ')
+    : f.sweeps ? `${word(f.sweeps, 'sweep was', 'sweeps were')} done.` : 'No sweeps were done.';
+  const start = site.countedFrom && Date.parse(site.countedFrom) > Date.parse(from) + 86400000 ? ` This schedule has been counted from ${day(site.countedFrom)}. Gaps before that aren't shown.` : '';
+  const also = [['What belongs here', known ? `${plural(known.devices, 'device')}, agreed ${day(known.approvedAt)}.${known.reviewDue ? known.reviewOverdue ? ` <b>Should have been looked at again by ${day(known.reviewDue)}.</b>` : ` Look at it again by ${day(known.reviewDue)}.` : ''}` : 'Not agreed yet'],
+    ['Last professional sweep', professional ? `${theDay(professional.happened_on)}. ${esc(professional.body)}` : 'None on record here'], ['Cases still open here', openCases ? n(openCases) : 'None'], ...actions.map(a => ['Still to do', `${esc(a.body)} Raised ${theDay(a.happened_on)}.`])];
+  return `<div class="rpt logbook"><div class="rhead"><div>${brand.logo ? `<img alt="" src="${esc(brand.logo)}">` : ''}<h1>${esc(siteName(site))}</h1><div class="soft">Sweep logbook, ${theDay(from)} to ${theDay(to)}</div></div><div class="soft right">${esc(brand.displayName || me.org.name)}<br>${site.interval && planned ? `Due every ${site.interval === 1 ? 'day' : `${n(site.interval)} days`}` : 'No set schedule'}</div></div>
+    <p class="answer">${answer}</p>${start || !f.due && planned && !site.interval ? `<p class="fine">${start || "This place has no schedule, so the logbook can't say whether any sweeps were missed."}</p>` : ''}
+    ${keptSince ? `<p class="fine">Sweeps from before ${day(keptSince)} have been deleted because of their age. Due dates and entries added by hand are still here.</p>` : ''}
+    <h2>What happened, newest first</h2><table><thead><tr><th>Date</th><th>What happened</th><th>Result</th></tr></thead><tbody>${rows.length ? rows.map(r => `<tr>${line(r).map(x => `<td>${x}</td>`).join('')}</tr>`).join('') : '<tr><td colspan="3">Nothing on record for these dates.</td></tr>'}</tbody></table>
+    <h2>Also on record</h2><table><tbody>${also.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>
+    <p class="fine cant"><b>What this can't tell you.</b> ${LIMITS}</p>
+    ${review ? `<p class="lede"><b>Reviewed by:</b> ${esc(review.added_name)}, ${day(review.created_at)}, for ${theDay(review.covers_from)} to ${theDay(review.covers_to)}.${review.body ? ` ${esc(review.body)}` : ''}${review.changed ? ' <b>The figures for those dates have changed since.</b> A sweep arrived late, was moved, or an overdue one was dealt with.' : ''}</p>` : '<p class="lede"><b>Reviewed by:</b> nobody yet.</p>'}
+    <footer>Made ${when(new Date().toISOString())} with ValeScan Enterprise from Vale Strategic. Sweeps are written down as they arrive. Entries added by hand can't be edited afterwards, only withdrawn, and a withdrawn one stays on show. This logbook never says who swept or who didn't.</footer></div>`;
+}
+async function openLogbook(s) {
+  const dates = key => { const [a, b] = periodDates(key); return { key, from: isoDay(a), to: isoDay(b) }; };
+  const draw = async () => {
+    if (logPeriod.key !== 'custom') logPeriod = dates(logPeriod.key);
+    const { from, to } = logPeriod, log = await api('logbook', { siteId: s.id, from, to }), paper = logbookHtml(log, { from, to });
+    const mine = log.entries.filter(e => !e.withdrawn_at);
+    $('siteBody').innerHTML = `<div class="dhead"><div><h2 class="t">Sweep logbook</h2><p class="muted">${esc(siteName(s))}</p></div>${closeBtn}</div>
+      <div class="chips">${[['30', '30 days'], ['90', '90 days'], ['quarter', 'Last quarter'], ['365', '12 months'], ['custom', 'Choose dates']].map(([k, l]) => `<button data-lp="${k}" class="${k === logPeriod.key ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <div class="row ${logPeriod.key === 'custom' ? '' : 'hidden'}" id="lgDates" style="margin-top:10px"><input type="date" id="lgFrom" value="${from}" aria-label="From" style="width:auto"><span class="muted">to</span><input type="date" id="lgTo" value="${to}" aria-label="To" style="width:auto"><button class="small" id="lgShow">Show</button></div>
+      <div class="row" style="margin-top:12px"><button id="lgPrint">Print or save as PDF</button></div><p class="msg" id="lgMsg"></p>
+      <div class="paper">${paper}</div>
+      ${canAct() ? `<details class="more"><summary>Add something to this logbook</summary><p class="muted small">It can't be edited once it's added, so an auditor can trust it. Say what happened, not who.</p>
+        <div class="grid"><div><label for="lgKind">What is it?</label><select id="lgKind"><option value="professional">A professional sweep</option><option value="action">Something to put right</option><option value="note">A note</option></select></div><div><label for="lgDay">When did it happen?</label><input type="date" id="lgDay" max="${isoDay(new Date())}" value="${isoDay(new Date())}"></div></div>
+        <label for="lgText">What happened</label><textarea id="lgText" maxlength="500" placeholder="Full sweep by our contractor. Nothing found. Report kept by the Head of Security."></textarea><div class="row" style="margin-top:12px"><button id="lgAdd">Add to the logbook</button></div></details>
+      ${mine.length ? `<details class="more"><summary>Entries added by hand (${n(mine.length)})</summary>${mine.map(e => `<div class="caserow"><div><b>${LOGKIND[e.kind]}</b><small>${esc(e.kind === 'review' ? `${e.added_name}, ${day(e.created_at)}` : e.body)}</small></div>${e.kind === 'action' && !e.done_at ? `<button class="small" data-ldone="${esc(e.id)}">Mark as done</button>` : ''}<button class="ghost small" data-lout="${esc(e.id)}">Added by mistake</button></div>`).join('')}</details>` : ''}
+      <details class="more"><summary>Sign to say you've reviewed it</summary><p class="muted small">Read it through first. Your name, today's date and these figures go on the logbook. If the figures change later, it says so.</p>
+        <div class="grid"><div><label for="lgName">Your name or job title</label><input id="lgName" maxlength="80" value="${esc(me.me.name ?? '')}" placeholder="Head of Security"></div><div><label for="lgNote">Anything to add? (optional)</label><input id="lgNote" maxlength="500"></div></div><div class="row" style="margin-top:12px"><button id="lgReview">I've reviewed this</button></div></details>` : ''}`;
+    if (!$('siteDialog').open) $('siteDialog').showModal();
+    const act = (btn, fn) => guarded(btn, fn, $('lgMsg'));
+    on('[data-lp]', 'click', b => { if (b.dataset.lp === 'custom') { $('lgDates').classList.remove('hidden'); $('lgFrom').focus(); return; } const was = logPeriod; act(b, async () => { logPeriod = { key: b.dataset.lp }; try { await draw(); } catch (e) { logPeriod = was; throw e; } }); }, $('siteBody'));
+    $('lgShow').onclick = () => act($('lgShow'), async () => { const was = logPeriod; logPeriod = { key: 'custom', from: $('lgFrom').value, to: $('lgTo').value }; try { await draw(); } catch (e) { logPeriod = was; throw e; } });
+    $('lgPrint').onclick = () => printDoc(paper);
+    if (!canAct()) return;
+    $('lgAdd').onclick = () => act($('lgAdd'), async () => { await api('addLogEntry', { siteId: s.id, kind: $('lgKind').value, happenedOn: $('lgDay').value, text: $('lgText').value }); await draw(); show('Added to the logbook.', true); });
+    $('lgReview').onclick = () => act($('lgReview'), async () => { await api('reviewLog', { siteId: s.id, from, to, name: $('lgName').value, text: $('lgNote').value }); await draw(); show('Your review is on the logbook.', true); });
+    on('[data-ldone]', 'click', b => act(b, async () => { const a = await ask({ title: 'Mark as done', input: 'What was done? (optional)', actions: [['ok', 'Mark as done']] }); if (a) { await api('actLogEntry', { entryId: b.dataset.ldone, op: 'done', note: a.value }); await draw(); } }), $('siteBody'));
+    on('[data-lout]', 'click', b => act(b, async () => { const a = await ask({ title: 'Withdraw this entry?', body: 'It stays on the logbook, crossed out, with your reason.', input: 'Why?', actions: [['ok', 'Withdraw it']] }); if (a) { await api('actLogEntry', { entryId: b.dataset.lout, op: 'withdraw', note: a.value }); await draw(); } }), $('siteBody'));
+  };
+  await draw();
+}
 
 // ---------------------------------------------------------------- map
 // Drawn here from geo.json (coastlines and towns), so no map company ever sees which places are looked at.
@@ -1414,14 +1652,14 @@ async function watch() {
 // ---------------------------------------------------------------- people
 async function people() {
   ({ members: team } = await api('listMembers'));
-  const scopeText = m => [m.regions.length && `regions: ${m.regions.join(', ')}`, m.departments.length && `departments: ${m.departments.join(', ')}`,
+  const scopeText = m => [m.regions.length && `Regions: ${m.regions.join(', ')}`, m.departments.length && `Departments: ${m.departments.join(', ')}`,
     m.siteIds.length && `${m.siteIds.length} place${m.siteIds.length === 1 ? '' : 's'}`].filter(Boolean).join(', ') || 'Whole organisation';
   $('tab-people').innerHTML = `<div class="card scroll"><table><thead><tr><th>Name</th><th>Role</th><th>Looks after</th><th>Status</th><th></th></tr></thead><tbody>
     ${team.map(m => `<tr><td><b>${esc(m.name ?? m.email)}</b><br><small class="muted">${esc(m.email)}</small></td>
       <td>${isOwner() ? `<select data-role="${esc(m.id)}" style="width:auto" aria-label="Role">${['owner', 'manager', 'viewer'].map(r => `<option value="${r}" ${m.role === r ? 'selected' : ''}>${cap(r)}</option>`).join('')}</select>` : cap(m.role)}</td>
       <td class="small">${esc(scopeText(m))}</td><td>${pill({ active: 'active', invited: 'medium', disabled: '' }[m.status] ?? '', { active: 'Active', invited: 'Invited', disabled: 'No access' }[m.status])}</td>
       <td>${isOwner() ? `<div class="row" style="justify-content:flex-end">${m.status === 'invited' ? `<button class="ghost small" data-resend="${esc(m.id)}">Resend invite</button>` : ''}
-        <button class="ghost small" data-toggle="${esc(m.id)}" data-to="${m.status === 'disabled' ? 'active' : 'disabled'}">${m.status === 'disabled' ? 'Give access back' : 'Remove access'}</button></div>` : ''}</td></tr>`).join('')}</tbody></table></div>
+        ${has('routing') && m.status !== 'disabled' ? `<button class="ghost small" data-area="${esc(m.id)}">Change area</button>` : ''}<button class="ghost small" data-toggle="${esc(m.id)}" data-to="${m.status === 'disabled' ? 'active' : 'disabled'}">${m.status === 'disabled' ? 'Give access back' : 'Remove access'}</button></div>` : ''}</td></tr>`).join('')}</tbody></table></div>
     <div class="wide">${isOwner() ? `<div class="card"><h2>Invite someone</h2><div class="grid">
       <div><label for="pEmail">Work email</label><input id="pEmail" type="email"></div><div><label for="pName">Name</label><input id="pName"></div>
       <div><label for="pRole">Role</label><select id="pRole"><option value="manager">Manager</option><option value="viewer">Viewer</option><option value="owner">Owner</option></select></div>
@@ -1429,20 +1667,43 @@ async function people() {
       <div><label for="pDepts">Departments (optional)</label><input id="pDepts" placeholder="Logistics"></div>` : ''}</div>
       <p class="muted small" style="margin:12px 0">${has('routing') ? 'Leave regions and departments empty for the whole organisation. Cases go to the most specific manager for each place.' : 'All cases go to the owners. Sending cases to regional managers comes with the Enterprise tier.'}</p>
       <button id="pInvite">Send invite</button></div>` : ''}
-      <div class="card"><h2>What each role can do</h2><p><b>Owners</b> <span class="muted">run everything, including people and settings.</span></p><p style="margin-top:8px"><b>Managers</b> <span class="muted">handle cases, places, known devices and baselines${has('routing') ? ' for their area' : ''}.</span></p><p style="margin-top:8px"><b>Viewers</b> <span class="muted">can look but not change anything.</span></p></div></div>`;
+      <div class="card"><h2>What each role can do</h2><p><b>Owners</b> <span class="muted">run everything, including people and settings.</span></p><p style="margin-top:8px"><b>Managers</b> <span class="muted">handle cases, places, known devices and what belongs in each room${has('routing') ? ' for their area' : ''}.</span></p><p style="margin-top:8px"><b>Viewers</b> <span class="muted">can look but not change anything.</span></p></div></div>`;
   if ($('pInvite')) $('pInvite').onclick = () => guarded($('pInvite'), async () => {
-    await api('inviteMember', { email: $('pEmail').value, name: $('pName').value, role: $('pRole').value, regions: $('pRegions')?.value, departments: $('pDepts')?.value });
-    show('Invite sent.', true); await people();
+    if (!await areasOk($('pRegions')?.value, $('pDepts')?.value)) return;
+    const { sent } = await api('inviteMember', { email: $('pEmail').value, name: $('pName').value, role: $('pRole').value, regions: $('pRegions')?.value, departments: $('pDepts')?.value });
+    await people(); if (sent === false) show("They're on the list, but the invite email didn't go. Use Resend invite to try again."); else show('Invite sent.', true);
   });
   on('[data-resend]', 'click', b => guarded(b, async () => { await api('resendInvite', { memberId: b.dataset.resend }); show('Invite re-sent.', true); }), $('tab-people'));
+  on('[data-area]', 'click', b => editArea(team.find(m => m.id === b.dataset.area)), $('tab-people'));
   on('[data-role]', 'change', s => guarded(null, async () => { try { await api('updateMember', { memberId: s.dataset.role, role: s.value }); show('Role changed.', true); } finally { await people(); } }), $('tab-people'));
   on('[data-toggle]', 'click', b => guarded(b, async () => {
     if (b.dataset.to === 'disabled' && !await ask({ title: 'Remove their access?', body: "They won't be able to sign in here. You can give access back later.", actions: [['ok', 'Remove access', 'danger']] })) return;
     await api('updateMember', { memberId: b.dataset.toggle, status: b.dataset.to }); await people();
   }), $('tab-people'));
 }
+/** A region or department no place uses would leave someone looking after nothing, without anyone noticing. Ask first. */
+async function areasOk(regions, departments) {
+  const known = k => new Set(sites.map(s => s[k]?.trim().toLowerCase()).filter(Boolean)), split = t => (t ?? '').split(',').map(x => x.trim()).filter(Boolean);
+  const odd = [...split(regions).filter(x => !known('region').has(x.toLowerCase())), ...split(departments).filter(x => !known('department').has(x.toLowerCase()))];
+  return !odd.length || !!await ask({ title: 'No places there yet', body: `None of your places are under ${odd.join(', ')}. Save it anyway?`, actions: [['ok', 'Save anyway']] });
+}
+function editArea(m) {
+  $('siteBody').innerHTML = `<div class="dhead"><h2 class="t">What ${esc(m.name ?? m.email)} looks after</h2>${closeBtn}</div>
+    <p class="muted">Use the same names as on your places, with commas between them. Leave both empty for the whole organisation.</p>
+    <label for="arRegions">Regions</label><input id="arRegions" value="${esc(m.regions.join(', '))}"><label for="arDepts">Departments</label><input id="arDepts" value="${esc(m.departments.join(', '))}">
+    ${m.siteIds.length ? `<p class="muted small" style="margin-top:10px">They also look after ${plural(m.siteIds.length, 'place')} chosen one by one. That stays as it is.</p>` : ''}
+    <div class="row" style="margin-top:16px"><button id="arSave">Save</button></div><p class="msg" id="sMsg" style="margin-top:14px"></p>`;
+  $('siteDialog').showModal();
+  $('arSave').onclick = () => guarded($('arSave'), async () => {
+    const regions = $('arRegions').value, departments = $('arDepts').value;
+    if (!await areasOk(regions, departments)) return;
+    await api('updateMember', { memberId: m.id, regions, departments }); $('siteDialog').close(); await people(); show('Saved.', true);
+  }, $('sMsg'));
+}
 // ---------------------------------------------------------------- Site Alerts
 const EVENT = { drone: 'Possible drone', gnss: 'GPS jamming / interference', cell2g: 'Drop to 2G (possible fake mast)', unknown_device: 'Unknown device at 2+ stops' };
+// What the app can pick up today. Older records of the other kinds still show properly.
+const HEARD = ['drone'];
 const ASTATUS = { open: ['Open', 'high'], acknowledged: ['Being dealt with', 'medium'], known: ['Known', ''], closed: ['Closed', 'closed'] };
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 async function alerts() {
@@ -1452,7 +1713,7 @@ async function alerts() {
   const name = id => sites.find(s => s.id === id)?.name ?? '–';
   const ready = sites.filter(s => s.geofence_lat !== null && s.geofence_lat !== undefined && (s.alert_types ?? []).length);
   $('tab-alerts').innerHTML = `
-    ${st.site_alerts_enabled ? '' : `<div class="card"><h2>Site Alerts are off</h2><p class="muted" style="max-width:80ch">When on, a phone that's inside one of your sites and picks up a drone or GPS jamming shares one small event, and everyone who has joined that site gets one alert. Staff opt in per site on their phone and can pause sharing at any time. Their location is never sent: the phone checks it's inside the site itself.</p>
+    ${st.site_alerts_enabled ? '' : `<div class="card"><h2>Site Alerts are off</h2><p class="muted" style="max-width:80ch">When on, a phone that's inside one of your sites and picks up a drone shares one small event, and everyone who has joined that site can see one alert in the app. Phones listen only during a sweep, or while the Site Alerts screen is open. They can't hear drones that don't broadcast an ID, and they don't buzz for alerts yet. Staff opt in per site on their phone and can pause sharing at any time. Their location is never sent: the phone checks it's inside the site itself.</p>
       ${isOwner() ? '<button id="saEnable" style="margin-top:14px">Switch on Site Alerts</button>' : '<p class="muted small">An owner can switch this on.</p>'}</div>`}
     <div class="card"><div class="row" style="justify-content:space-between"><h2>Last 30 days</h2>
       <div class="row"><select id="saStatus" style="width:auto" aria-label="Status"><option value="">All</option>${Object.entries(ASTATUS).map(([k, [l]]) => `<option value="${k}" ${filter === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
@@ -1470,7 +1731,7 @@ async function alerts() {
         <div class="grid"><div><label>Latitude</label><input id="saLat" placeholder="52.9225"></div><div><label>Longitude</label><input id="saLon" placeholder="-1.4746"></div>
           <div><label>Radius (metres)</label><input id="saRad" type="number" min="30" max="5000" value="250"></div></div>
         <p class="muted small">Tip: right-click the building in Google Maps or OpenStreetMap to copy its position. Keep the radius to the site itself so people aren't sharing from the car park next door.</p>
-        <label>Alert on</label>${Object.entries(EVENT).map(([k, l]) => `<label class="small"><input type="checkbox" class="saType" value="${k}"> ${esc(l)}</label>`).join('')}
+        <label>Alert on</label>${Object.entries(EVENT).filter(([k]) => HEARD.includes(k)).map(([k, l]) => `<label class="small"><input type="checkbox" class="saType" value="${k}"> ${esc(l)}</label>`).join('')}
         <label>Working hours (leave days empty for all hours)</label><div class="row">${DAYS.map((d, i) => `<label class="small"><input type="checkbox" class="saDay" value="${i + 1}"> ${d}</label>`).join('')}</div>
         <div class="row"><input id="saFrom" placeholder="07:00" style="width:90px"> to <input id="saTo" placeholder="19:00" style="width:90px"></div>
         ${canAct() ? '<div class="row" style="margin-top:10px"><button id="saSave">Save site</button><button id="saOff" class="ghost">Turn off for this site</button></div>' : ''}
@@ -1478,7 +1739,7 @@ async function alerts() {
       <div class="card"><h2>Known items</h2><p class="muted small">Your own drones, contractors and kit. Matching events are kept but don't alert anyone. "Known" on an alert adds one for 12 hours.</p>
         ${known.length ? `<table><tbody>${known.map(k => `<tr><td>${esc(k.label)}<div class="muted small">${esc(EVENT[k.type] ?? k.type)}, ${esc(k.match_key)}${k.site_id ? `, ${esc(name(k.site_id))}` : ', all sites'}${k.until ? `, until ${esc(when(k.until))}` : ''}</div></td>
           <td>${canAct() ? `<button class="ghost small" data-known="${esc(k.id)}">Remove</button>` : ''}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">None yet.</p>'}
-        ${canAct() ? `<label>Label</label><input id="kLabel" placeholder="Roof survey contractor (DJI)"><div class="grid"><div><label>Kind</label><select id="kType">${Object.entries(EVENT).map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('')}</select></div>
+        ${canAct() ? `<label>Label</label><input id="kLabel" placeholder="Roof survey contractor (DJI)"><div class="grid"><div><label>Kind</label><select id="kType">${Object.entries(EVENT).filter(([k]) => HEARD.includes(k)).map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('')}</select></div>
           <div><label>Match</label><input id="kKey" placeholder="drone:dji"></div><div><label>For (days, blank = always)</label><input id="kDays" type="number" min="1"></div></div>
           <button id="kAdd" style="margin-top:8px">Add</button>` : ''}</div>
     </div>`;
@@ -1502,7 +1763,7 @@ async function alerts() {
   const fill = async () => {
     const s = sites.find(x => x.id === $('saSite').value); if (!s) return;
     $('saLat').value = s.geofence_lat ?? ''; $('saLon').value = s.geofence_lon ?? ''; $('saRad').value = s.geofence_radius_m ?? 250;
-    const types = s.geofence_lat != null ? s.alert_types ?? [] : ['drone', 'gnss'];
+    const types = s.geofence_lat != null ? s.alert_types ?? [] : HEARD;
     document.querySelectorAll('.saType').forEach(c => { c.checked = types.includes(c.value); });
     const h = s.alert_hours; document.querySelectorAll('.saDay').forEach(c => { c.checked = !!h && h.days.includes(Number(c.value)); });
     $('saFrom').value = h?.from ?? ''; $('saTo').value = h?.to ?? '';
@@ -1537,10 +1798,11 @@ async function settings() {
       ${has('valeSweep') ? row('Tell Vale Strategic if a case is still waiting', 'Only after the owners have been told and nobody has picked it up.', toggle('stVale', s.escalate_to_vale, 'Tell Vale Strategic if a case is still waiting')) : ''}</div>
     <div class="card"><h2>Summary emails</h2>
       ${row('Summary to managers', 'Sweeps with nothing flagged never email anyone.', `<select id="stDigest" ${has('digests') ? off : 'disabled'} aria-label="Summary to managers">${['off', 'daily', 'weekly'].map(v => `<option value="${v}" ${s.digest === v ? 'selected' : ''}>${cap(v)}</option>`).join('')}</select>`)}
-      ${row('Monday email to owners', "Last week's sweeps, how many had nothing flagged, and cases.", toggle('stWeekly', s.weekly_summary !== false, 'Monday email to owners'))}</div>
+      ${row('Monday email to owners', "Last week's sweeps, how many had nothing flagged, and cases.", toggle('stWeekly', s.weekly_summary !== false, 'Monday email to owners'))}
+      ${row('Tell owners when the monthly report is ready', `On the 1st. They check it, sign it and send it on. Nobody else gets it.${s.report_retention_days < 32 ? ' It needs sweep records to be kept for at least 32 days.' : ''}`, toggle('stMonthly', s.monthly_report !== false, 'Tell owners when the monthly report is ready'))}</div>
     <div class="card"><h2>Records${has('siteAlerts') ? ' and Site Alerts' : ''}</h2>
       ${row('Keep sweep records for', 'Records linked to an open case are kept until it closes.', `<input id="stKeep" type="number" min="30" max="2555" value="${esc(s.report_retention_days)}" ${off} aria-label="Days to keep sweep records"><span>days</span>`)}
-      ${has('siteAlerts') ? row('Site Alerts', 'Drones and GPS jamming at your sites. Staff opt in on their own phones.', toggle('stSite', s.site_alerts_enabled, 'Site Alerts')) + row('Keep Site Alert events for', '', `<input id="stSiteKeep" type="number" min="1" max="365" value="${esc(s.site_event_retention_days ?? 30)}" ${off} aria-label="Days to keep Site Alert events"><span>days</span>`) : ''}</div>
+      ${has('siteAlerts') ? row('Site Alerts', 'Drones heard near your sites. Staff opt in on their own phones.', toggle('stSite', s.site_alerts_enabled, 'Site Alerts')) + row('Keep Site Alert events for', '', `<input id="stSiteKeep" type="number" min="1" max="365" value="${esc(s.site_event_retention_days ?? 30)}" ${off} aria-label="Days to keep Site Alert events"><span>days</span>`) : ''}</div>
     <div class="card"><h2>For your IT team</h2>${row('Show device IDs', 'Adds the technical ID under each device. Only changes this browser.', `<span class="sw"><input type="checkbox" id="stTech" ${techy ? 'checked' : ''} aria-label="Show device IDs"><i></i></span>`)}</div>
     ${isOwner() ? '<div class="row" style="margin:0 0 28px"><button id="stSave">Save settings</button></div>' : ''}
     <div class="two">
@@ -1551,12 +1813,12 @@ async function settings() {
       <div class="card"><h2>Teams, for usage figures only</h2><p class="muted small">Optional. Staff pick their team in the app, and the Overview shows how many phones in each team are in use. Teams under 5 phones are grouped so no one person can be picked out.</p>
         ${isOwner() ? `<label for="tmList">One team per line, up to 50</label><textarea id="tmList" rows="7" placeholder="Security&#10;Facilities&#10;Executive office">${esc((s.teams ?? []).join('\n'))}</textarea><div class="row" style="margin-top:14px"><button id="tmSave">Save teams</button></div>`
           : `<p style="margin-top:10px">${(s.teams ?? []).map(esc).join(', ') || '<span class="muted">None set.</span>'}</p>`}</div></div>
-    <div class="card"><h2>Privacy</h2><p style="max-width:90ch">ValeScan Enterprise protects your people; it doesn't track them. The app sends nothing until someone chooses to send it: a sweep (what was checked, what was flagged, and the site or town they chose), or a tracker warning they want help with. Sweeps never include GPS. Someone flagging a tracker can choose to add where they are, once. Never background location, their route, contacts or messages. Site Alerts (if switched on) share only an event type, time and signal, plus a drone's own broadcast position; the phone checks it's on site itself. Sweeps of someone's home or personal car stay on their phone unless they choose to share them. Before anything is sent, the person sees exactly what will go.</p>
+    <div class="card"><h2>Privacy</h2><p style="max-width:90ch">ValeScan Enterprise protects your people; it doesn't track them. The app sends nothing until someone chooses to send it: a sweep (what was checked, what was flagged, and the site or town they chose), or a tracker warning they want help with. Sweeps never include GPS. Someone flagging a tracker can choose to add where they are, once. Never background location, their route, contacts or messages. A sweep of an office also lists the Wi-Fi networks around it. Site Alerts (if switched on) share only an event type, time and signal, plus a drone's own broadcast position; the phone checks it's on site itself. This portal doesn't show who did a sweep. Someone who asks for help with a tracker is named, so you can ring them. Cases, the logbook and signed reports are kept until your contract ends. Sweeps of someone's home or personal car stay on their phone unless they choose to share them. Before anything is sent, the person sees exactly what will go.</p>
     <p class="small muted" style="margin-top:10px">A DPIA starter and data processing terms are available from Vale Strategic.</p></div>`;
   $('stTech').onchange = () => { const y = $('stTech').checked; document.body.classList.toggle('techy', y); try { if (y) localStorage.setItem('vs.techy', '1'); else localStorage.removeItem('vs.techy'); } catch { /* storage blocked */ } };
   if ($('stSave')) $('stSave').onclick = () => guarded($('stSave'), async () => {
     await api('saveSettings', { slaHours: $('stSla').value, digest: has('digests') ? $('stDigest').value : undefined, urgentEmail: $('stUrgent').checked,
-      retentionDays: $('stKeep').value, escalateToVale: $('stVale')?.checked, weeklySummary: $('stWeekly').checked,
+      retentionDays: $('stKeep').value, escalateToVale: $('stVale')?.checked, weeklySummary: $('stWeekly').checked, monthlyReport: $('stMonthly').checked,
       siteAlertsEnabled: $('stSite')?.checked, siteEventRetentionDays: $('stSiteKeep')?.value }); show('Saved.', true);
   });
   if ($('tmSave')) $('tmSave').onclick = () => guarded($('tmSave'), async () => {
