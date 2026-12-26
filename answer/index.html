@@ -65,7 +65,7 @@ const STEPS = {
   const steps = v.who === 'it' ? (wifi ? STEPS.wifi : STEPS.it(v.lookup)) : v.category.startsWith('tracker') ? STEPS.tracker : STEPS.security;
   const found = new Date(v.found).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
   $('page').innerHTML = `<h1>${v.who === 'it' ? (wifi ? 'Can you check this Wi-Fi?' : 'Is this one of ours?') : 'Can you go and look for this?'}</h1>
-    <p class="muted">A security check at ${esc(v.orgName)} ${wifi ? 'noticed something about the Wi-Fi' : ['physical', 'seal'].includes(v.category) ? 'found something that needs a closer look' : 'found a device nobody recognised'}. Your answer goes straight back to the person who asked.</p>
+    <p class="muted">A security check at ${esc(v.orgName)} ${wifi ? 'noticed something about the Wi-Fi' : v.category === 'physical' ? 'found something that needs a closer look' : 'found a device nobody recognised'}. Your answer goes straight back to the person who asked.</p>
     <div class="what"><b>${esc(v.title)}</b>${v.about ? `<p style="margin-top:8px">${esc(v.about)}</p>` : ''}<dl><div><dt>Where</dt><dd>${esc(v.place ?? 'Not at a listed place. Ask the person who sent this.')}</dd></div><div><dt>First found</dt><dd>${esc(found)}</dd></div>
       ${v.words ? `<div><dt>What they saw</dt><dd>${esc(v.words)}</dd></div>` : ''}${v.lookup && v.who === 'it' ? `<div><dt>${esc(v.lookup.label)}</dt><dd class="id"><code id="look">${esc(v.lookup.value)}</code><button class="copy" id="copy" type="button">Copy</button></dd></div>` : ''}</dl></div>
     <h2>What to check</h2><ol>${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>

@@ -266,9 +266,9 @@ const dueDay = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric'
 const when = iso => iso ? new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '–';
 const ago = iso => { if (!iso) return 'never'; const m = Math.round((Date.now() - Date.parse(iso)) / 60000); return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : m < 2160 ? 'yesterday' : `${Math.round(m / 1440)} days ago`; };
 const n = v => Number(v ?? 0).toLocaleString('en-GB');
-const KIND = { boardroom: 'Boardroom / meeting room', office: 'Office', building: 'Whole building', hotel: 'Hotel', vehicle: 'Vehicle', other: 'Other' };
-const WORKFLOW = { boardroom: 'Boardroom sweep', seal: 'Meeting check', hotel: 'Hotel room', vehicle: 'Vehicle', office: 'Room / office', quick: 'Quick sweep' };
-const CATEGORY = { 'tracker-near': 'Possible tracker close by', tool: 'Hacking tool', camera: 'Camera', microphone: 'Microphone / smart speaker', 'ble-sensing': 'Bluetooth camera or recorder', 'tracker-far': 'Tracker further away', seal: 'Tamper seal', physical: 'Found by eye', 'tracker-travel': 'Flagged by someone travelling', 'wifi-copy': 'Possible copy of your Wi-Fi', 'wifi-open': 'Wi-Fi with weak or no password', 'wifi-shared': "Wi-Fi that's easy to join", 'wifi-new': 'New Wi-Fi network', 'wifi-hotspot': 'Phone hotspot in a secure area' };
+const KIND = { boardroom: 'Boardroom / meeting room', office: 'Office', building: 'Whole building', washroom: 'Washroom / changing room', hotel: 'Hotel', vehicle: 'Vehicle', other: 'Other' };
+const WORKFLOW = { boardroom: 'Boardroom sweep', seal: 'Meeting check', hotel: 'Hotel room', washroom: 'Washroom / changing room', vehicle: 'Vehicle', office: 'Room / office', quick: 'Quick sweep' };
+const CATEGORY = { 'tracker-near': 'Possible tracker close by', tool: 'Hacking tool', camera: 'Camera', microphone: 'Microphone / smart speaker', 'ble-sensing': 'Bluetooth camera or recorder', 'tracker-far': 'Tracker further away', physical: 'Found by eye', 'tracker-travel': 'Flagged by someone travelling', 'wifi-copy': 'Possible copy of your Wi-Fi', 'wifi-open': 'Wi-Fi with weak or no password', 'wifi-shared': "Wi-Fi that's easy to join", 'wifi-new': 'New Wi-Fi network', 'wifi-hotspot': 'Phone hotspot in a secure area' };
 // With no name of its own, one of these looks the same to us as every other: any AirTag, any pair of the same glasses.
 const looksAlike = fp => /^ble:sig:.*\|n-$/.test(fp ?? '');
 /** How many of a look-alike belong in a room. */
@@ -287,6 +287,7 @@ const spill = k => pill(k.overdue ? 'overdue' : k.status, STATUS[k.overdue ? 'ov
 const plural = (c, one, many = `${one}s`) => `${n(c)} ${c === 1 ? one : many}`;
 const PATH = { overview: 'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z', cases: 'M12 9v4M12 17h.01M10.3 4 2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0z', watch: 'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
   devices: 'M5 5h14v10H5zM9 19h6M12 15v4M9 10h.01M12 10h.01M15 10h.01',
+  roomwatch: 'M8 3h8v18H8zM11 18h2M4.5 9a5 5 0 0 0 0 6M19.5 9a5 5 0 0 1 0 6',
   alerts: 'M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z', places: 'M4 21V5l8-2v18M12 8l8 2v11M2 21h20M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2',
   vehicles: 'M3 16v-4l2-5.5A2 2 0 0 1 7 5h10a2 2 0 0 1 2 1.5l2 5.5v4M3 16h18M3 16v3h3v-3M18 16v3h3v-3M4 11h16M7 13.5h.01M17 13.5h.01', allow: 'M9 12l2 2 4-4M12 3l7 2.5V12c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V5.5z', secure: 'M6 11h12v9H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11M12 15v2',
   schedule: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4', sweeps: 'M12 12 18 6M21 12a9 9 0 1 1-3-6.7M12 7a5 5 0 1 0 5 5M12 12h.01', reports: 'M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6', people: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5',
@@ -305,7 +306,6 @@ const GUIDE = {
   camera: { means: 'Something here can send video over the network. It may be a meeting-room camera or a doorbell, or it may be hidden.', do: ['Hold private meetings somewhere else until you know what it is.', 'Ask IT whether it belongs to them.', "If it doesn't, ask local security to look for it."], ask: 'it' },
   microphone: { means: 'Something here can listen. It is often a smart speaker or a conference phone, but nobody has told ValeScan it belongs.', do: ['Hold private conversations somewhere else until you know what it is.', 'Ask IT whether it belongs to them.', "If it doesn't, ask local security to look for it."], ask: 'it' },
   'ble-sensing': { means: 'A small wireless device was found that may be able to record sound or pictures, and nobody has told ValeScan it belongs.', do: ['Hold private conversations somewhere else until you know what it is.', 'Ask IT whether it belongs to them.', "If it doesn't, ask local security to look for it."], ask: 'it' },
-  seal: { means: 'A numbered seal in this room isn\'t as it should be, so whatever it covers may have been opened. It may also be a mistyped number, or a seal replaced after maintenance.', do: ['Ask facilities and IT whether anyone has worked on it.', 'If nobody has, look at what the seal covers before the room is used for anything private.', 'Once you\'re happy, fit a new seal and put its number on the place\'s page.'], ask: 'security' },
   physical: { means: "Someone doing a sweep saw or felt something that didn't look right. It may turn out to be ordinary equipment.", do: ['Hold private conversations somewhere else until you know what it is.', "Leave it where it is. Don't unplug it or open it. Take a photo if it's safe.", 'Ask local security to look at it, and IT whether it belongs to them.'], ask: 'security' },
 };
 // Wi-Fi cases arrive already explained: each line starts with what it is.
@@ -315,7 +315,6 @@ const isTravel = k => k.category === 'tracker-travel';
 const placeName = k => k.site_name ?? (isTravel(k) ? 'While travelling' : 'Away from your listed places');
 const isWifi = k => !!k.category?.startsWith('wifi-');
 const guideFor = k => { if (isWifi(k)) return wifiGuide(k); if (isTravel(k)) return GUIDE['tracker-travel'];
-  if (k.category === 'seal') return { ...GUIDE.seal, means: `${k.detail?.[0] ?? ''} ${GUIDE.seal.means}` };
   if (k.category === 'physical') return { ...GUIDE.physical, means: `${GUIDE.physical.means} ${k.detail?.[0] ? `They wrote: "${k.detail[0]}"` : "They didn't add a description, so ask them what they saw."}` };
   const g = GUIDE[k.category] ?? GUIDE['ble-sensing']; return !k.correlation ? g : { ...g, ask: 'security', do: k.category?.startsWith('tracker') ? g.do : [...g.do.slice(1), TRACKER_DO[2]],
   means: k.correlation === 'following' ? `The same device turned up at more than one of your places at the same time as the same phone. That can mean it's hidden on someone, or in their bag or vehicle. ${k.correlation_likelihood === 'likely' ? "We're fairly sure it's the same device each time." : "It may also be two devices that look alike."}` : "The same device has turned up around several of your people. It may just be a colleague's own, but it's worth checking." }; };
@@ -492,7 +491,8 @@ const MENU = [
   ['More', [['schedule', 'Schedule', "What's due a sweep, and the sweeps you've asked staff to do.", () => has('compliance') || has('tasks')],
     ['sweeps', 'Sweeps', 'Every sweep staff chose to send. Home and personal-car sweeps stay on their phones unless they share them.'],
     ['watch', 'Tracker Watch', 'Devices that keep turning up around your people or places. It might be nothing, but each one is worth a check.', () => has('correlation')],
-    ['alerts', 'Site Alerts', 'Drones picked up by phones at your sites, while someone is listening or sweeping. Staff opt in per site and can pause at any time.', () => has('siteAlerts')],
+    ['alerts', 'Site Alerts', 'Drones and signal problems picked up by phones at your sites, while someone is listening. Staff opt in per site and can pause at any time.', () => has('siteAlerts')],
+    ['roomwatch', 'Room Watch', 'A spare Android phone, left plugged in, that listens in a room for recorders, camera glasses, Bluetooth cameras and trackers. Beta.', () => has('roomWatch')],
     ['secure', 'Secure areas', 'Rooms where no unapproved smart device should be. This page shows types and counts, never whose device it was.', () => has('secureAreas')]]],
   ['Manage', [['people', 'People', "Who can sign in here. Staff who only use the app don't need a login."], ['settings', 'Settings', 'Alerts, emails, how long records are kept, and your branding.']]],
 ];
@@ -556,7 +556,7 @@ async function go(tab, push = true) {
   if (!page) { page = Object.assign(document.createElement('section'), { id: `tab-${tab}`, innerHTML: '<div class="loading"></div>' }); $('pages').append(page); }
   for (const s of $('pages').children) s.classList.toggle('hidden', s !== page);
   if (moved) scrollTo({ top: 0 });
-  try { await ({ overview, cases, places, vehicles, devices, secure, schedule, sweeps, reports, watch, map, alerts, people, settings })[tab](); }
+  try { await ({ overview, cases, places, vehicles, devices, secure, schedule, sweeps, reports, watch, map, alerts, roomwatch: roomWatch, people, settings })[tab](); }
   catch (e) { page.querySelector('.loading')?.remove(); show(e.message); }
 }
 /** Page buttons, top right. Ignored if they've already moved to another page. */
@@ -809,7 +809,7 @@ async function openCase(caseId) {
   const k = d.case, asks = d.asks ?? [], g = guideFor(k);
   const act = canAct() && k.status !== 'closed';
   const note = t => esc((t ?? '').replace(/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/g, x => d.team.find(m => m.id === x)?.name ?? 'someone').replace(/^[a-z-]+(?=:|$)/, x => OUTCOME[x] ?? x));
-  const DID = { photo_added: 'Photo added', photo_removed: 'Photo removed', opened: 'Found', acknowledge: 'Took it on', acknowledged: 'Took it on', investigate: 'Started looking into it', investigating: 'Started looking into it', assign: 'Handed over', assigned: 'Handed over', close: 'Closed', closed: 'Closed', reopen: 'Reopened', note: 'Note', asked: 'Asked for help', answered: 'Answered', escalated: 'Reminder sent', correlated: 'Seen in more than one place', vale_sweep_requested: 'Asked Vale Strategic', sweep_requested: 'Asked Vale Strategic', flagged_again: 'Flagged again by the same person', location_removed: 'They removed where they were', handled: 'Device handled', file_details: 'Case file details', file_made: 'Case file printed' };
+  const DID = { photo_added: 'Photo added', photo_removed: 'Photo removed', opened: 'Found', acknowledge: 'Took it on', acknowledged: 'Took it on', investigate: 'Started looking into it', investigating: 'Started looking into it', assign: 'Handed over', assigned: 'Handed over', close: 'Closed', closed: 'Closed', reopen: 'Reopened', note: 'Note', asked: 'Asked for help', answered: 'Answered', escalated: 'Reminder sent', correlated: 'Seen in more than one place', vale_sweep_requested: 'Asked Vale Strategic', sweep_requested: 'Asked Vale Strategic', flagged_again: 'Flagged again by the same person', heard_again: 'Heard again by Room Watch', location_removed: 'They removed where they were', handled: 'Device handled', file_details: 'Case file details', file_made: 'Case file printed' };
   const reply = asks.find(a => a.answered_at), waiting = asks.find(a => !a.answered_at && Date.parse(a.expires_at) > Date.now() && (!reply || a.created_at > reply.answered_at));
   const other = reply?.who === 'it' ? 'security' : 'it';
   const askBtn = (who, main) => `<button class="${main ? '' : 'ghost'}" data-ask="${who}">Ask ${who === 'it' ? 'IT' : 'local security'}</button>`;
@@ -861,7 +861,7 @@ async function openCase(caseId) {
   const refresh = async () => { await openCase(caseId); await refreshCases(); if (['cases', 'overview', 'watch', 'map'].includes(current)) await go(current, false); };
   if ($('kitEverywhere') && (me.me.scoped || !k.site_id)) $('kitEverywhere').closest('label').remove(); // only for people who look after everywhere, and a case with a place
   const chosen = () => body.querySelector('[name=outcome]:checked')?.value;
-  const picked = () => { $('closeBox').classList.toggle('hidden', !chosen()); $('kitBox').classList.toggle('hidden', chosen() !== 'company-kit' || k.kind === 'physical'); };
+  const picked = () => { $('closeBox').classList.toggle('hidden', !chosen()); $('kitBox').classList.toggle('hidden', chosen() !== 'company-kit' || k.category === 'physical'); };
   on('[name=outcome]', 'change', picked, body);
   on('[data-pick]', 'click', b => { body.querySelector(`[name=outcome][value=${b.dataset.pick}]`).checked = true; picked(); $('closeBox').scrollIntoView({ block: 'center', behavior: 'smooth' }); }, body);
   on('[data-op]', 'click', b => guarded(b, async () => {
@@ -907,10 +907,10 @@ async function shrinkPhoto(f) {
   } finally { URL.revokeObjectURL(url); }
 }
 const DIDFILE = { photo_added: 'Photo added', photo_removed: 'Photo removed', opened: 'Found, and a case was opened', acknowledge: 'Took the case on', acknowledged: 'Took the case on', investigate: 'Started looking into it', investigating: 'Started looking into it', assign: 'Case handed over', assigned: 'Case handed over', close: 'Case closed', closed: 'Case closed', reopen: 'Case opened again',
-  note: 'Note', asked: 'Asked for help', answered: 'Answered', escalated: 'Reminder sent, as nobody had picked it up', correlated: 'Seen in more than one place', vale_sweep_requested: 'Professional sweep asked for', sweep_requested: 'Professional sweep asked for', flagged_again: 'Flagged again by the same person', location_removed: 'The person removed where they were', handled: 'Device handled' };
+  note: 'Note', asked: 'Asked for help', answered: 'Answered', escalated: 'Reminder sent, as nobody had picked it up', correlated: 'Seen in more than one place', vale_sweep_requested: 'Professional sweep asked for', sweep_requested: 'Professional sweep asked for', flagged_again: 'Flagged again by the same person', heard_again: 'Heard again by Room Watch', location_removed: 'The person removed where they were', handled: 'Device handled' };
 /** The case on paper. Facts first, then the order of events, then what isn't known. */
 function caseFileHtml({ ref, case: k, site, brand, timeline, sweeps, moreSweeps, before, flags, pictures: shots = [] }, { names, personal, photos }) {
-  const travel = isTravel(k), seen = k.kind === 'physical', closed = k.status === 'closed', wifi = isWifi(k), ours = wifi || ['company-kit', 'personal-device', 'not-found', 'false-alarm'].includes(k.outcome);
+  const travel = isTravel(k), seen = k.category === 'physical', closed = k.status === 'closed', wifi = isWifi(k), ours = wifi || ['company-kit', 'personal-device', 'not-found', 'false-alarm'].includes(k.outcome);
   const where = site ? `${siteName(site)}${site.town ? `, ${site.town}` : ''}` : travel ? 'while travelling' : 'away from the listed places';
   const facts = `${travel ? 'A member of staff flagged this while travelling' : seen ? `A member of staff found this by eye at ${esc(where)}` : `A phone sweep picked this up ${site ? `at ${esc(where)}` : where}`} on ${day(k.opened_at)}. ${closed ? `The case was closed on ${day(k.closed_at)}: ${esc((OUTCOME[k.outcome] ?? 'closed').toLowerCase())}.` : 'The case is still open.'}`;
   const by = e => e.by === 'system' ? 'ValeScan' : names ? cap(e.by) : /\(IT\)$/.test(e.by) ? 'IT' : /\(Local security\)$/.test(e.by) ? 'Local security' : 'A manager';
@@ -1011,18 +1011,13 @@ function editSite(s, kind = 'boardroom') {
         <p class="muted small">Known devices listed for everywhere won't count here.</p></div>` : ''}
       <div id="vehBox"><label>Registration</label><input id="sReg" value="${esc(s?.vehicle_reg ?? '')}"><label>Vehicle type</label>
         <select id="sVType">${['fleet', 'pool', 'personal'].map(t => `<option value="${t}" ${s?.vehicle_type === t ? 'selected' : ''}>${VTYPE[t]}</option>`).join('')}</select></div></div>
-    <details class="more" ${s?.room_photos || s?.seals?.length ? 'open' : ''}><summary>Extra checks for this place (optional)</summary>
-      <label class="keep" id="roomBox"><input id="sRoom" type="checkbox" ${s?.room_photos ? 'checked' : ''}><span>Ask for a photo from the doorway<small>You can compare each photo with the one from the sweep before and see what has changed. Ask staff to leave people, screens and whiteboards out of it.</small></span></label>
-      <label for="sSeals" style="margin-top:14px">Numbered tamper seals, one to a line: where it is, then a comma, then its number</label><textarea id="sSeals" rows="4" placeholder="Ceiling panel by the window, 004512&#10;Floor socket under the table, 004513">${esc((s?.seals ?? []).map(x => `${x.where}, ${x.number}`).join('\n'))}</textarea>
-      <p class="muted small">Staff see where each seal is, but not the number it should show. We tell you if one is missing, damaged or different. A seal can show that something was opened. It can't prove that nothing was, because a careful person can sometimes lift and replace one.</p></details>
     <div class="row" style="margin-top:14px"><button id="sSave">Save</button><button class="ghost" id="sCancel">Cancel</button>${s ? '<button class="danger" id="sArchive" style="margin-left:auto">Remove</button>' : ''}</div>
     <p class="msg" id="sMsg"></p>`;
-  const veh = () => { $('vehBox').classList.toggle('hidden', $('sKind').value !== 'vehicle'); $('roomBox').classList.toggle('hidden', !['boardroom', 'office', 'building', 'hotel', 'other'].includes($('sKind').value)); }; $('sKind').onchange = veh; veh();
+  const veh = () => $('vehBox').classList.toggle('hidden', $('sKind').value !== 'vehicle'); $('sKind').onchange = veh; veh();
   $('siteDialog').showModal();
   $('sCancel').onclick = () => $('siteDialog').close();
   $('sSave').onclick = () => guarded($('sSave'), async () => {
-    const seals = $('sSeals').value.split(/\r?\n/).filter(l => l.trim()).map(l => { const at = l.lastIndexOf(','); if (at < 1) throw new Error(`Put a comma between where the seal is and its number: "${l.trim()}"`); return { where: l.slice(0, at).trim(), number: l.slice(at + 1).trim() }; });
-    const saved = await api('saveSite', { roomPhotos: $('sRoom').checked, seals, siteId: s?.id, name: $('sName').value, kind: $('sKind').value, town: $('sTown').value, region: $('sRegion')?.value, department: $('sDept')?.value,
+    const saved = await api('saveSite', { siteId: s?.id, name: $('sName').value, kind: $('sKind').value, town: $('sTown').value, region: $('sRegion')?.value, department: $('sDept')?.value,
       responderId: $('sResp')?.value || null, sweepIntervalDays: $('sEvery')?.value || null, vehicleReg: $('sReg').value, vehicleType: $('sVType').value, secureMode: $('sSecure')?.value });
     $('siteDialog').close(); await reloadPlaces(); if ($('placeDialog').open) await openPlace(saved.site.id); show('Saved.', true);
     const added = !s && sites.find(x => x.id === saved.site.id); if (added?.qr_token) openQr([added]);
@@ -1040,6 +1035,40 @@ const doorSign = s => `<div class="door"><p>${esc(s.name)}</p><h1>Private meetin
   <ul><li>Glasses that can record</li><li>Voice recorders</li><li>AI note-takers, on any device</li></ul>
   <p>Need smart glasses or a recording aid for your sight, hearing or health? Tell the host and they'll sort it out with you.</p>
   <div><img alt="" src="${qrImg(qrLink(s), 8)}"><small>Running the meeting? Scan this with ValeScan, then choose the quick check before a meeting.<br><br>This room may be checked for recording devices using Bluetooth and Wi-Fi. Ask the host if you'd like to know more.</small></div></div>`;
+/** For a room with Room Watch on. People have to be told, and most of them don't have ValeScan. */
+const watchSign = s => `<div class="door"><p>${esc(s.name)}</p><h1>This room is checked for recording devices</h1><h2>A phone in here listens for Bluetooth signals from:</h2>
+  <ul><li>Voice recorders</li><li>Glasses and cameras that can record</li><li>Tracking tags</li></ul>
+  <p>It doesn't record sound or pictures, and it doesn't note who is here or list your phone. If you need smart glasses or a recording aid for your sight, hearing or health, tell the host and they'll sort it out with you.</p>
+  <div><small>Ask ${esc(me.brand?.displayName || me.org.name)}'s security team if you'd like to know more.</small></div></div>`;
+function printSign(html) {
+  $('qrArea').innerHTML = `<div class="doorsigns">${html}</div>`;
+  document.body.classList.add('qronly'); addEventListener('afterprint', () => { document.body.classList.remove('qronly'); $('qrArea').innerHTML = ''; }, { once: true }); print();
+}
+const WATCH_STATE = { on: ['clear', 'Listening'], quiet: ['high', 'Gone quiet'], stopped: ['', 'Stopped'] };
+async function roomWatch() {
+  const { enabled, watches } = await api('listRoomWatch');
+  const rooms = sites.filter(s => ['boardroom', 'office', 'other'].includes(s.kind)), room = id => siteName(sites.find(s => s.id === id) ?? { name: 'A room' });
+  const running = watches.filter(w => w.state !== 'stopped');
+  $('tab-roomwatch').innerHTML = `
+    ${enabled ? '' : `<div class="card"><h2>Room Watch is off</h2><p class="muted" style="max-width:80ch">When it's on, anyone with ValeScan on an Android phone can leave that phone plugged in in one of your rooms. It opens a case if a recorder, camera glasses, a Bluetooth camera or a tracker stays there. It never reports ordinary phones, laptops or headphones, and never how many people were in the room.</p>
+      <p class="muted" style="max-width:80ch;margin-top:10px"><b>Before you switch it on:</b> tell your staff, put a sign on the door, and do a short privacy assessment (a DPIA). It listens all day, so it's a bigger step than a sweep someone chooses to do.</p>
+      ${isOwner() ? '<button id="rwOn" style="margin-top:14px">Switch on Room Watch</button>' : '<p class="muted small">An owner can switch this on.</p>'}</div>`}
+    ${enabled || watches.length ? `<div class="card"><h2>Rooms being watched</h2>${watches.length ? `<div class="scroll"><table><thead><tr><th>Room</th><th>Phone</th><th>Last checked in</th><th>Watching since</th><th></th></tr></thead><tbody>${watches.map(w => `<tr>
+        <td><b>${esc(room(w.site_id))}</b></td><td>${pill(...WATCH_STATE[w.state])}${w.state === 'on' && w.deaf ? '<div class="muted small">Bluetooth has heard nothing at all for 12 hours. Normal in an empty building. Otherwise, restart the phone.</div>' : ''}${w.state === 'quiet' ? '<div class="muted small">Nothing is listening in there. Check the phone is plugged in, online and showing Room Watch.</div>' : ''}</td>
+        <td>${esc(when(w.last_beat_at))}</td><td>${esc(when(w.started_at))}</td>
+        <td>${canAct() && w.state !== 'stopped' ? `<button class="ghost small" data-rwstop="${esc(w.id)}">Stop</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : empty('places', 'No room is being watched', "On the spare phone, open ValeScan, then Workplace, then Room Watch.")}
+      ${isOwner() && enabled ? '<div class="row" style="margin-top:14px"><button class="ghost" id="rwOff">Switch off Room Watch</button></div>' : ''}</div>
+    <div class="two"><div class="card"><h2>Print a door sign</h2><p class="muted small">People should know before they walk in.</p>
+        ${rooms.length ? `<label for="rwRoom">Room</label><select id="rwRoom">${rooms.map(s => `<option value="${esc(s.id)}" ${running.some(w => w.site_id === s.id) ? 'selected' : ''}>${esc(siteName(s))}</option>`).join('')}</select><div class="row" style="margin-top:14px"><button id="rwSign">Print sign</button></div>` : '<p class="muted">Add a room first.</p>'}</div>
+      <div class="card"><h2>Setting up the phone</h2><ol class="small" style="padding-left:20px;line-height:1.7"><li>Use a spare Android phone, not someone's own.</li><li>Plug it in where nobody will knock it, on Wi-Fi or with a SIM.</li><li>Open ValeScan, then Workplace, then Room Watch. Pick the room and start.</li><li>Leave ValeScan open. Android's app pinning (in its security settings) stops anyone closing it.</li></ol></div></div>` : ''}
+    <div class="card"><h2>What it can't do</h2><p class="muted" style="max-width:90ch">It hears Bluetooth only. It can't hear anything wired in, switched off, only recording or using mobile signal, and glasses or recorders already connected to someone's phone can go quiet. A quiet Room Watch doesn't mean a clear room, so keep doing sweeps. It can also hear something in the room next door.</p></div>`;
+  if ($('rwOn')) $('rwOn').onclick = () => guarded($('rwOn'), async () => {
+    const r = await ask({ title: 'Switch on Room Watch?', body: 'Confirm that the people who use these rooms have been told, or will be before a phone is left there.', actions: [['ok', "Yes, they'll be told"]] }); if (!r) return;
+    await api('saveSettings', { roomWatchEnabled: true }); show('Room Watch switched on. Phones see it next time they open ValeScan.', true); await roomWatch(); });
+  if ($('rwOff')) $('rwOff').onclick = () => guarded($('rwOff'), async () => { await api('saveSettings', { roomWatchEnabled: false }); show('Room Watch switched off. Phones stop the next time they check in, within 15 minutes.', true); await roomWatch(); });
+  if ($('rwSign')) $('rwSign').onclick = () => printSign(watchSign(sites.find(s => s.id === $('rwRoom').value)));
+  on('[data-rwstop]', 'click', b => guarded(b, async () => { await api('stopRoomWatch', { watchId: b.dataset.rwstop }); show('Stopped. The phone finds out next time it checks in.', true); await roomWatch(); }), $('tab-roomwatch'));
+}
 /** Pick places, pick a size, print. Every place has its own code from the moment it's added. */
 function openQr(picked) {
   const all = sites.filter(s => s.qr_token), on1 = new Set(picked.filter(s => s.qr_token).map(s => s.id)), one = picked.length === 1;
@@ -1315,10 +1344,9 @@ async function sweepDetail(reportId, after) {
     <h3>Looked at by eye and hand</h3>${r.steps ? `<p class="muted small">What the person told the app they looked at.</p><ul class="steps">${r.steps.map(s => { const got = s.checks.filter(k => k.ticked), not = s.checks.filter(k => !k.ticked);
       return s.optional && !got.length ? mark(false, 'Not used', `${esc(s.title)}. Optional`) : mark(!not.length, !not.length ? 'Ticked' : got.length ? 'Part ticked' : 'Not ticked', `${esc(s.title)}${got.length && not.length ? `<br><small class="muted">Not ticked: ${not.map(k => esc(k.label)).join('; ')}</small>` : ''}`); }).join('')}</ul>`
       : `<p class="muted">${r.workflow === 'quick' ? "A quick sweep has no steps to tick: it's the radio check only." : "Not recorded. This sweep came from a version of the app that didn't send the ticks."}</p>`}
+    ${r.kit?.length ? `<h3>Kit used</h3><p class="muted small">What the person said each tool showed. Nothing odd means nothing stood out, not that the room is clear.</p><ul class="steps">${r.kit.map(k => mark(!k.odd, k.odd ? 'Something odd' : 'Nothing odd', KIT[k.tool] ?? esc(k.tool))).join('')}</ul>` : ''}
     ${r.byEye.map(f => `<p style="margin-top:8px"><b>${esc(f.title)}</b>${f.detail ? `: ${esc(f.detail)}` : ''}</p>`).join('')}
-    ${r.seals ? `<h3>Tamper seals</h3><ul class="steps">${r.seals.map(x => mark(x.result === 'ok', { ok: 'Matches', different: 'Different', damaged: 'Damaged', missing: 'Missing', 'not-checked': 'Not checked' }[x.result], `${esc(x.where)}${x.result === 'different' ? `<br><small class="muted">Should read ${esc(x.expected)}. They read ${esc(x.read)}</small>` : ''}`)).join('')}</ul>` : ''}
-    ${r.photos?.some(p => p.kind === 'room') ? `<h3>The room</h3>${photoGrid(r.photos.filter(p => p.kind === 'room'))}${r.roomBefore ? `<p style="margin-top:14px"><b>Last time, ${day(r.roomBefore.at)}</b></p>${photoGrid(r.roomBefore.photos, true)}` : '<p class="muted small" style="margin-top:8px">There is no earlier photo to compare it with yet.</p>'}` : ''}
-    ${r.photos?.some(p => p.kind !== 'room') ? `<h3>Photos</h3>${photoGrid(r.photos.filter(p => p.kind !== 'room'))}` : ''}
+    ${r.photos?.length ? `<h3>Photos</h3>${photoGrid(r.photos)}` : ''}
     <h3>Checked by the phone</h3><ul class="steps">${mark(r.checked_ble, r.checked_ble ? 'Ran' : "Didn't run", `Bluetooth${r.checked_ble ? `, ${plural(r.ble_count, 'device')} heard` : ''}`)}
       ${mark(r.checked_classic, r.checked_classic ? 'Ran' : r.checked_classic === false ? "Didn't run" : iphone ? 'Not possible' : 'Not recorded', `Older-style Bluetooth in pairing mode${r.checked_classic ? `, ${n(r.classic_count)} heard` : iphone ? ". iPhones can't hear it" : ''}`)}
       ${mark(r.checked_wifi, r.checked_wifi ? 'Ran' : r.partial && !iphone ? "Didn't run" : 'Not checked', `Devices on the Wi-Fi${r.checked_wifi ? `, ${n(r.network_count)} answered` : iphone ? ". iPhones can't check this" : r.partial ? '' : ". The phone wasn't on Wi-Fi"}`)}
@@ -1538,8 +1566,9 @@ async function openPack(from, to, hidden) {
 
 // ---------------------------------------------------------------- the sweep logbook, one place at a time
 let logPeriod = { key: '90' };
+const KIT = { lens: 'Lens finder', thermal: 'Thermal imager', rf: 'Radio signal detector' };
 const LOGKIND = { professional: 'Professional sweep', action: 'To do', note: 'Note', review: 'Review' };
-const SWEPT = { boardroom: 'Boardroom sweep', seal: 'Meeting check', hotel: 'Hotel room sweep', vehicle: 'Vehicle sweep', office: 'Office sweep', quick: 'Quick sweep' };
+const SWEPT = { boardroom: 'Boardroom sweep', seal: 'Meeting check', hotel: 'Hotel room sweep', washroom: 'Washroom sweep', vehicle: 'Vehicle sweep', office: 'Office sweep', quick: 'Quick sweep' };
 const caseLine = k => `${esc(k.title)}: ${k.status === 'closed' ? esc((OUTCOME[k.outcome] ?? 'closed').toLowerCase()) : 'case still open'}`;
 const PROFOUND = { nothing: 'Nothing found', found: 'Something was found', partly: "Some of it couldn't be checked" };
 /** A visit by a sweep team. It can cover several places, and goes on each one's logbook. */
@@ -1841,9 +1870,10 @@ function editArea(m) {
   }, $('sMsg'));
 }
 // ---------------------------------------------------------------- Site Alerts
-const EVENT = { drone: 'Possible drone', gnss: 'GPS jamming / interference', cell2g: 'Drop to 2G (possible fake mast)', unknown_device: 'Unknown device at 2+ stops' };
+const EVENT = { drone: 'Possible drone', gnss: 'GPS jamming / interference', cell2g: 'Phones dropping to 2G', unknown_device: 'Unknown device at 2+ stops' };
 // What the app can pick up today. Older records of the other kinds still show properly.
-const HEARD = ['drone'];
+const HEARD = ['drone', 'gnss', 'cell2g'];
+const HEARD_NOTE = { gnss: 'Beta, Android only. Two phones must agree.', cell2g: 'Beta, Android only. Two phones must agree. Can have ordinary causes, such as a mast being repaired.' };
 const ASTATUS = { open: ['Open', 'high'], acknowledged: ['Being dealt with', 'medium'], known: ['Known', ''], closed: ['Closed', 'closed'] };
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 async function alerts() {
@@ -1853,7 +1883,7 @@ async function alerts() {
   const name = id => sites.find(s => s.id === id)?.name ?? '–';
   const ready = sites.filter(s => s.geofence_lat !== null && s.geofence_lat !== undefined && (s.alert_types ?? []).length);
   $('tab-alerts').innerHTML = `
-    ${st.site_alerts_enabled ? '' : `<div class="card"><h2>Site Alerts are off</h2><p class="muted" style="max-width:80ch">When on, a phone that's inside one of your sites and picks up a drone shares one small event, and everyone who has joined that site can see one alert in the app. Phones listen only during a sweep, or while the Site Alerts screen is open. They can't hear drones that don't broadcast an ID, and they don't buzz for alerts yet. Staff opt in per site on their phone and can pause sharing at any time. Their location is never sent: the phone checks it's inside the site itself.</p>
+    ${st.site_alerts_enabled ? '' : `<div class="card"><h2>Site Alerts are off</h2><p class="muted" style="max-width:80ch">When on, a phone that's inside one of your sites and picks up a drone shares one small event, and everyone who has joined that site can see one alert in the app. Phones listen only during a sweep, or while the Site Alerts screen is open. They can't hear drones that don't broadcast an ID, and they only buzz for an alert while that screen is open. Android phones can also watch for GPS interference and drops to 2G, if you tick them for a site. Staff opt in per site on their phone and can pause sharing at any time. Their location is never sent: the phone checks it's inside the site itself.</p>
       ${isOwner() ? '<button id="saEnable" style="margin-top:14px">Switch on Site Alerts</button>' : '<p class="muted small">An owner can switch this on.</p>'}</div>`}
     <div class="card"><div class="row" style="justify-content:space-between"><h2>Last 30 days</h2>
       <div class="row"><select id="saStatus" style="width:auto" aria-label="Status"><option value="">All</option>${Object.entries(ASTATUS).map(([k, [l]]) => `<option value="${k}" ${filter === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
@@ -1871,7 +1901,7 @@ async function alerts() {
         <div class="grid"><div><label>Latitude</label><input id="saLat" placeholder="52.9225"></div><div><label>Longitude</label><input id="saLon" placeholder="-1.4746"></div>
           <div><label>Radius (metres)</label><input id="saRad" type="number" min="30" max="5000" value="250"></div></div>
         <p class="muted small">Tip: right-click the building in Google Maps or OpenStreetMap to copy its position. Keep the radius to the site itself so people aren't sharing from the car park next door.</p>
-        <label>Alert on</label>${Object.entries(EVENT).filter(([k]) => HEARD.includes(k)).map(([k, l]) => `<label class="small"><input type="checkbox" class="saType" value="${k}"> ${esc(l)}</label>`).join('')}
+        <label>Alert on</label>${Object.entries(EVENT).filter(([k]) => HEARD.includes(k)).map(([k, l]) => `<label class="small"><input type="checkbox" class="saType" value="${k}"> ${esc(l)}</label>${HEARD_NOTE[k] ? `<p class="muted small" style="margin:0 0 6px 26px">${HEARD_NOTE[k]}</p>` : ''}`).join('')}
         <label>Working hours (leave days empty for all hours)</label><div class="row">${DAYS.map((d, i) => `<label class="small"><input type="checkbox" class="saDay" value="${i + 1}"> ${d}</label>`).join('')}</div>
         <div class="row"><input id="saFrom" placeholder="07:00" style="width:90px"> to <input id="saTo" placeholder="19:00" style="width:90px"></div>
         ${canAct() ? '<div class="row" style="margin-top:10px"><button id="saSave">Save site</button><button id="saOff" class="ghost">Turn off for this site</button></div>' : ''}
@@ -1880,7 +1910,7 @@ async function alerts() {
         ${known.length ? `<table><tbody>${known.map(k => `<tr><td>${esc(k.label)}<div class="muted small">${esc(EVENT[k.type] ?? k.type)}, ${esc(k.match_key)}${k.site_id ? `, ${esc(name(k.site_id))}` : ', all sites'}${k.until ? `, until ${esc(when(k.until))}` : ''}</div></td>
           <td>${canAct() ? `<button class="ghost small" data-known="${esc(k.id)}">Remove</button>` : ''}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">None yet.</p>'}
         ${canAct() ? `<label>Label</label><input id="kLabel" placeholder="Roof survey contractor (DJI)"><div class="grid"><div><label>Kind</label><select id="kType">${Object.entries(EVENT).filter(([k]) => HEARD.includes(k)).map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('')}</select></div>
-          <div><label>Match</label><input id="kKey" placeholder="drone:dji"></div><div><label>For (days, blank = always)</label><input id="kDays" type="number" min="1"></div></div>
+          <div id="kKeyBox"><label>Match</label><input id="kKey" placeholder="drone:dji"></div><div><label>For (days, blank = always)</label><input id="kDays" type="number" min="1"></div></div>
           <button id="kAdd" style="margin-top:8px">Add</button>` : ''}</div>
     </div>`;
   if ($('saEnable')) $('saEnable').onclick = () => guarded($('saEnable'), async () => { await api('saveSettings', { siteAlertsEnabled: true }); show('Site Alerts switched on. Now set up a site below.', true); await alerts(); });
@@ -1897,13 +1927,15 @@ async function alerts() {
     await api('actSiteAlert', { alertId: b.dataset.sa, op: b.dataset.op, note, label }); await alerts();
   }));
   on('[data-known]', 'click', b => guarded(b, async () => { await api('removeKnown', { knownId: b.dataset.known }); await alerts(); }));
+  // Only drones have something to match. The radio checks are known as a whole.
+  if ($('kType')) $('kType').onchange = () => { $('kKeyBox').hidden = $('kType').value !== 'drone'; };
   if ($('kAdd')) $('kAdd').onclick = () => guarded($('kAdd'), async () => {
-    await api('addKnown', { label: $('kLabel').value, type: $('kType').value, matchKey: $('kKey').value, days: $('kDays').value || null }); await alerts();
+    await api('addKnown', { label: $('kLabel').value, type: $('kType').value, matchKey: $('kType').value === 'drone' ? $('kKey').value : `${$('kType').value}:`, days: $('kDays').value || null }); await alerts();
   });
   const fill = async () => {
     const s = sites.find(x => x.id === $('saSite').value); if (!s) return;
     $('saLat').value = s.geofence_lat ?? ''; $('saLon').value = s.geofence_lon ?? ''; $('saRad').value = s.geofence_radius_m ?? 250;
-    const types = s.geofence_lat != null ? s.alert_types ?? [] : HEARD;
+    const types = s.geofence_lat != null ? s.alert_types ?? [] : ['drone'];
     document.querySelectorAll('.saType').forEach(c => { c.checked = types.includes(c.value); });
     const h = s.alert_hours; document.querySelectorAll('.saDay').forEach(c => { c.checked = !!h && h.days.includes(Number(c.value)); });
     $('saFrom').value = h?.from ?? ''; $('saTo').value = h?.to ?? '';
@@ -1976,7 +2008,7 @@ async function settings() {
       ${row('Tell owners when the monthly report is ready', `On the 1st. They check it, sign it and send it on. Nobody else gets it.${s.report_retention_days < 32 ? ' It needs sweep records to be kept for at least 32 days.' : ''}`, toggle('stMonthly', s.monthly_report !== false, 'Tell owners when the monthly report is ready'))}</div>
     <div class="card"><h2>Records${has('siteAlerts') ? ' and Site Alerts' : ''}</h2>
       ${row('Keep sweep records for', 'Records linked to an open case are kept until it closes.', `<input id="stKeep" type="number" min="30" max="2555" value="${esc(s.report_retention_days)}" ${off} aria-label="Days to keep sweep records"><span>days</span>`)}
-      ${has('siteAlerts') ? row('Site Alerts', 'Drones heard near your sites. Staff opt in on their own phones.', toggle('stSite', s.site_alerts_enabled, 'Site Alerts')) + row('Keep Site Alert events for', '', `<input id="stSiteKeep" type="number" min="1" max="365" value="${esc(s.site_event_retention_days ?? 30)}" ${off} aria-label="Days to keep Site Alert events"><span>days</span>`) : ''}</div>
+      ${has('siteAlerts') ? row('Site Alerts', 'Drones and signal problems near your sites. Staff opt in on their own phones.', toggle('stSite', s.site_alerts_enabled, 'Site Alerts')) + row('Keep Site Alert events for', '', `<input id="stSiteKeep" type="number" min="1" max="365" value="${esc(s.site_event_retention_days ?? 30)}" ${off} aria-label="Days to keep Site Alert events"><span>days</span>`) : ''}</div>
     <div class="card"><h2>For your IT team</h2>${row('Show device IDs', 'Adds the technical ID under each device. Only changes this browser.', `<span class="sw"><input type="checkbox" id="stTech" ${techy ? 'checked' : ''} aria-label="Show device IDs"><i></i></span>`)}</div>
     ${isOwner() ? '<div class="row" style="margin:0 0 28px"><button id="stSave">Save settings</button></div>' : ''}
     <div class="two">

@@ -33,7 +33,7 @@
 // ---- Settings: filled in by build-portal.mjs. ----
 const SUPABASE_URL = 'https://upqssloazcfcixwpaapn.supabase.co';
 // --------------------------------------------------
-const WORKFLOW = { boardroom: 'Boardroom sweep', seal: 'Meeting check', hotel: 'Hotel room sweep', vehicle: 'Vehicle sweep', office: 'Room / office sweep', quick: 'Quick sweep' };
+const WORKFLOW = { boardroom: 'Boardroom sweep', seal: 'Meeting check', hotel: 'Hotel room sweep', washroom: 'Washroom sweep', vehicle: 'Vehicle sweep', office: 'Room / office sweep', quick: 'Quick sweep' };
 const PARTIAL = 'Only partly ran, so not recorded as nothing flagged';
 const VERDICT = { clear: 'Nothing flagged by these checks at this time', look: 'Worth a look: something to check', check: 'Check needed: possible surveillance device flagged' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
